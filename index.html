@@ -60,6 +60,7 @@ nav.bar .bdg{position:absolute;margin-left:18px;margin-top:-2px;background:var(-
 .veredito b{display:block;margin-bottom:2px}.veredito.up{border-color:rgba(34,211,138,.4);background:rgba(34,211,138,.08)}.veredito.mid{border-color:rgba(255,194,75,.4);background:rgba(255,194,75,.07)}.veredito.dn{border-color:rgba(255,93,108,.4);background:rgba(255,93,108,.08)}
 .tab{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:0;font-size:13px}.tab div{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.tab div:nth-child(4n+1){text-align:left;color:var(--mut)}.tab .h{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}.tab div:nth-last-child(-n+4){border-bottom:0}
 .fun{display:flex;align-items:center;gap:10px;padding:7px 0}.fun .bx{height:26px;border-radius:8px;background:linear-gradient(90deg,#2f5fd0,#4f8cff);min-width:6px}.fun .nm{width:92px;font-size:12.5px;color:var(--mut)}.fun .vl{font-weight:700;font-size:14px;white-space:nowrap}.fun small{color:var(--mut);font-weight:500;margin-left:4px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}.car .t1{display:flex;align-items:center;gap:8px}.car .t1 b{font-size:15px}.car .t1 .vl{margin-left:auto;font-weight:800}.car .pr{font-size:12.5px;color:var(--mut);margin:4px 0 8px;line-height:1.35}.car .ac{display:flex;gap:8px}.car .ac a,.car .ac button{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px 6px;font-size:13px;font-weight:700;border:1px solid var(--line);background:none;color:var(--txt)}.car .ac a.zap{background:#1fae5b;border-color:#1fae5b;color:#fff}.car.feito{opacity:.6}
 .tagv{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;white-space:nowrap;letter-spacing:.3px}.tagv.up{background:rgba(34,211,138,.16);color:var(--verde)}.tagv.mid{background:rgba(255,194,75,.16);color:var(--amar)}.tagv.dn{background:rgba(255,93,108,.16);color:var(--verm)}.tagv.no{background:#1f2834;color:var(--mut)}
 .k.lucro .l,.k.lucro .s{color:rgba(255,255,255,.85)}.k.lucro .v{font-size:32px;color:#fff}
 .conta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -210,6 +211,15 @@ input:focus{border-color:var(--verde)}
       <div class="box"><div class="dist" id="vMetDist"></div><div class="legd" id="vMetLeg"></div></div>
       <div class="sec"><span>Entrega</span></div>
       <div class="box"><div class="dist" id="vEntDist"></div><div class="legd" id="vEntLeg"></div></div>
+      <div class="sec"><span>Carrinhos abandonados</span><span id="vCarT"></span></div>
+      <div class="grid3">
+        <div class="k"><div class="l">Carrinhos</div><div class="v" id="vCarN">—</div><div class="s" id="vCarNS"></div></div>
+        <div class="k"><div class="l">Valor parado</div><div class="v" id="vCarV">—</div><div class="s" id="vCarVS"></div></div>
+        <div class="k"><div class="l">Abandono</div><div class="v" id="vCarP">—</div><div class="s">dos checkouts</div></div>
+      </div>
+      <div class="chips" id="vCarF" style="margin-top:10px"><button data-c="todos" class="on">Todos</button><button data-c="zap">Com WhatsApp</button><button data-c="pend">Não contatados</button><button data-c="altos">Acima de R$ 100</button></div>
+      <div id="vCar"></div>
+      <div class="nota" id="vCarNota"></div>
       <div class="sec"><span>Pedidos</span><span id="vPedT"></span></div>
       <input class="busca" id="vBusca" placeholder="Buscar pelo número do pedido" inputmode="numeric">
       <div class="chips" id="vFiltro"><button data-f="todos" class="on">Todos</button><button data-f="pagos">Pagos</button><button data-f="pend">Aguardando</button><button data-f="canc">Cancelados</button><button data-f="ret">Retirada</button><button data-f="ent">Entrega</button></div>
@@ -334,7 +344,7 @@ input:focus{border-color:var(--verde)}
     return;
   }
   const sb = window.supabase.createClient(C.url, C.anon, { auth: { persistSession: true, autoRefreshToken: true } });
-  const S = { tela: "inicio", per: { v: "hoje", p: "30", a: "7" }, vFiltro: "todos", pAba: "vendidos", pedidos: [], itens: [], ads: {}, camp: [], custos: {}, custosData: null, est: null,
+  const S = { carrinhos: [], cFiltro: "todos", tela: "inicio", per: { v: "hoje", p: "30", a: "7" }, vFiltro: "todos", pAba: "vendidos", pedidos: [], itens: [], ads: {}, camp: [], custos: {}, custosData: null, est: null,
     cfg: { meta: 500, taxas: {}, estMin: 3 }, ultimoId: null, canal: null, itensOk: false };
 
   function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 3800); }
@@ -381,18 +391,21 @@ input:focus{border-color:var(--verde)}
   }
   async function carregar() {
     const desde = new Date(Date.now() - 64 * 864e5).toISOString(), dDia = diaMenos(64);
-    const [pr, ar, cr, er] = await Promise.all([
+    const [pr, ar, cr, er, , kr] = await Promise.all([
       sb.from("pedidos").select("id,numero,criado,pago_em,pago,status,total,frete,produtos,custo,sem_custo,lucro,entrega,itens,metodo,parcelas").gte("criado", desde).order("criado", { ascending: false }).limit(8000),
       sb.from("ads_dia").select("dia,gasto,compras,receita").gte("dia", dDia),
       sb.from("ads_campanha").select("dia,origem,campanha,gasto,impressoes,cliques,compras,receita").gte("dia", dDia).limit(5000),
-      sb.from("sync_estado").select("ultimo_ok,ultimo_erro,ads_em,ads_erro,ads_fonte").eq("id", 1).maybeSingle(),
+      sb.from("sync_estado").select("ultimo_ok,ultimo_erro,ads_em,ads_erro,ads_fonte,carrinhos_em,carrinhos_erro").eq("id", 1).maybeSingle(),
       lerConfig(),
+      sb.from("carrinhos").select("id,criado,total,itens,produtos,nome,telefone,link,contatado_em").gte("criado", desde).order("criado", { ascending: false }).limit(1500),
     ]);
+
     if (pr.error) { toast("Erro: " + pr.error.message); return; }
     S.pedidos = (pr.data || []).map(prep);
     S.ads = Object.fromEntries((ar.data || []).map((a) => [a.dia, a]));
     S.camp = cr.data || [];
     S.est = er.data || null;
+    S.carrinhos = (kr && kr.data ? kr.data : []).map(prep);
     document.querySelectorAll(".sk").forEach((e) => e.classList.remove("sk"));
     S.carregadoEm = Date.now();
     desenharTudo();
@@ -471,6 +484,8 @@ input:focus{border-color:var(--verde)}
     const al = [];
     const pend = S.pedidos.filter((x) => !x.pago && x.status !== "cancelled" && Date.now() - new Date(x.criado) < 48 * 3600e3);
     if (pend.length) al.push(["am", "⏳", `${pend.length} ${pend.length === 1 ? "pedido aguardando" : "pedidos aguardando"} pagamento`, brl0(pend.reduce((s, x) => s + num(x.total), 0)) + " nas últimas 48h", "vendas", "pend"]);
+    const car24 = S.carrinhos.filter((c) => Date.now() - Date.parse(c.criado) < 24 * 3600e3 && !c.contatado_em);
+    if (car24.length) al.push(["am", "🛒", `${car24.length} ${car24.length === 1 ? "carrinho abandonado" : "carrinhos abandonados"} nas últimas 24h`, brl0(car24.reduce((x, c) => x + num(c.total), 0)) + " parados · " + car24.filter((c) => c.telefone).length + " com WhatsApp", "vendas", "carrinhos"]);
     if (S.itensOk) {
       const crit = estoqueCritico();
       if (crit.length) al.push(["vm", "📦", `${crit.length} ${crit.length === 1 ? "produto campeão" : "produtos campeões"} com estoque baixo`, crit.slice(0, 2).map((x) => x.nome.split(" ").slice(0, 3).join(" ")).join(", "), "produtos", "estoque"]);
@@ -549,10 +564,42 @@ input:focus{border-color:var(--verde)}
     const f = S.vFiltro;
     let l = q ? S.pedidos.filter((p) => String(p.numero).includes(q)) : sel;
     l = l.filter((p) => f === "todos" || (f === "pagos" && valido(p)) || (f === "pend" && !p.pago && p.status !== "cancelled") || (f === "canc" && p.status === "cancelled") || (f === "ret" && p.entrega === "retirada") || (f === "ent" && p.entrega !== "retirada"));
+    desenharCarrinhos(pr);
     $("vPedT").textContent = l.length + (l.length === 1 ? " pedido" : " pedidos");
     $("vLista").innerHTML = l.length ? l.slice(0, 60).map((p) => linhaPedido(p, S.per.v !== "hoje" || !!q)).join("") : '<div class="vazio">Nenhum pedido com esse filtro.</div>';
   }
 
+  function msgZap(c) {
+    const nome = c.nome ? c.nome.charAt(0).toUpperCase() + c.nome.slice(1).toLowerCase() : "";
+    return `Oi${nome ? " " + nome : ""}! Aqui é da RC Farma 😊 Vi que você deixou alguns itens no carrinho do nosso site. Ficou alguma dúvida ou posso te ajudar a finalizar?` + (c.link ? ` Seu carrinho continua salvo aqui: ${c.link}` : "");
+  }
+  function desenharCarrinhos(pr) {
+    const todos = dentro(S.carrinhos, pr.dias);
+    const pedidosPer = dentro(S.pedidos, pr.dias).length;
+    const valor = todos.reduce((x, c) => x + num(c.total), 0);
+    $("vCarN").textContent = int(todos.length);
+    $("vCarNS").textContent = todos.filter((c) => c.telefone).length + " com WhatsApp";
+    $("vCarV").textContent = brl0(valor);
+    $("vCarVS").textContent = todos.length ? "médio " + brl0(valor / todos.length) : "";
+    $("vCarP").textContent = todos.length + pedidosPer ? pct(todos.length / (todos.length + pedidosPer), 0) : "—";
+    $("vCarT").textContent = S.est?.carrinhos_em ? "atualizado " + hora(S.est.carrinhos_em) : "";
+    const f = S.cFiltro;
+    const l = todos.filter((c) => f === "todos" || (f === "zap" && c.telefone) || (f === "pend" && !c.contatado_em) || (f === "altos" && num(c.total) >= 100));
+    $("vCar").innerHTML = l.length ? l.slice(0, 40).map((c) => {
+      const prods = (c.produtos || []).slice(0, 3).map((x) => `${int(x.qtd)}× ${esc(String(x.nome || "").slice(0, 38))}`).join(" · ") + ((c.produtos || []).length > 3 ? ` +${c.produtos.length - 3}` : "");
+      const quando = pr.dias.length === 1 ? hora(c.criado) : dataCurta(c._d) + " " + hora(c.criado);
+      const zap = c.telefone ? `<a class="zap" href="https://wa.me/${c.telefone}?text=${encodeURIComponent(msgZap(c))}" target="_blank" rel="noopener" data-car="${c.id}">WhatsApp</a>` : "";
+      const lk = c.link ? `<button data-link="${esc(c.link)}">Copiar link</button>` : "";
+      return `<div class="car${c.contatado_em ? " feito" : ""}"><div class="t1"><b>${esc(c.nome ? c.nome.charAt(0).toUpperCase() + c.nome.slice(1).toLowerCase() : "Cliente")}</b><span class="h" style="color:var(--mut);font-size:12px">${quando}${c.contatado_em ? " · contatado ✓" : ""}</span><span class="vl">${brl(num(c.total))}</span></div><div class="pr">${prods || "—"}</div>${zap || lk ? `<div class="ac">${zap}${lk}</div>` : ""}</div>`;
+    }).join("") : `<div class="vazio">${todos.length ? "Nenhum carrinho com esse filtro." : "Nenhum carrinho abandonado neste período 👍"}</div>`;
+    $("vCarNota").textContent = S.est?.carrinhos_erro ? "⚠ " + S.est.carrinhos_erro.slice(0, 120) : "Some da lista quando vira pedido. O WhatsApp abre com a mensagem pronta; você revisa antes de enviar.";
+  }
+  document.addEventListener("click", async (e) => {
+    const z = e.target.closest("[data-car]");
+    if (z) { const id = z.dataset.car; const c = S.carrinhos.find((x) => String(x.id) === id); if (c && !c.contatado_em) { c.contatado_em = new Date().toISOString(); await sb.from("carrinhos").update({ contatado_em: c.contatado_em }).eq("id", id); setTimeout(desenharVendas, 400); } }
+    const lk = e.target.closest("[data-link]");
+    if (lk) { try { await navigator.clipboard.writeText(lk.dataset.link); toast("Link do carrinho copiado"); } catch (x) { toast("Não foi possível copiar"); } }
+  });
   function idsPeriodo(p) { return (memo["ids" + p] ||= (() => { const pr = periodo(p); return new Set(dentro(S.pedidos, pr.dias).filter(valido).map((x) => x.id)); })()); }
   function agrupar(lista) {
     const g = {};
@@ -717,6 +764,7 @@ input:focus{border-color:var(--verde)}
     S.tela = t;
     document.querySelectorAll(".tela").forEach((x) => x.classList.toggle("on", x.id === "t-" + t));
     document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.ir === t));
+    if (t === "vendas" && filtro === "carrinhos") { desenharVendas(); setTimeout(() => $("vCarF").scrollIntoView({ block: "center" }), 60); return; }
     if (t === "vendas" && filtro) { S.vFiltro = filtro; document.querySelectorAll("#vFiltro button").forEach((b) => b.classList.toggle("on", b.dataset.f === filtro)); desenharVendas(); }
     if (t === "produtos" && filtro) { S.pAba = filtro; document.querySelectorAll("#pAba button").forEach((b) => b.classList.toggle("on", b.dataset.t === filtro)); desenharProdutos(); }
     window.scrollTo(0, 0);
@@ -732,6 +780,7 @@ input:focus{border-color:var(--verde)}
       ({ v: desenharVendas, p: desenharProdutos, a: desenharAnuncios })[k]();
     }
   });
+  $("vCarF").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.cFiltro = b.dataset.c; $("vCarF").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharVendas(); });
   $("vFiltro").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.vFiltro = b.dataset.f; $("vFiltro").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharVendas(); });
   $("pAba").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.pAba = b.dataset.t; $("pAba").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharProdutos(); });
   const espera = (fn) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, 250); }; };
