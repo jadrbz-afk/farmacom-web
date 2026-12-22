@@ -1192,6 +1192,45 @@ dash.calc('hoje', {
       for (const i of data || []) { const k = String(i.pedido_id); if (!E.itens.has(k)) E.itens.set(k, []); E.itens.get(k).push(i); }
     }
     desenharEntregas();
+    completarRotas();
+  }
+
+  // se o servidor não conseguiu achar o endereço/rota, o próprio app completa e salva
+  let completando = false;
+  async function completarRotas() {
+    if (completando || !E.loja) return; completando = true;
+    try {
+      const sA = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const longe = (g) => Math.hypot(g.lat - E.loja.lat, (g.lng - E.loja.lng) * Math.cos(g.lat * Math.PI / 180)) * 111 > 40;
+      let mudou = false;
+      for (const e of E.lista.filter((x) => x.status !== 'entregue' && x.lat == null && num(x.geo_tentou) < 3).slice(0, 3)) {
+        const m = String(e.endereco || '').match(/^(.*?),\s*([\w\/-]+)\s*$/), rua = m ? m[1] : String(e.endereco || ''), nro = m ? m[2] : '';
+        const cid = e.cidade || 'Barra do Garças', b = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br', uf = '&state=Mato%20Grosso';
+        const t = [];
+        if (rua && nro) t.push(['&street=' + encodeURIComponent(nro + ' ' + rua) + '&city=' + encodeURIComponent(cid) + uf, 'endereco']);
+        if (rua) t.push(['&street=' + encodeURIComponent(rua) + '&city=' + encodeURIComponent(cid) + uf, 'rua']);
+        if (e.bairro) t.push(['&q=' + encodeURIComponent(e.bairro + ', ' + cid + ', Mato Grosso'), 'bairro']);
+        let g = null;
+        for (const [q, precisao] of t) {
+          try { const r = await fetch(b + q); const j = await r.json(); if (j && j[0]) { g = { lat: +j[0].lat, lng: +j[0].lon, precisao }; if (longe(g)) g = null; } } catch (_) {}
+          await new Promise((r) => setTimeout(r, 1100));
+          if (g) break;
+        }
+        const upd = g ? { ...g, geo_tentou: num(e.geo_tentou) + 1 } : { geo_tentou: num(e.geo_tentou) + 1 };
+        Object.assign(e, upd); mudou = true;
+        await sb.from('entregas').update(upd).eq('pedido_id', e.pedido_id);
+      }
+      for (const e of E.lista.filter((x) => x.status !== 'entregue' && x.lat != null && !x.duracao_s).slice(0, 6)) {
+        try {
+          const r = await fetch('https://router.project-osrm.org/route/v1/driving/' + E.loja.lng + ',' + E.loja.lat + ';' + e.lng + ',' + e.lat + '?overview=simplified&geometries=geojson');
+          const x = (await r.json()).routes?.[0]; if (!x) continue;
+          const upd = { distancia_m: Math.round(x.distance), duracao_s: Math.round(x.duration), rota: x.geometry.coordinates.map(([ln, la]) => [Math.round(la * 1e5) / 1e5, Math.round(ln * 1e5) / 1e5]) };
+          Object.assign(e, upd); mudou = true;
+          await sb.from('entregas').update(upd).eq('pedido_id', e.pedido_id);
+        } catch (_) {}
+      }
+      if (mudou) desenharEntregas();
+    } finally { completando = false; }
   }
 
   function ordem() { // pendentes por chegada; a caminho por saída
