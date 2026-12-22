@@ -20,7 +20,7 @@
 html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 body{padding-top:env(safe-area-inset-top)}
 button{font:inherit;color:inherit}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:12px 18px;background:rgba(11,15,20,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:12px 18px;background:#0b0f14;border-bottom:1px solid var(--line)}
 .logo{font-weight:800;font-size:20px;letter-spacing:-.5px}.logo b{color:var(--verde)}
 .vivo{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(34,211,138,.6);animation:p 2s infinite}
@@ -28,11 +28,11 @@ button{font:inherit;color:inherit}
 @keyframes p{70%{box-shadow:0 0 0 8px rgba(34,211,138,0)}100%{box-shadow:0 0 0 0 rgba(34,211,138,0)}}
 .btn-i{background:none;border:0;color:var(--mut);font-size:19px;padding:4px 6px}
 main{padding:14px 16px calc(env(safe-area-inset-bottom) + 96px);max-width:620px;margin:0 auto}
-.tela{display:none}.tela.on{display:block;animation:entra .25s ease}
+.tela{display:none}.tela.on{display:block}
 @keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 h1.t{font-size:26px;letter-spacing:-.8px;margin:6px 2px 2px}.sub{color:var(--mut);font-size:13px;margin:0 2px 14px}
 /* navegação inferior */
-nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:space-around;background:rgba(15,20,28,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:space-around;background:#0f141c;border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
 nav.bar button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:600;padding:6px 0;border-radius:12px}
 nav.bar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav.bar button.on{color:var(--verde)}
@@ -282,18 +282,22 @@ input:focus{border-color:var(--verde)}
   const C = window.FARMACOM || {};
   const $ = (id) => document.getElementById(id);
   const num = (v) => Number(v || 0) || 0;
-  const brl = (v) => "R$ " + (v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const brl0 = (v) => "R$ " + Math.round(v || 0).toLocaleString("pt-BR");
-  const int = (v) => Math.round(v || 0).toLocaleString("pt-BR");
+  const F2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), F0 = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+  const brl = (v) => "R$ " + F2.format(v || 0);
+  const brl0 = (v) => "R$ " + F0.format(Math.round(v || 0));
+  const int = (v) => F0.format(Math.round(v || 0));
   const pct = (v, c = 1) => (isFinite(v) ? (v * 100).toFixed(c).replace(".", ",") : "0") + "%";
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const TZ = "America/Sao_Paulo";
-  const diaDe = (d) => new Date(d).toLocaleDateString("en-CA", { timeZone: TZ });
-  const minDe = (d) => { const [h, m] = new Date(d).toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).split(":").map(Number); return (h % 24) * 60 + m; };
+  const OFF = 3 * 3600e3; // Brasília = UTC-3 fixo
+  const br = (d) => new Date((typeof d === "number" ? d : Date.parse(d)) - OFF);
+  const diaDe = (d) => br(d).toISOString().slice(0, 10);
+  const minDe = (d) => { const x = br(d); return x.getUTCHours() * 60 + x.getUTCMinutes(); };
+  const prep = (p) => { const x = br(p.criado); p._d = x.toISOString().slice(0, 10); p._m = x.getUTCHours() * 60 + x.getUTCMinutes(); return p; };
   const hoje = () => diaDe(Date.now());
   const diaMenos = (n) => diaDe(Date.now() - n * 864e5);
   const somaDias = (d, n) => diaDe(new Date(d + "T12:00:00-03:00").getTime() + n * 864e5);
-  const hora = (iso) => new Date(iso).toLocaleTimeString("pt-BR", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+  const hora = (iso) => { const x = br(iso); return String(x.getUTCHours()).padStart(2, "0") + ":" + String(x.getUTCMinutes()).padStart(2, "0"); };
   const dataCurta = (d) => { const [, m, dd] = d.split("-"); return dd + "/" + m; };
   const delta = (a, b, inv) => { if (!(b > 0)) return ""; const v = (a - b) / b; const bom = inv ? v <= 0 : v >= 0; return `<span class="d ${bom ? "up" : "dn"}">${v >= 0 ? "▲" : "▼"} ${Math.abs(v * 100).toFixed(0)}%</span>`; };
   const METODOS = { pix: ["Pix", "#22d38a"], credit_card: ["Crédito", "#5aa9ff"], debit_card: ["Débito", "#8b7bff"], boleto: ["Boleto", "#ffc24b"], wallet: ["Carteira", "#ff8ad8"], custom: ["Na retirada", "#9aa8b8"], other: ["Outros", "#5d6b7c"], outro: ["Outros", "#5d6b7c"] };
@@ -334,7 +338,7 @@ input:focus{border-color:var(--verde)}
     for (let i = 2 * n - 1; i >= n; i--) ant.push(diaMenos(i));
     return { dias, ant, nome: `${n} dias`, comp: `${n} dias anteriores` };
   }
-  const dentro = (pr, dias, ateMin) => { const set = new Set(dias); return pr.filter((p) => set.has(diaDe(p.criado)) && (ateMin == null || minDe(p.criado) <= ateMin)); };
+  const dentro = (pr, dias, ateMin) => { const set = new Set(dias); return pr.filter((p) => set.has(p._d) && (ateMin == null || p._m <= ateMin)); };
 
   function numeros(lista, dias) {
     const pagos = lista.filter(valido);
@@ -361,38 +365,49 @@ input:focus{border-color:var(--verde)}
       lerConfig(),
     ]);
     if (pr.error) { toast("Erro: " + pr.error.message); return; }
-    S.pedidos = pr.data || [];
+    S.pedidos = (pr.data || []).map(prep);
     S.ads = Object.fromEntries((ar.data || []).map((a) => [a.dia, a]));
     S.camp = cr.data || [];
     S.est = er.data || null;
     document.querySelectorAll(".sk").forEach((e) => e.classList.remove("sk"));
+    S.carregadoEm = Date.now();
     desenharTudo();
     carregarItens();
   }
+  const itensDe = new Set();
   async function carregarItens() {
-    const ids = S.pedidos.filter((p) => valido(p) && diaDe(p.criado) >= diaMenos(62)).map((p) => p.id);
+    if (S.carregandoItens) return; S.carregandoItens = true;
+    try {
+    const ids = S.pedidos.filter((p) => valido(p) && p._d >= diaMenos(62) && !itensDe.has(p.id)).map((p) => p.id);
+    if (!ids.length && S.itensOk) return;
     const todos = [];
-    for (let i = 0; i < ids.length; i += 150) {
-      const { data } = await sb.from("itens").select("pedido_id,nome,ean,qtd,preco,custo_unit").in("pedido_id", ids.slice(i, i + 150));
+    for (let i = 0; i < ids.length; i += 200) {
+      const { data } = await sb.from("itens").select("pedido_id,nome,ean,qtd,preco,custo_unit").in("pedido_id", ids.slice(i, i + 200));
       todos.push(...(data || []));
     }
-    S.itens = todos;
-    const eans = [...new Set(todos.map((i) => i.ean).filter(Boolean))];
-    S.custos = {};
-    for (let i = 0; i < eans.length; i += 150) {
+    ids.forEach((id) => itensDe.add(id));
+    S.itens = S.itens.concat(todos);
+    const eans = [...new Set(todos.map((i) => i.ean).filter((e) => e && !S.custos[e]))];
+    for (let i = 0; i < eans.length; i += 200) {
       const { data } = await sb.from("custos").select("ean,estoque,atualizado").in("ean", eans.slice(i, i + 150));
       (data || []).forEach((c) => { S.custos[c.ean] = c; if (!S.custosData || c.atualizado > S.custosData) S.custosData = c.atualizado; });
     }
     S.itensOk = true;
-    desenharProdutos(); desenharInicio();
+    marcar("produtos", "inicio");
+    } finally { S.carregandoItens = false; }
   }
 
   // ---------- Desenho ----------
-  function desenharTudo() { desenharInicio(); desenharVendas(); desenharProdutos(); desenharAnuncios(); desenharAjustes(); }
+  const sujo = new Set();
+  const DESENHO = () => ({ inicio: desenharInicio, vendas: desenharVendas, produtos: desenharProdutos, anuncios: desenharAnuncios, ajustes: desenharAjustes });
+  let memo = {};
+  function desenharTudo() { memo = {}; ["inicio", "vendas", "produtos", "anuncios", "ajustes"].forEach((t) => sujo.add(t)); desenharAtual(); }
+  function marcar(...ts) { memo = {}; ts.forEach((t) => sujo.add(t)); desenharAtual(); }
+  function desenharAtual() { if (sujo.has(S.tela)) { sujo.delete(S.tela); try { DESENHO()[S.tela](); } catch (e) { console.log(e); } } }
 
   function linhaPedido(p, comData) {
     const tag = p.status === "cancelled" ? '<span class="tag canc">cancelado</span>' : p.pago ? '<span class="tag pago">pago</span>' : '<span class="tag pend">aguardando</span>';
-    const quando = comData ? dataCurta(diaDe(p.criado)) + " " + hora(p.criado) : hora(p.criado);
+    const quando = comData ? dataCurta(p._d) + " " + hora(p.criado) : hora(p.criado);
     const met = (METODOS[p.metodo] || METODOS.outro)[0];
     return `<div class="ped${p.id === S.ultimoId ? " novo" : ""}" data-ped="${p.id}"><div><div class="n">#${p.numero}${tag}</div><div class="h">${quando} · ${p.itens} ${p.itens == 1 ? "item" : "itens"} · ${p.entrega} · ${met}</div></div>
       <div class="r"><div class="t">${brl(num(p.total))}</div><div class="lu">${valido(p) ? "lucro " + brl(num(p.lucro) - taxaDe(p)) : ""}</div></div></div>`;
@@ -430,7 +445,7 @@ input:focus{border-color:var(--verde)}
     $("alertas").innerHTML = al.length ? al.map(([c, i, t, s, ir, f]) => `<div class="alerta" data-ir="${ir}" data-f="${f}"><div class="ic ${c}">${i}</div><div class="tx">${t}<small>${esc(s)}</small></div><div class="seta">›</div></div>`).join("") : '<div class="vazio">Tudo em dia por aqui ✨</div>';
     const crit = S.itensOk ? estoqueCritico().length : 0;
     $("bdgProd").textContent = crit; $("bdgProd").classList.toggle("hide", !crit);
-    const ult = S.pedidos.filter((x) => diaDe(x.criado) === hoje()).slice(0, 5);
+    const ult = S.pedidos.filter((x) => x._d === hoje()).slice(0, 5);
     $("iLista").innerHTML = ult.length ? ult.map((x) => linhaPedido(x)).join("") : '<div class="vazio">Nenhum pedido hoje ainda.</div>';
     // status ao vivo
     const ok = S.est?.ultimo_ok ? (Date.now() - new Date(S.est.ultimo_ok)) / 60000 : 999;
@@ -471,12 +486,12 @@ input:focus{border-color:var(--verde)}
     // gráfico diário (mínimo 14 dias)
     const dias = pr.dias.length >= 7 ? pr.dias : Array.from({ length: 14 }, (_, i) => diaMenos(13 - i));
     const fat = {}, real = {};
-    S.pedidos.filter(valido).forEach((p) => { const d = diaDe(p.criado); fat[d] = (fat[d] || 0) + num(p.total); real[d] = (real[d] || 0) + num(p.lucro) - taxaDe(p); });
+    S.pedidos.filter(valido).forEach((p) => { const d = p._d; fat[d] = (fat[d] || 0) + num(p.total); real[d] = (real[d] || 0) + num(p.lucro) - taxaDe(p); });
     dias.forEach((d) => (real[d] = (real[d] || 0) - num(S.ads[d]?.gasto)));
     barrasDia("vGraf", dias, fat, real, S.cfg.meta);
     $("vGrafT").textContent = dias.length + " dias"; $("vGrafS").textContent = brl0(dias.reduce((s, d) => s + (fat[d] || 0), 0)) + " · real " + brl0(dias.reduce((s, d) => s + (real[d] || 0), 0));
     // horas
-    const hrs = Array(24).fill(0); n.pagos.forEach((p) => (hrs[Math.floor(minDe(p.criado) / 60)] += num(p.total)));
+    const hrs = Array(24).fill(0); n.pagos.forEach((p) => (hrs[Math.floor(p._m / 60)] += num(p.total)));
     const mh = Math.max(1, ...hrs), bw = 340 / 24; let sh = "";
     hrs.forEach((v, i) => { const h = (v / mh) * 84; sh += `<rect x="${i * bw + 1.5}" y="${88 - h}" width="${bw - 3}" height="${h}" rx="2" fill="${v === mh && v > 0 ? "#22d38a" : "#2f3c4d"}"/>`; if (i % 3 === 0) sh += `<text x="${i * bw + bw / 2}" y="104" font-size="9" text-anchor="middle" fill="#8a97a8">${i}h</text>`; });
     $("vHoras").innerHTML = sh;
@@ -492,10 +507,10 @@ input:focus{border-color:var(--verde)}
     let l = q ? S.pedidos.filter((p) => String(p.numero).includes(q)) : sel;
     l = l.filter((p) => f === "todos" || (f === "pagos" && valido(p)) || (f === "pend" && !p.pago && p.status !== "cancelled") || (f === "canc" && p.status === "cancelled") || (f === "ret" && p.entrega === "retirada") || (f === "ent" && p.entrega !== "retirada"));
     $("vPedT").textContent = l.length + (l.length === 1 ? " pedido" : " pedidos");
-    $("vLista").innerHTML = l.length ? l.slice(0, 120).map((p) => linhaPedido(p, S.per.v !== "hoje" || !!q)).join("") : '<div class="vazio">Nenhum pedido com esse filtro.</div>';
+    $("vLista").innerHTML = l.length ? l.slice(0, 60).map((p) => linhaPedido(p, S.per.v !== "hoje" || !!q)).join("") : '<div class="vazio">Nenhum pedido com esse filtro.</div>';
   }
 
-  function idsPeriodo(p) { const pr = periodo(p); return new Set(dentro(S.pedidos, pr.dias).filter(valido).map((x) => x.id)); }
+  function idsPeriodo(p) { return (memo["ids" + p] ||= (() => { const pr = periodo(p); return new Set(dentro(S.pedidos, pr.dias).filter(valido).map((x) => x.id)); })()); }
   function agrupar(lista) {
     const g = {};
     lista.forEach((i) => {
@@ -505,7 +520,8 @@ input:focus{border-color:var(--verde)}
     });
     return Object.values(g);
   }
-  function estoqueCritico() {
+  function estoqueCritico() { return (memo.crit ||= estoqueCritico0()); }
+  function estoqueCritico0() {
     const ids = idsPeriodo("30");
     return agrupar(S.itens.filter((i) => ids.has(i.pedido_id))).sort((a, b) => b.qtd - a.qtd).slice(0, 50)
       .filter((x) => x.ean && S.custos[x.ean] && num(S.custos[x.ean].estoque) <= S.cfg.estMin)
@@ -559,7 +575,7 @@ input:focus{border-color:var(--verde)}
     distribuicao("aOrgDist", "aOrgLeg", [{ n: "Meta Ads", c: "#4f8cff", v: gm, txt: brl0(gm) }, { n: "Google Ads", c: "#ffb547", v: gg, txt: brl0(gg) }]);
     const gd = dias.length >= 7 ? dias : Array.from({ length: 14 }, (_, i) => diaMenos(13 - i));
     const fat = {}, inv = {};
-    S.pedidos.filter(valido).forEach((p) => { const d = diaDe(p.criado); fat[d] = (fat[d] || 0) + num(p.total); });
+    S.pedidos.filter(valido).forEach((p) => { const d = p._d; fat[d] = (fat[d] || 0) + num(p.total); });
     gd.forEach((d) => (inv[d] = num(S.ads[d]?.gasto)));
     barrasDia("aGraf", gd, fat, inv, 0, "#4f8cff");
     $("aGrafS").textContent = gd.length + " dias";
@@ -579,18 +595,17 @@ input:focus{border-color:var(--verde)}
     const campos = { cMeta: S.cfg.meta, cEst: S.cfg.estMin, cPix: S.cfg.taxas.pix, cCred: S.cfg.taxas.credit_card, cParc: S.cfg.taxas.parcela_extra, cDeb: S.cfg.taxas.debit_card, cBol: S.cfg.taxas.boleto, cWal: S.cfg.taxas.wallet ?? 0, cOut: S.cfg.taxas.outro ?? 0 };
     for (const [id, v] of Object.entries(campos)) if (document.activeElement !== $(id)) $(id).value = String(v).replace(".", ",");
     $("rod").textContent = (NATIVO ? "App Android" : STANDALONE ? "App instalado" : "Versão web") + " · v" + (C.versao || "dev");
-    statusPush();
   }
 
   // ---------- Detalhe do pedido ----------
   async function abrirPedido(id) {
     const p = S.pedidos.find((x) => x.id == id); if (!p) return;
-    $("folhaC").innerHTML = `<h2>Pedido #${p.numero}</h2><p>${dataCurta(diaDe(p.criado))} às ${hora(p.criado)} · ${p.entrega} · ${(METODOS[p.metodo] || METODOS.outro)[0]}${num(p.parcelas) > 1 ? " " + p.parcelas + "x" : ""}</p><div class="vazio">Carregando itens…</div>`;
+    $("folhaC").innerHTML = `<h2>Pedido #${p.numero}</h2><p>${dataCurta(p._d)} às ${hora(p.criado)} · ${p.entrega} · ${(METODOS[p.metodo] || METODOS.outro)[0]}${num(p.parcelas) > 1 ? " " + p.parcelas + "x" : ""}</p><div class="vazio">Carregando itens…</div>`;
     $("folha").classList.remove("hide");
     const { data } = await sb.from("itens").select("nome,ean,qtd,preco,custo_unit").eq("pedido_id", p.id).order("linha");
     const its = (data || []).map((i) => `<div class="prod"><div class="nm">${esc(i.nome)}<small>${int(i.qtd)} × ${brl(num(i.preco))}${i.custo_unit != null ? " · custo " + brl(num(i.custo_unit)) : ""}</small></div><div class="vv">${brl(num(i.preco) * num(i.qtd))}<small class="${i.custo_unit == null ? "r" : ""}">${i.custo_unit != null ? "lucro " + brl((num(i.preco) - num(i.custo_unit)) * num(i.qtd)) : "sem custo"}</small></div></div>`).join("");
     const taxa = taxaDe(p);
-    $("folhaC").innerHTML = `<h2>Pedido #${p.numero}</h2><p>${dataCurta(diaDe(p.criado))} às ${hora(p.criado)} · ${p.entrega} · ${(METODOS[p.metodo] || METODOS.outro)[0]}${num(p.parcelas) > 1 ? " " + p.parcelas + "x" : ""} · ${p.status === "cancelled" ? "cancelado" : p.pago ? "pago" : "aguardando pagamento"}</p>
+    $("folhaC").innerHTML = `<h2>Pedido #${p.numero}</h2><p>${dataCurta(p._d)} às ${hora(p.criado)} · ${p.entrega} · ${(METODOS[p.metodo] || METODOS.outro)[0]}${num(p.parcelas) > 1 ? " " + p.parcelas + "x" : ""} · ${p.status === "cancelled" ? "cancelado" : p.pago ? "pago" : "aguardando pagamento"}</p>
       <div class="box">${its || '<div class="vazio">Sem itens</div>'}</div>
       <div class="grupo" style="margin-top:12px">
         <div class="status">Total <b>${brl(num(p.total))}</b></div>
@@ -611,6 +626,7 @@ input:focus{border-color:var(--verde)}
     if (t === "vendas" && filtro) { S.vFiltro = filtro; document.querySelectorAll("#vFiltro button").forEach((b) => b.classList.toggle("on", b.dataset.f === filtro)); desenharVendas(); }
     if (t === "produtos" && filtro) { S.pAba = filtro; document.querySelectorAll("#pAba button").forEach((b) => b.classList.toggle("on", b.dataset.t === filtro)); desenharProdutos(); }
     window.scrollTo(0, 0);
+    requestAnimationFrame(desenharAtual);
     try { localStorage.setItem("fc_tela", t); } catch (e) {}
   }
   document.addEventListener("click", (e) => {
@@ -624,8 +640,9 @@ input:focus{border-color:var(--verde)}
   });
   $("vFiltro").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.vFiltro = b.dataset.f; $("vFiltro").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharVendas(); });
   $("pAba").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.pAba = b.dataset.t; $("pAba").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharProdutos(); });
-  $("vBusca").addEventListener("input", desenharVendas);
-  $("pBusca").addEventListener("input", desenharProdutos);
+  const espera = (fn) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, 250); }; };
+  $("vBusca").addEventListener("input", espera(desenharVendas));
+  $("pBusca").addEventListener("input", espera(desenharProdutos));
   $("recarregar").onclick = () => { carregar(); toast("Atualizado"); };
 
   // ---------- Ajustes ----------
@@ -690,11 +707,12 @@ input:focus{border-color:var(--verde)}
     if (S.canal) sb.removeChannel(S.canal);
     S.canal = sb.channel("pedidos").on("postgres_changes", { event: "*", schema: "public", table: "pedidos" }, (m) => {
       const p = m.new; if (!p || !p.id) return;
+      prep(p);
       const i = S.pedidos.findIndex((x) => x.id === p.id), antes = i >= 0 ? S.pedidos[i] : null;
       if (i >= 0) S.pedidos[i] = p; else S.pedidos.unshift(p);
       S.pedidos.sort((a, b) => (a.criado < b.criado ? 1 : -1));
       if (p.pago && (!antes || !antes.pago) && p.status !== "cancelled") { S.ultimoId = p.id; toast("💰 Venda paga · " + brl(num(p.total)) + " · #" + p.numero); carregarItens(); }
-      desenharInicio(); desenharVendas();
+      marcar("inicio", "vendas", "anuncios");
     }).subscribe((st) => $("dot").classList.toggle("off", st !== "SUBSCRIBED"));
   }
 
@@ -713,8 +731,9 @@ input:focus{border-color:var(--verde)}
     let t = "inicio"; try { t = localStorage.getItem("fc_tela") || "inicio"; } catch (e) {}
     ir(["inicio", "vendas", "produtos", "anuncios", "ajustes"].includes(t) ? t : "inicio");
     await carregar(); aoVivo();
-    setInterval(carregar, 60000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar(); });
+    setTimeout(() => statusPush(), 1500);
+    setInterval(() => { if (!document.hidden) carregar(); }, 120000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - (S.carregadoEm || 0) > 45000) carregar(); });
   }
   sb.auth.getSession().then(({ data }) => { if (data.session) iniciar(); else $("login").classList.remove("hide"); });
 })();
