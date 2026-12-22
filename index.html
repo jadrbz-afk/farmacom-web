@@ -187,6 +187,59 @@ body{padding-top:env(safe-area-inset-top)}
 #login input:focus{border-color:#2BD37E}
 #login button{width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;color:#06281b;background:linear-gradient(135deg,#2BD37E,#6EE7B7);margin-top:8px;cursor:pointer}
 #lerro{color:#FF3B47;font-size:13px;min-height:18px}
+/* ---- Entregador ---- */
+.fc-tab .bd{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--fc-red);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.en-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.en-kpis div{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:12px;padding:12px 14px}
+.en-kpis b{display:block;font-size:24px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.en-kpis span{font-size:12px;color:var(--fc-muted)}
+.en-map{position:relative;height:300px;border-radius:14px;overflow:hidden;background:#0d1117;border:1px solid var(--fc-border)}
+.en-map .tl{position:absolute;width:256px;height:256px;filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.6);user-select:none;pointer-events:none}
+.en-map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.en-map .at{position:absolute;right:6px;bottom:4px;font-size:10px;color:#8B93A7;background:rgba(10,12,17,.7);padding:1px 5px;border-radius:4px}
+.en-map .vz{position:absolute;inset:0;display:grid;place-items:center;color:var(--fc-muted);font-size:13px;text-align:center;padding:20px}
+.en-map .rt{position:absolute;left:10px;bottom:10px;background:rgba(10,12,17,.85);border:1px solid var(--fc-border);border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.35;max-width:70%}
+.en-map .rt b{font-size:16px}
+.en-sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fc-dim);margin:6px 2px -4px;display:flex;justify-content:space-between}
+.en-list{display:flex;flex-direction:column;gap:12px}
+.en-c{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.en-c.sel{border-color:var(--fc-red);box-shadow:0 0 0 1px var(--fc-red) inset}
+.en-c.feito{opacity:.6}
+.en-top{display:flex;align-items:center;gap:10px}
+.en-n{width:30px;height:30px;border-radius:50%;background:var(--fc-red);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;flex:none}
+.en-c.ac .en-n{background:var(--fc-yel);color:#231a00}.en-c.feito .en-n{background:var(--fc-green);color:#06281b}
+.en-who{flex:1;min-width:0}
+.en-who b{font-size:15px}.en-who small{display:block;color:var(--fc-muted);font-size:12px}
+.en-pill{font-size:11px;font-weight:700;padding:4px 8px;border-radius:7px;white-space:nowrap}
+.en-pill.p{background:rgba(255,59,71,.15);color:#ff6b74}.en-pill.a{background:rgba(255,200,61,.15);color:var(--fc-yel)}.en-pill.e{background:rgba(43,211,126,.15);color:var(--fc-green)}
+.en-end{margin:10px 0 0;font-size:15px;font-weight:600;line-height:1.35}
+.en-end small{display:block;font-weight:400;color:var(--fc-muted);font-size:13px}
+.en-obs{margin-top:6px;font-size:12.5px;color:var(--fc-yel)}
+.en-eta{display:flex;gap:10px;margin-top:12px}
+.en-eta div{flex:1;background:var(--fc-panel2);border:1px solid var(--fc-border);border-radius:10px;padding:9px 11px}
+.en-eta b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.en-eta span{font-size:11.5px;color:var(--fc-muted)}
+.en-eta .atr b{color:var(--fc-red)}
+.en-prog{height:6px;border-radius:4px;background:var(--fc-panel2);margin-top:10px;overflow:hidden}
+.en-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--fc-yel),var(--fc-green));border-radius:4px}
+.en-pag{margin-top:10px;font-size:13px;font-weight:600}
+.en-pag.ok{color:var(--fc-green)}.en-pag.cob{color:var(--fc-yel)}
+.en-it{margin-top:8px;font-size:13px;color:var(--fc-muted)}
+.en-it summary{cursor:pointer;color:var(--fc-text)}
+.en-it ul{margin:6px 0 0;padding-left:18px}
+.en-ac{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.en-ac a,.en-ac button{display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;border-radius:10px;padding:10px 4px;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--fc-border);background:var(--fc-panel2);color:var(--fc-text);cursor:pointer;min-height:42px}
+.en-ac .big{grid-column:1/-1;font-size:15px;padding:13px;border:0}
+.en-ac .sai{background:var(--fc-red);color:#fff}
+.en-ac .ent{background:var(--fc-green);color:#06281b}
+.en-ac .conf{background:#fff;color:#000}
+.en-ac .zap{background:#1fae5b;border-color:#1fae5b;color:#fff}
+.en-ac .dsf{grid-column:1/-1;background:none;color:var(--fc-muted);font-weight:500}
+.en-vazio{background:var(--fc-panel);border:1px dashed var(--fc-border);border-radius:14px;padding:22px;text-align:center;color:var(--fc-muted);font-size:14px}
+.en-loja{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--fc-muted)}
+.en-loja b{color:var(--fc-text)}
+.en-loja button,.en-todas{border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--fc-border);background:var(--fc-panel2);color:var(--fc-text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.en-todas{background:var(--fc-blue);border-color:var(--fc-blue);color:#fff}
+@media (max-width:620px){.en-kpis{grid-template-columns:repeat(2,1fr)}.en-map{height:240px}}
 .hide{display:none!important}
 .fc-pane[hidden],[hidden]{display:none!important}
 </style>
@@ -233,6 +286,7 @@ body{padding-top:env(safe-area-inset-top)}
   <div class="fc-tabs" role="tablist" aria-label="Seções">
     <button class="fc-tab" role="tab" type="button" data-tab="geral" aria-selected="true">Visão geral</button>
     <button class="fc-tab" role="tab" type="button" data-tab="hoje" aria-selected="false">Hoje</button>
+    <button class="fc-tab" role="tab" type="button" data-tab="entregas" aria-selected="false">Entregador<span class="bd" id="enBadge" hidden></span></button>
     <button class="fc-tab" role="tab" type="button" data-tab="vendas" aria-selected="false">Vendas e lucro</button>
     <button class="fc-tab" role="tab" type="button" data-tab="anuncios" aria-selected="false">Anúncios</button>
     <button class="fc-tab" role="tab" type="button" data-tab="conteudo" aria-selected="false">Conteúdo</button>
@@ -284,6 +338,20 @@ body{padding-top:env(safe-area-inset-top)}
         </table>
       </div>
     </div>
+  </section>
+
+  <section class="fc-pane" id="entregas" role="tabpanel" aria-label="Entregador" hidden>
+    <div class="en-kpis" id="enKpis"></div>
+    <div class="fc-card" style="padding:14px">
+      <div class="en-map" id="enMapa"><div class="vz">Carregando mapa…</div></div>
+      <div class="en-loja" style="margin-top:12px"><span id="enLoja">Saída: RC Farma</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="en-todas" id="enTodas" target="_blank" rel="noopener" hidden>Rota com todas</a><button type="button" id="enAqui">Estou na loja: usar minha localização</button></span></div>
+    </div>
+    <div class="en-sec"><span>Para sair</span><span id="enQ1"></span></div>
+    <div class="en-list" id="enPend"></div>
+    <div class="en-sec"><span>A caminho</span><span id="enQ2"></span></div>
+    <div class="en-list" id="enCam"></div>
+    <div class="en-sec"><span>Entregues hoje</span><span id="enQ3"></span></div>
+    <div class="en-list" id="enFeitas"></div>
   </section>
 
   <section class="fc-pane" id="vendas" role="tabpanel" aria-label="Vendas e lucro" hidden>
@@ -988,6 +1056,7 @@ dash.calc('hoje', {
       sb.from('config').select('chave,valor').in('chave', ['ecossistema', 'projetos']).then((r) => r.data || []),
     ]);
     S.est = est; S.carrinhos = carr; S.pedidos = pedidos;
+    carregarEntregas().catch((e) => console.error('entregas', e));
     for (const c of cfg) { if (c.chave === 'ecossistema') ECO = c.valor || []; if (c.chave === 'projetos') PROJ = c.valor || []; }
     const valido = (p) => p.pago && p.status !== 'cancelled';
     // vendas por dia (mesmo formato do painel)
@@ -1097,6 +1166,200 @@ dash.calc('hoje', {
     } catch (e) { console.log(e); return 'erro'; }
   }
 
+  // ---- Entregador ----
+  const E = { lista: [], itens: new Map(), loja: null, sel: null, conf: null };
+  const brl = (v) => 'R$ ' + num(v).toFixed(2).replace('.', ',');
+  const kmTxt = (m) => (m >= 1000 ? (m / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(m) + ' m');
+  const minDe = (e) => (e.duracao_s ? Math.max(3, Math.ceil((e.duracao_s + 120) / 60)) : null); // trajeto + ~2 min p/ estacionar e entregar
+  const desde = (t) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(t)) / 60000)); return m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0'); };
+  const endTxt = (e) => [e.endereco, e.bairro, (e.cidade || 'Barra do Garças') + ' - MT'].filter(Boolean).join(', ');
+  const FORMA = { pix: 'Pix', credit_card: 'Cartão de crédito', debit_card: 'Cartão de débito', boleto: 'Boleto', cash: 'Dinheiro', offline: 'Pagar na entrega' };
+  const formaTxt = (f) => FORMA[String(f || '').toLowerCase()] || (f ? String(f) : 'Pagar na entrega');
+
+  async function carregarEntregas() {
+    const ini = new Date(Date.now() - 3 * 864e5).toISOString();
+    const [l, cfg] = await Promise.all([
+      sb.from('entregas').select('*').gte('criado', ini).order('criado').then((r) => r.data || []),
+      sb.from('config').select('valor').eq('chave', 'loja').maybeSingle().then((r) => r.data),
+    ]);
+    E.loja = cfg?.valor?.lat ? cfg.valor : null;
+    const hojeD = hoje();
+    E.lista = l.filter((e) => e.status !== 'entregue' || (e.entregue_em && dia(e.entregue_em) === hojeD));
+    const ids = E.lista.map((e) => e.pedido_id);
+    E.itens = new Map();
+    if (ids.length) {
+      const { data } = await sb.from('itens').select('pedido_id,nome,qtd').in('pedido_id', ids);
+      for (const i of data || []) { const k = String(i.pedido_id); if (!E.itens.has(k)) E.itens.set(k, []); E.itens.get(k).push(i); }
+    }
+    desenharEntregas();
+  }
+
+  function ordem() { // pendentes por chegada; a caminho por saída
+    const p = E.lista.filter((e) => e.status === 'pendente'), a = E.lista.filter((e) => e.status === 'a_caminho'), f = E.lista.filter((e) => e.status === 'entregue');
+    a.sort((x, y) => Date.parse(x.saiu_em || x.criado) - Date.parse(y.saiu_em || y.criado));
+    f.sort((x, y) => Date.parse(y.entregue_em) - Date.parse(x.entregue_em));
+    return { p, a, f };
+  }
+
+  function linkMaps(e) { return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + encodeURIComponent(e.lat && e.precisao === 'endereco' ? e.lat + ',' + e.lng : endTxt(e)); }
+  function linkWaze(e) { return e.lat && e.precisao === 'endereco' ? 'https://waze.com/ul?ll=' + e.lat + ',' + e.lng + '&navigate=yes' : 'https://waze.com/ul?q=' + encodeURIComponent(endTxt(e)) + '&navigate=yes'; }
+  function msgSaiu(e) {
+    const m = minDe(e);
+    return 'Oi, ' + e.nome + '! Aqui é da RC Farma 💊 Seu pedido nº ' + e.numero + ' acabou de sair para entrega' + (m ? ' e deve chegar em uns ' + m + ' minutos' : '') + '.' +
+      (!e.pago ? ' Valor a pagar na entrega: ' + brl(e.total) + '.' : '') + ' Qualquer coisa é só chamar aqui!';
+  }
+  const linkZap = (e, txt) => 'https://wa.me/' + e.telefone + (txt ? '?text=' + encodeURIComponent(txt) : '');
+
+  function cartao(e, n) {
+    const ac = e.status === 'a_caminho', ok = e.status === 'entregue';
+    const m = minDe(e);
+    let eta = '';
+    if (ok) {
+      const dur = e.saiu_em ? Math.round((Date.parse(e.entregue_em) - Date.parse(e.saiu_em)) / 60000) : null;
+      eta = '<div class="en-eta"><div><b>' + hm(e.entregue_em) + '</b><span>Entregue às</span></div><div><b>' + (dur != null ? dur + ' min' : '—') + '</b><span>Na rua</span></div></div>';
+    } else if (ac) {
+      const chega = Date.parse(e.saiu_em) + (m || 15) * 60000, falta = Math.round((chega - Date.now()) / 60000);
+      const prog = Math.min(100, Math.max(4, (Date.now() - Date.parse(e.saiu_em)) / (chega - Date.parse(e.saiu_em)) * 100));
+      eta = '<div class="en-eta"><div><b>~' + hm(chega) + '</b><span>Previsão de chegada</span></div><div class="' + (falta < 0 ? 'atr' : '') + '"><b>' + (falta >= 0 ? falta + ' min' : 'Atrasado ' + -falta + ' min') + '</b><span>' + (falta >= 0 ? 'Faltam' : 'Passou do previsto') + '</span></div></div><div class="en-prog"><i style="width:' + prog + '%"></i></div>';
+    } else {
+      eta = '<div class="en-eta"><div><b>' + (m ? m + ' min' : '…') + '</b><span>' + (m ? 'Tempo de entrega' : 'Calculando rota') + '</span></div><div><b>' + (e.distancia_m ? kmTxt(e.distancia_m) : '—') + '</b><span>Da RC Farma</span></div><div><b>' + desde(e.criado) + '</b><span>Esperando</span></div></div>';
+    }
+    const its = E.itens.get(String(e.pedido_id)) || [];
+    const qt = its.reduce((a, i) => a + num(i.qtd), 0);
+    const itens = its.length ? '<details class="en-it"><summary>' + qt + (qt === 1 ? ' item' : ' itens') + ' para conferir na sacola</summary><ul>' + its.map((i) => '<li>' + num(i.qtd) + '× ' + esc(i.nome) + '</li>').join('') + '</ul></details>' : '';
+    const pag = e.pago ? '<div class="en-pag ok">Pago · ' + esc(formaTxt(e.forma)) + '</div>' : '<div class="en-pag cob">Cobrar na entrega: ' + brl(e.total) + (formaTxt(e.forma) !== 'Pagar na entrega' ? ' · ' + esc(formaTxt(e.forma)) : '') + '</div>';
+    const tel = e.telefone ? '<a href="' + linkZap(e, ac ? 'Oi, ' + e.nome + '! Aqui é o entregador da RC Farma 🛵 Estou chegando com seu pedido nº ' + e.numero + '.' : '') + '" target="_blank" rel="noopener" class="zap" data-ev="x">WhatsApp</a><a href="tel:+' + e.telefone + '" data-ev="x">Ligar</a>' : '<button disabled>Sem telefone</button><button disabled>—</button>';
+    let principal = '';
+    if (e.status === 'pendente') principal = '<button class="big sai" data-ac="sair">Saiu para entrega' + (e.telefone ? ' · avisar cliente' : '') + '</button>';
+    if (ac) principal = E.conf === e.pedido_id ? '<button class="big conf" data-ac="entregar">Toque de novo para confirmar a entrega</button>' : '<button class="big ent" data-ac="pre">Entregue ✓</button>';
+    const acoes = ok ? '<div class="en-ac"><button class="dsf" data-ac="voltar">Desfazer: voltar para "a caminho"</button></div>'
+      : '<div class="en-ac">' + principal + '<a href="' + linkMaps(e) + '" target="_blank" rel="noopener" data-ev="x">Maps</a><a href="' + linkWaze(e) + '" target="_blank" rel="noopener" data-ev="x">Waze</a>' + tel + '</div>' + (ac ? '<div class="en-ac"><button class="dsf" data-ac="desfazer">Ainda não saiu? Voltar para "para sair"</button></div>' : '');
+    const pill = ok ? '<span class="en-pill e">Entregue</span>' : ac ? '<span class="en-pill a">A caminho</span>' : '<span class="en-pill p">Para sair</span>';
+    const aprox = e.lat && e.precisao && e.precisao !== 'endereco' ? ' · ponto no mapa aproximado (' + e.precisao + ')' : '';
+    return '<div class="en-c' + (ac ? ' ac' : '') + (ok ? ' feito' : '') + (E.sel === e.pedido_id ? ' sel' : '') + '" data-id="' + e.pedido_id + '">' +
+      '<div class="en-top"><span class="en-n">' + n + '</span><div class="en-who"><b>' + esc(e.nome) + '</b> <span style="color:var(--fc-muted)">· nº ' + e.numero + '</span><small>Pedido às ' + hm(e.criado) + aprox + '</small></div>' + pill + '</div>' +
+      '<div class="en-end">' + esc(e.endereco || 'Endereço não informado') + '<small>' + esc([e.complemento, e.bairro].filter(Boolean).join(' · ')) + '</small></div>' +
+      (e.obs ? '<div class="en-obs">Obs.: ' + esc(e.obs) + '</div>' : '') + eta + pag + itens + acoes + '</div>';
+  }
+
+  function desenharEntregas() {
+    const { p, a, f } = ordem();
+    const bd = $('enBadge'); if (bd) { const n = p.length + a.length; bd.hidden = !n; bd.textContent = n; }
+    const pane = $('entregas'); if (!pane) return;
+    const durs = f.filter((e) => e.saiu_em).map((e) => (Date.parse(e.entregue_em) - Date.parse(e.saiu_em)) / 60000);
+    const med = durs.length ? Math.round(durs.reduce((x, y) => x + y, 0) / durs.length) + ' min' : '—';
+    $('enKpis').innerHTML = '<div><b>' + p.length + '</b><span>Para sair</span></div><div><b>' + a.length + '</b><span>A caminho</span></div><div><b>' + f.length + '</b><span>Entregues hoje</span></div><div><b>' + med + '</b><span>Tempo médio na rua</span></div>';
+    const ativos = [...a, ...p];
+    if (!E.sel || !E.lista.some((e) => e.pedido_id === E.sel)) E.sel = ativos[0]?.pedido_id ?? null;
+    let n = 0; const num1 = new Map(); for (const e of [...p, ...a, ...f]) num1.set(e.pedido_id, ++n);
+    $('enPend').innerHTML = p.length ? p.map((e) => cartao(e, num1.get(e.pedido_id))).join('') : '<div class="en-vazio">Nenhuma entrega esperando. Pedidos pagos com entrega em Barra do Garças, Aragarças ou Pontal aparecem aqui sozinhos.</div>';
+    $('enCam').innerHTML = a.length ? a.map((e) => cartao(e, num1.get(e.pedido_id))).join('') : '<div class="en-vazio">Ninguém na rua agora.</div>';
+    $('enFeitas').innerHTML = f.length ? f.map((e) => cartao(e, num1.get(e.pedido_id))).join('') : '<div class="en-vazio">Nenhuma entrega concluída hoje.</div>';
+    $('enQ1').textContent = p.length || ''; $('enQ2').textContent = a.length || ''; $('enQ3').textContent = f.length || '';
+    const lj = E.loja;
+    $('enLoja').innerHTML = lj ? 'Saída: <b>RC Farma</b> · ' + esc(lj.endereco || '') + (lj.origem === 'gps' ? ' (ponto marcado na loja)' : ' (ponto aproximado)') : 'Ponto da loja ainda não definido';
+    // rota com todas (ordem: mais perto primeiro, a partir da loja)
+    const comPonto = ativos.filter((e) => e.lat);
+    const todas = $('enTodas');
+    if (comPonto.length > 1 && lj) {
+      const resto = [...comPonto], seq = []; let at = lj;
+      while (resto.length) { resto.sort((x, y) => Math.hypot(x.lat - at.lat, x.lng - at.lng) - Math.hypot(y.lat - at.lat, y.lng - at.lng)); at = resto.shift(); seq.push(at); }
+      const fim = seq.pop();
+      todas.href = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + lj.lat + ',' + lj.lng + '&destination=' + fim.lat + ',' + fim.lng + (seq.length ? '&waypoints=' + seq.map((e) => e.lat + ',' + e.lng).join('%7C') : '');
+      todas.textContent = 'Rota com as ' + comPonto.length + ' entregas'; todas.hidden = false;
+    } else todas.hidden = true;
+    if (!pane.hidden) desenharMapa(num1);
+  }
+
+  // mapa leve: blocos do OpenStreetMap + rota desenhada por cima (sem biblioteca)
+  function desenharMapa(num1) {
+    const el = $('enMapa'); const W = el.clientWidth, H = el.clientHeight; if (!W) return;
+    const lj = E.loja, sel = E.lista.find((e) => e.pedido_id === E.sel);
+    const ativos = E.lista.filter((e) => e.status !== 'entregue' && e.lat);
+    const pts = []; if (lj) pts.push(lj);
+    for (const e of ativos) pts.push(e);
+    const rota = sel && sel.status !== 'entregue' && Array.isArray(sel.rota) ? sel.rota : [];
+    for (const [la, ln] of rota) pts.push({ lat: la, lng: ln });
+    if (!pts.length) { el.innerHTML = '<div class="vz">O mapa aparece quando a loja e os pedidos tiverem endereço no mapa.</div>'; return; }
+    const P = (lat, lng, z) => { const s = 256 * 2 ** z, si = Math.sin(lat * Math.PI / 180); return [(lng + 180) / 360 * s, (0.5 - Math.log((1 + si) / (1 - si)) / (4 * Math.PI)) * s]; };
+    // foca na rota escolhida (ou em tudo)
+    const foco = rota.length ? [lj, sel, ...rota.map(([la, ln]) => ({ lat: la, lng: ln }))].filter((x) => x && x.lat) : pts;
+    let z = 17;
+    for (; z > 10; z--) {
+      const xy = foco.map((q) => P(q.lat, q.lng, z)); const xs = xy.map((v) => v[0]), ys = xy.map((v) => v[1]);
+      if (Math.max(...xs) - Math.min(...xs) < W - 70 && Math.max(...ys) - Math.min(...ys) < H - 130) break;
+    }
+    if (foco.length === 1) z = 15;
+    const xy = foco.map((q) => P(q.lat, q.lng, z)); const xs = xy.map((v) => v[0]), ys = xy.map((v) => v[1]);
+    const ox = (Math.max(...xs) + Math.min(...xs)) / 2 - W / 2, oy = (Math.max(...ys) + Math.min(...ys)) / 2 - H / 2 + 40; // sobra espaço embaixo para o quadro da rota
+    let h = '';
+    const max = 2 ** z;
+    for (let tx = Math.floor(ox / 256); tx <= Math.floor((ox + W) / 256); tx++)
+      for (let ty = Math.floor(oy / 256); ty <= Math.floor((oy + H) / 256); ty++) {
+        if (ty < 0 || ty >= max) continue;
+        h += '<img class="tl" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'" src="https://tile.openstreetmap.org/' + z + '/' + (((tx % max) + max) % max) + '/' + ty + '.png" style="left:' + (tx * 256 - ox) + 'px;top:' + (ty * 256 - oy) + 'px">';
+      }
+    const at = (q) => { const v = P(q.lat, q.lng, z); return [v[0] - ox, v[1] - oy]; };
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
+    if (rota.length > 1) {
+      const d = rota.map(([la, ln], i) => { const v = at({ lat: la, lng: ln }); return (i ? 'L' : 'M') + v[0].toFixed(1) + ' ' + v[1].toFixed(1); }).join('');
+      svg += '<path d="' + d + '" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="#FF3B47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    for (const e of ativos) {
+      const [x, y] = at(e), s = e.pedido_id === E.sel, cor = e.status === 'a_caminho' ? '#FFC83D' : '#FF3B47', r = s ? 15 : 11;
+      svg += '<g><circle cx="' + x + '" cy="' + y + '" r="' + (r + 3) + '" fill="#0A0C11" fill-opacity=".8"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + cor + '" stroke="#fff" stroke-width="' + (s ? 2.5 : 1.5) + '"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="' + (s ? 13 : 11) + '" font-weight="700" fill="' + (e.status === 'a_caminho' ? '#231a00' : '#fff') + '" font-family="system-ui,sans-serif">' + (num1.get(e.pedido_id) || '') + '</text></g>';
+    }
+    if (lj) { const [x, y] = at(lj); svg += '<g><rect x="' + (x - 17) + '" y="' + (y - 13) + '" width="34" height="26" rx="8" fill="#2BD37E" stroke="#fff" stroke-width="2"/><text x="' + x + '" y="' + (y + 4.5) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#06281b" font-family="system-ui,sans-serif">RC</text></g>'; }
+    svg += '</svg>';
+    let info = '';
+    if (sel && sel.status !== 'entregue') {
+      const m = minDe(sel);
+      info = '<div class="rt"><b>' + (m ? m + ' min' : 'Calculando…') + '</b>' + (sel.distancia_m ? ' · ' + kmTxt(sel.distancia_m) : '') + '<br><span style="color:#8B93A7">RC Farma → ' + esc(sel.nome) + (sel.bairro ? ', ' + esc(sel.bairro) : '') + '</span></div>';
+    }
+    el.innerHTML = h + svg + info + '<span class="at">© OpenStreetMap</span>';
+  }
+
+  async function mudar(e, campos) {
+    Object.assign(e, campos); desenharEntregas();
+    const { error } = await sb.from('entregas').update(campos).eq('pedido_id', e.pedido_id);
+    if (error) { alertaEn('Não salvou: ' + error.message); carregarEntregas(); }
+  }
+  function alertaEn(t) { const x = $('enLoja'); if (x) x.innerHTML = '<b style="color:#FF3B47">' + esc(t) + '</b>'; }
+
+  document.addEventListener('click', (ev) => {
+    const card = ev.target.closest && ev.target.closest('.en-c'); if (!card) return;
+    if (ev.target.closest('[data-ev]') || ev.target.closest('summary') || ev.target.closest('details ul')) return; // links abrem normalmente
+    const e = E.lista.find((x) => String(x.pedido_id) === card.dataset.id); if (!e) return;
+    const ac = ev.target.closest('[data-ac]')?.dataset.ac;
+    if (!ac) { if (E.sel !== e.pedido_id) { E.sel = e.pedido_id; desenharEntregas(); $('enMapa').scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
+    if (ac === 'sair') {
+      const agora = new Date().toISOString();
+      if (e.telefone) window.open(linkZap(e, msgSaiu({ ...e })), '_blank'); // abre o WhatsApp já com a mensagem pronta
+      E.sel = e.pedido_id; mudar(e, { status: 'a_caminho', saiu_em: agora });
+    }
+    if (ac === 'pre') { E.conf = e.pedido_id; desenharEntregas(); setTimeout(() => { if (E.conf === e.pedido_id) { E.conf = null; desenharEntregas(); } }, 4000); }
+    if (ac === 'entregar') { E.conf = null; E.sel = null; mudar(e, { status: 'entregue', entregue_em: new Date().toISOString() }); }
+    if (ac === 'desfazer') mudar(e, { status: 'pendente', saiu_em: null });
+    if (ac === 'voltar') mudar(e, { status: 'a_caminho', entregue_em: null });
+  });
+
+  $('enAqui').addEventListener('click', () => {
+    const b = $('enAqui');
+    if (!navigator.geolocation) { b.textContent = 'Localização indisponível neste aparelho'; return; }
+    b.textContent = 'Pegando localização…';
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      const v = { ...(E.loja || {}), lat: Math.round(pos.coords.latitude * 1e6) / 1e6, lng: Math.round(pos.coords.longitude * 1e6) / 1e6, origem: 'gps', endereco: (E.loja && E.loja.endereco) || 'Rua Cristóvão de Jesus · Jardim Nova Barra' };
+      const { error } = await sb.from('config').update({ valor: v }).eq('chave', 'loja');
+      if (error) { b.textContent = 'Não salvou: ' + error.message; return; }
+      await sb.from('entregas').update({ duracao_s: null, distancia_m: null, rota: null }).neq('status', 'entregue'); // recalcula as rotas a partir do ponto novo
+      b.textContent = 'Ponto da loja salvo ✓ (rotas recalculando)'; E.loja = v; carregarEntregas();
+    }, (err) => { b.textContent = err.code === 1 ? 'Permita a localização para o app' : 'Não deu para pegar a localização'; }, { enableHighAccuracy: true, timeout: 15000 });
+  });
+
+  document.querySelector('.fc-tab[data-tab="entregas"]').addEventListener('click', () => setTimeout(desenharEntregas, 30));
+  let enRz; window.addEventListener('resize', () => { clearTimeout(enRz); enRz = setTimeout(() => { if (!$('entregas').hidden) desenharEntregas(); }, 250); });
+  setInterval(() => { if (!document.hidden && !$('entregas').hidden && !E.conf) desenharEntregas(); }, 30000); // atualiza tempos e previsões
+
   // ---- menu ----
   $('fcMenu').addEventListener('click', async () => {
     const e = S.est || {}, h = (t) => (t ? hm(t) : '—');
@@ -1123,6 +1386,7 @@ dash.calc('hoje', {
   // ---- tempo real ----
   function aoVivo() {
     let t; sb.channel('pedidos').on('postgres_changes', { event: '*', schema: 'public', table: 'pedidos' }, () => { clearTimeout(t); t = setTimeout(carregar, 1500); }).subscribe();
+    let te; sb.channel('entregas').on('postgres_changes', { event: '*', schema: 'public', table: 'entregas' }, () => { clearTimeout(te); te = setTimeout(() => carregarEntregas().catch(() => {}), 800); }).subscribe();
   }
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const p = document.querySelector('.fc-pane:not([hidden])'); dash.redesenhar(p || document); }, 250); });
 
