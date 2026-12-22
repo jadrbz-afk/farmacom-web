@@ -60,6 +60,13 @@ nav.bar .bdg{position:absolute;margin-left:18px;margin-top:-2px;background:var(-
 .veredito b{display:block;margin-bottom:2px}.veredito.up{border-color:rgba(34,211,138,.4);background:rgba(34,211,138,.08)}.veredito.mid{border-color:rgba(255,194,75,.4);background:rgba(255,194,75,.07)}.veredito.dn{border-color:rgba(255,93,108,.4);background:rgba(255,93,108,.08)}
 .tab{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:0;font-size:13px}.tab div{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.tab div:nth-child(4n+1){text-align:left;color:var(--mut)}.tab .h{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}.tab div:nth-last-child(-n+4){border-bottom:0}
 .fun{display:flex;align-items:center;gap:10px;padding:7px 0}.fun .bx{height:26px;border-radius:8px;background:linear-gradient(90deg,#2f5fd0,#4f8cff);min-width:6px}.fun .nm{width:92px;font-size:12.5px;color:var(--mut)}.fun .vl{font-weight:700;font-size:14px;white-space:nowrap}.fun small{color:var(--mut);font-weight:500;margin-left:4px}
+.k.ig{background:linear-gradient(135deg,#5b2bd6 0%,#c13584 55%,#f77737 100%);border:0;box-shadow:0 12px 32px -14px rgba(193,53,132,.6)}.k.ig .l,.k.ig .s{color:rgba(255,255,255,.88)}.k.ig .v{font-size:34px;color:#fff}.k.ig .conta span{background:rgba(0,0,0,.2)}
+.post{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px;text-decoration:none;color:var(--txt)}
+.post .th{width:64px;height:80px;border-radius:10px;background:#1c2532 center/cover no-repeat;flex:none;position:relative}
+.post .th em{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:9.5px;font-weight:800;background:rgba(0,0,0,.65);color:#fff;border-radius:5px;padding:1px 5px;text-transform:uppercase}
+.post .cx{flex:1;min-width:0}.post .lg{font-size:13px;line-height:1.3;max-height:2.6em;overflow:hidden}.post .dt{font-size:11.5px;color:var(--mut);margin-top:3px}
+.post .ms{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mut);margin-top:6px}.post .ms b{color:var(--txt);font-weight:700}
+nav.bar button{font-size:10px}nav.bar svg{width:22px;height:22px}
 .car{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}.car .t1{display:flex;align-items:center;gap:8px}.car .t1 b{font-size:15px}.car .t1 .vl{margin-left:auto;font-weight:800}.car .pr{font-size:12.5px;color:var(--mut);margin:4px 0 8px;line-height:1.35}.car .ac{display:flex;gap:8px}.car .ac a,.car .ac button{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px 6px;font-size:13px;font-weight:700;border:1px solid var(--line);background:none;color:var(--txt)}.car .ac a.zap{background:#1fae5b;border-color:#1fae5b;color:#fff}.car.feito{opacity:.6}
 .tagv{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;white-space:nowrap;letter-spacing:.3px}.tagv.up{background:rgba(34,211,138,.16);color:var(--verde)}.tagv.mid{background:rgba(255,194,75,.16);color:var(--amar)}.tagv.dn{background:rgba(255,93,108,.16);color:var(--verm)}.tagv.no{background:#1f2834;color:var(--mut)}
 .k.lucro .l,.k.lucro .s{color:rgba(255,255,255,.85)}.k.lucro .v{font-size:32px;color:#fff}
@@ -267,6 +274,38 @@ input:focus{border-color:var(--verde)}
       <a class="link" href="https://claude.ai/artifact/5rK5jAtzG8cuBPE26Mtmyf" target="_blank" rel="noopener">Painel completo · Instagram e conteúdo ↗</a>
     </div>
 
+    <!-- INSTAGRAM -->
+    <div class="tela" id="t-instagram">
+      <h1 class="t">Instagram</h1><div class="sub" id="gSub">@rcfarmabg</div>
+      <div id="gDesc" class="hide alerta" style="cursor:default"><div class="ic vm">⚠</div><div class="tx">Instagram sem dados ainda<small id="gDescTx">Os números chegam pelo Windsor em até 30 minutos.</small></div></div>
+      <div class="grid">
+        <div class="k ig big">
+          <div class="l">Seguidores</div>
+          <div class="v" id="gSeg">—</div>
+          <div class="s" id="gSegS"></div>
+          <div class="conta" id="gSegConta"></div>
+        </div>
+      </div>
+      <div class="seg" data-per="g" style="margin-top:12px"><button data-p="7" class="on">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Mês</button></div>
+      <div class="grid">
+        <div class="k"><div class="l">Novos seguidores <span id="gNovD"></span></div><div class="v" id="gNov">—</div><div class="s" id="gNovS"></div></div>
+        <div class="k"><div class="l">Alcance médio/dia <span id="gAlcD"></span></div><div class="v" id="gAlc">—</div><div class="s">contas diferentes por dia</div></div>
+        <div class="k"><div class="l">Visualizações <span id="gViewD"></span></div><div class="v" id="gView">—</div><div class="s">posts, reels e stories</div></div>
+        <div class="k"><div class="l">Engajamento</div><div class="v" id="gEng">—</div><div class="s" id="gEngS"></div></div>
+        <div class="k"><div class="l">Posts publicados</div><div class="v" id="gPosts">—</div><div class="s" id="gPostsS"></div></div>
+        <div class="k"><div class="l">Contas engajadas</div><div class="v" id="gEngaj">—</div><div class="s" id="gEngajS"></div></div>
+      </div>
+      <div class="veredito" id="gVer"></div>
+      <div class="sec"><span>Alcance por dia</span><span id="gAlcT"></span></div>
+      <div class="chart"><div class="leg"><span><i style="background:#3a4a5e"></i>Alcance</span><span><i style="background:#e1306c"></i>Novos seguidores (×20)</span></div><svg id="gGraf" viewBox="0 0 340 150" width="100%" height="150"></svg></div>
+      <div class="sec"><span>Qual formato funciona melhor</span></div>
+      <div class="box"><div class="tab" id="gTipos"></div></div>
+      <div class="sec"><span>Conteúdos</span><span id="gPostT"></span></div>
+      <div class="chips" id="gOrd"><button data-o="alcance" class="on">Mais alcance</button><button data-o="eng">Mais engajamento</button><button data-o="compart">Mais compartilhados</button><button data-o="recentes">Mais recentes</button></div>
+      <div id="gLista"><div class="vazio">Carregando…</div></div>
+      <div class="nota">Alcance e engajamento de cada post são acumulados desde a publicação. Engajamento = (curtidas + comentários + compartilhamentos + salvos) ÷ alcance.</div>
+    </div>
+
     <!-- AJUSTES -->
     <div class="tela" id="t-ajustes">
       <h1 class="t">Ajustes</h1><div class="sub" id="ajConta"></div>
@@ -274,6 +313,7 @@ input:focus{border-color:var(--verde)}
         <h3>Conexões</h3>
         <div class="status">🛒 Loja Nuvemshop <b id="sLoja">—</b></div>
         <div class="status">📣 Anúncios (Meta + Google) <b id="sAds">—</b></div>
+        <div class="status">📸 Instagram <b id="sIg">—</b></div>
         <div class="status">🔔 Avisos neste aparelho <b id="sPush">—</b></div>
         <button class="prim hide" id="ativarPush" style="margin:6px 0 10px">Ativar avisos de venda</button>
       </div>
@@ -304,6 +344,7 @@ input:focus{border-color:var(--verde)}
     <button data-ir="vendas"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Vendas</button>
     <button data-ir="produtos"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>Produtos<span class="bdg hide" id="bdgProd"></span></button>
     <button data-ir="anuncios"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Anúncios</button>
+    <button data-ir="instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</button>
     <button data-ir="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
   </nav>
 </section>
@@ -344,7 +385,7 @@ input:focus{border-color:var(--verde)}
     return;
   }
   const sb = window.supabase.createClient(C.url, C.anon, { auth: { persistSession: true, autoRefreshToken: true } });
-  const S = { carrinhos: [], cFiltro: "todos", tela: "inicio", per: { v: "hoje", p: "30", a: "7" }, vFiltro: "todos", pAba: "vendidos", pedidos: [], itens: [], ads: {}, camp: [], custos: {}, custosData: null, est: null,
+  const S = { ig: { dia: {}, perfil: [], posts: [] }, gOrd: "alcance", carrinhos: [], cFiltro: "todos", tela: "inicio", per: { v: "hoje", p: "30", a: "7", g: "7" }, vFiltro: "todos", pAba: "vendidos", pedidos: [], itens: [], ads: {}, camp: [], custos: {}, custosData: null, est: null,
     cfg: { meta: 500, taxas: {}, estMin: 3 }, ultimoId: null, canal: null, itensOk: false };
 
   function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 3800); }
@@ -391,12 +432,15 @@ input:focus{border-color:var(--verde)}
   }
   async function carregar() {
     const desde = new Date(Date.now() - 64 * 864e5).toISOString(), dDia = diaMenos(64);
-    const [pr, ar, cr, er, , kr] = await Promise.all([
+    const [pr, ar, cr, er, , gd, gp, gq, kr] = await Promise.all([
       sb.from("pedidos").select("id,numero,criado,pago_em,pago,status,total,frete,produtos,custo,sem_custo,lucro,entrega,itens,metodo,parcelas").gte("criado", desde).order("criado", { ascending: false }).limit(8000),
       sb.from("ads_dia").select("dia,gasto,compras,receita").gte("dia", dDia),
       sb.from("ads_campanha").select("dia,origem,campanha,gasto,impressoes,cliques,compras,receita").gte("dia", dDia).limit(5000),
-      sb.from("sync_estado").select("ultimo_ok,ultimo_erro,ads_em,ads_erro,ads_fonte,carrinhos_em,carrinhos_erro").eq("id", 1).maybeSingle(),
+      sb.from("sync_estado").select("ultimo_ok,ultimo_erro,ads_em,ads_erro,ads_fonte,carrinhos_em,carrinhos_erro,ig_em,ig_erro").eq("id", 1).maybeSingle(),
       lerConfig(),
+      sb.from("ig_dia").select("dia,alcance,novos,views,engajados,interacoes").gte("dia", dDia),
+      sb.from("ig_perfil").select("dia,seguidores,posts,usuario").order("dia", { ascending: false }).limit(120),
+      sb.from("ig_posts").select("id,dia,tipo,legenda,alcance,views,curtidas,comentarios,compart,salvos,link,imagem").gte("dia", diaMenos(95)).order("dia", { ascending: false }).limit(400),
       sb.from("carrinhos").select("id,criado,total,itens,produtos,nome,telefone,link,contatado_em").gte("criado", desde).order("criado", { ascending: false }).limit(1500),
     ]);
 
@@ -406,6 +450,7 @@ input:focus{border-color:var(--verde)}
     S.camp = cr.data || [];
     S.est = er.data || null;
     S.carrinhos = (kr && kr.data ? kr.data : []).map(prep);
+    S.ig = { dia: Object.fromEntries((gd?.data || []).map((x) => [x.dia, x])), perfil: gp?.data || [], posts: gq?.data || [] };
     document.querySelectorAll(".sk").forEach((e) => e.classList.remove("sk"));
     S.carregadoEm = Date.now();
     desenharTudo();
@@ -436,9 +481,9 @@ input:focus{border-color:var(--verde)}
 
   // ---------- Desenho ----------
   const sujo = new Set();
-  const DESENHO = () => ({ inicio: desenharInicio, vendas: desenharVendas, produtos: desenharProdutos, anuncios: desenharAnuncios, ajustes: desenharAjustes });
+  const DESENHO = () => ({ inicio: desenharInicio, vendas: desenharVendas, produtos: desenharProdutos, anuncios: desenharAnuncios, instagram: desenharInstagram, ajustes: desenharAjustes });
   let memo = {};
-  function desenharTudo() { memo = {}; ["inicio", "vendas", "produtos", "anuncios", "ajustes"].forEach((t) => sujo.add(t)); desenharAtual(); }
+  function desenharTudo() { memo = {}; ["inicio", "vendas", "produtos", "anuncios", "instagram", "ajustes"].forEach((t) => sujo.add(t)); desenharAtual(); }
   function marcar(...ts) { memo = {}; ts.forEach((t) => sujo.add(t)); desenharAtual(); }
   function desenharAtual() { if (sujo.has(S.tela)) { sujo.delete(S.tela); try { DESENHO()[S.tela](); } catch (e) { console.log(e); } } }
 
@@ -728,11 +773,82 @@ input:focus{border-color:var(--verde)}
     }).join("") : `<div class="vazio">${conectado ? "Sem investimento neste período." : "Conecte os anúncios em Ajustes."}</div>`;
   }
 
+  const TIPOS = { reels: "Reels", foto: "Foto", carrossel: "Carrossel", video: "Vídeo", story: "Story" };
+  const engDe = (x) => num(x.curtidas) + num(x.comentarios) + num(x.compart) + num(x.salvos);
+  function desenharInstagram() {
+    const pr = periodo(S.per.g), dias = pr.dias.filter((d) => d < hoje()), ant = pr.ant;
+    const dd = (l) => l.map((d) => S.ig.dia[d]).filter(Boolean);
+    const cur = dd(dias), pre = dd(ant);
+    const soma = (l, k) => l.reduce((x, r) => x + num(r[k]), 0);
+    const perf = S.ig.perfil, atual = perf[0];
+    const temDados = cur.length || S.ig.posts.length || atual;
+    $("gDesc").classList.toggle("hide", !!temDados && !S.est?.ig_erro);
+    if (S.est?.ig_erro) $("gDescTx").textContent = "Erro ao ler o Instagram: " + S.est.ig_erro.slice(0, 120);
+    $("gSub").textContent = "@" + (atual?.usuario || "rcfarmabg") + (S.est?.ig_em ? " · atualizado às " + hora(S.est.ig_em) : "");
+    // seguidores
+    const novos = soma(cur, "novos"), novosA = soma(pre, "novos");
+    $("gSeg").textContent = atual ? int(atual.seguidores) : "—";
+    const ref = perf.find((x) => x.dia <= (dias[0] || hoje()));
+    $("gSegS").textContent = `+${int(novos)} novos seguidores em ${pr.nome}` + (cur.length ? ` · ${(novos / cur.length).toFixed(1).replace(".", ",")} por dia` : "");
+    const mesesP = novos > 0 && cur.length ? Math.ceil(((Math.ceil((num(atual?.seguidores) + 1) / 500) * 500) - num(atual?.seguidores)) / (novos / cur.length)) : 0;
+    $("gSegConta").innerHTML = (atual ? `<span>${int(atual.posts)} posts no perfil</span>` : "") + (mesesP ? `<span>${int(Math.ceil((num(atual.seguidores) + 1) / 500) * 500)} seguidores em ~${mesesP} dias</span>` : "") + (ref && ref !== atual ? `<span>${num(atual.seguidores) - num(ref.seguidores) >= 0 ? "+" : ""}${int(num(atual.seguidores) - num(ref.seguidores))} no saldo</span>` : "");
+    // KPIs
+    $("gNov").textContent = "+" + int(novos); $("gNovD").innerHTML = delta(novos, novosA); $("gNovS").textContent = pre.length ? "antes +" + int(novosA) : "";
+    const alc = cur.length ? soma(cur, "alcance") / cur.length : 0, alcA = pre.length ? soma(pre, "alcance") / pre.length : 0;
+    $("gAlc").textContent = int(alc); $("gAlcD").innerHTML = delta(alc, alcA);
+    const vw = soma(cur, "views"), vwA = soma(pre, "views");
+    $("gView").textContent = int(vw); $("gViewD").innerHTML = delta(vw, vwA);
+    const set = new Set(pr.dias), posts = S.ig.posts.filter((x) => set.has(x.dia) && x.tipo !== "story");
+    const pAlc = posts.reduce((x, p) => x + num(p.alcance), 0), pEng = posts.reduce((x, p) => x + engDe(p), 0);
+    const taxa = pAlc > 0 ? pEng / pAlc : 0;
+    $("gEng").textContent = pAlc > 0 ? pct(taxa) : "—";
+    $("gEngS").textContent = `${int(pEng)} interações nos posts`;
+    const semanas = Math.max(1, pr.dias.length / 7);
+    $("gPosts").textContent = int(posts.length);
+    $("gPostsS").textContent = `${(posts.length / semanas).toFixed(1).replace(".", ",")} por semana`;
+    $("gEngaj").textContent = int(soma(cur, "engajados")); $("gEngajS").textContent = int(soma(cur, "interacoes")) + " interações no perfil";
+    // formatos
+    const tp = {};
+    posts.forEach((x) => { const t = (tp[x.tipo] ||= { n: 0, alc: 0, eng: 0, comp: 0 }); t.n++; t.alc += num(x.alcance); t.eng += engDe(x); t.comp += num(x.compart); });
+    const lt = Object.entries(tp).sort((a, b) => b[1].alc / b[1].n - a[1].alc / a[1].n);
+    $("gTipos").innerHTML = `<div class="h">Formato</div><div class="h">Posts</div><div class="h">Alcance médio</div><div class="h">Engaj.</div>` +
+      (lt.length ? lt.map(([k, t], i) => `<div>${i === 0 ? "🏆 " : ""}${TIPOS[k] || k}</div><div>${t.n}</div><div>${int(t.alc / t.n)}</div><div>${t.alc ? pct(t.eng / t.alc, 1) : "—"}</div>`).join("") : `<div style="grid-column:1/-1;text-align:center;color:var(--mut)">Sem posts no período</div><div></div><div></div><div></div>`);
+    // veredito
+    const v = $("gVer"), melhor = lt[0], pior = lt[lt.length - 1];
+    if (!posts.length) { v.className = "veredito dn"; v.innerHTML = `<b>📭 Nenhum post em ${pr.nome}</b>Sem publicação, o alcance cai e os seguidores param de crescer.`; }
+    else {
+      const frases = [];
+      if (melhor && lt.length > 1 && pior[1].alc > 0) frases.push(`${TIPOS[melhor[0]]} alcança em média ${((melhor[1].alc / melhor[1].n) / (pior[1].alc / pior[1].n)).toFixed(1).replace(".", ",")}× mais que ${TIPOS[pior[0]]}.`);
+      const top = [...posts].sort((a, b) => num(b.alcance) - num(a.alcance))[0];
+      if (top) frases.push(`Melhor conteúdo: "${esc(String(top.legenda || "").split("\n")[0].slice(0, 50))}" com ${int(top.alcance)} de alcance.`);
+      frases.push(`Ritmo de ${(posts.length / semanas).toFixed(1).replace(".", ",")} posts por semana.`);
+      v.className = "veredito " + (novos >= novosA ? "up" : "mid");
+      v.innerHTML = `<b>${novos >= novosA ? "📈 Perfil crescendo" : "📉 Crescimento mais lento que no período anterior"}</b>${frases.join(" ")}`;
+    }
+    // gráfico
+    const gdias = Array.from({ length: Math.max(14, Math.min(30, pr.dias.length)) }, (_, i) => diaMenos(Math.max(14, Math.min(30, pr.dias.length)) - i));
+    const A = {}, B = {}; gdias.forEach((d) => { A[d] = num(S.ig.dia[d]?.alcance); B[d] = num(S.ig.dia[d]?.novos) * 20; });
+    barrasDia("gGraf", gdias, A, B, 0, "#e1306c");
+    $("gAlcT").textContent = gdias.length + " dias";
+    // lista de conteúdos
+    const o = S.gOrd;
+    const l = [...posts].sort((a, b) => o === "recentes" ? (a.dia < b.dia ? 1 : -1) : o === "eng" ? (num(b.alcance) ? engDe(b) / num(b.alcance) : 0) - (num(a.alcance) ? engDe(a) / num(a.alcance) : 0) : o === "compart" ? num(b.compart) - num(a.compart) : num(b.alcance) - num(a.alcance));
+    $("gPostT").textContent = posts.length + " no período";
+    $("gLista").innerHTML = l.length ? l.slice(0, 30).map((x) => {
+      const lg = esc(String(x.legenda || "(sem legenda)").replace(/\s+/g, " ").slice(0, 110));
+      const img = x.imagem ? `background-image:url('${esc(x.imagem)}')` : "";
+      return `<a class="post" href="${esc(x.link || "#")}" target="_blank" rel="noopener"><div class="th" style="${img}"><em>${TIPOS[x.tipo] || x.tipo}</em></div><div class="cx"><div class="lg">${lg}</div><div class="dt">${dataCurta(x.dia)} · engajamento ${num(x.alcance) ? pct(engDe(x) / num(x.alcance), 1) : "—"}</div>
+        <div class="ms"><span>👁 <b>${int(x.alcance)}</b></span><span>▶ <b>${int(x.views)}</b></span><span>❤ <b>${int(x.curtidas)}</b></span><span>💬 <b>${int(x.comentarios)}</b></span><span>↗ <b>${int(x.compart)}</b></span><span>🔖 <b>${int(x.salvos)}</b></span></div></div></a>`;
+    }).join("") : '<div class="vazio">Nenhum post neste período.</div>';
+  }
+  $("gOrd").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.gOrd = b.dataset.o; $("gOrd").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharInstagram(); });
+
   function desenharAjustes() {
     const e = S.est || {};
     const okLoja = e.ultimo_ok && Date.now() - new Date(e.ultimo_ok) < 5 * 60e3;
     $("sLoja").innerHTML = e.ultimo_erro ? '<span class="no">erro</span>' : okLoja ? `<span class="ok">ao vivo · ${hora(e.ultimo_ok)}</span>` : '<span class="wa">aguardando</span>';
     $("sAds").innerHTML = e.ads_erro ? '<span class="no">erro</span>' : e.ads_fonte ? `<span class="ok">conectado · ${hora(e.ads_em)}</span>` : '<span class="no">desconectado</span>';
+    $("sIg").innerHTML = e.ig_erro ? '<span class="no">erro</span>' : e.ig_em ? `<span class="ok">conectado · ${hora(e.ig_em)}</span>` : '<span class="wa">aguardando</span>';
     const campos = { cMeta: S.cfg.meta, cEst: S.cfg.estMin, cPix: S.cfg.taxas.pix, cCred: S.cfg.taxas.credit_card, cParc: S.cfg.taxas.parcela_extra, cDeb: S.cfg.taxas.debit_card, cBol: S.cfg.taxas.boleto, cWal: S.cfg.taxas.wallet ?? 0, cOut: S.cfg.taxas.outro ?? 0 };
     for (const [id, v] of Object.entries(campos)) if (document.activeElement !== $(id)) $(id).value = String(v).replace(".", ",");
     $("rod").textContent = (NATIVO ? "App Android" : STANDALONE ? "App instalado" : "Versão web") + " · v" + (C.versao || "dev");
@@ -777,7 +893,7 @@ input:focus{border-color:var(--verde)}
     const sg = e.target.closest(".seg[data-per] button"); if (sg) {
       const k = sg.parentElement.dataset.per; S.per[k] = sg.dataset.p;
       sg.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === sg));
-      ({ v: desenharVendas, p: desenharProdutos, a: desenharAnuncios })[k]();
+      ({ v: desenharVendas, p: desenharProdutos, a: desenharAnuncios, g: desenharInstagram })[k]();
     }
   });
   $("vCarF").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.cFiltro = b.dataset.c; $("vCarF").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharVendas(); });
@@ -872,7 +988,7 @@ input:focus{border-color:var(--verde)}
     $("iosDica").classList.toggle("hide", !(IOS && !STANDALONE && !NATIVO));
     const { data } = await sb.auth.getUser(); $("ajConta").textContent = data?.user?.email ? "Conectado como " + data.user.email : "";
     let t = "inicio"; try { t = localStorage.getItem("fc_tela") || "inicio"; } catch (e) {}
-    ir(["inicio", "vendas", "produtos", "anuncios", "ajustes"].includes(t) ? t : "inicio");
+    ir(["inicio", "vendas", "produtos", "anuncios", "instagram", "ajustes"].includes(t) ? t : "inicio");
     await carregar(); aoVivo();
     setTimeout(() => statusPush(), 1500);
     setInterval(() => { if (!document.hidden) carregar(); }, 120000);
