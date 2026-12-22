@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0b0f14">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0C11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,987 +14,1134 @@
 <title>Farmacom</title>
 <script src="config.js"></script>
 <script src="supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <style>
-:root{--bg:#0b0f14;--card:#121821;--card2:#171f2b;--line:#222c39;--txt:#e8eef5;--mut:#8a97a8;--verde:#22d38a;--verde2:#0ea371;--verm:#ff5d6c;--amar:#ffc24b;--azul:#5aa9ff;--meta:#4f8cff;--google:#ffb547}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--font-anthropic-sans:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:#0A0C11}
 body{padding-top:env(safe-area-inset-top)}
-button{font:inherit;color:inherit}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:12px 18px;background:#0b0f14;border-bottom:1px solid var(--line)}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.5px}.logo b{color:var(--verde)}
-.vivo{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(34,211,138,.6);animation:p 2s infinite}
-.dot.off{background:var(--mut);animation:none}
-@keyframes p{70%{box-shadow:0 0 0 8px rgba(34,211,138,0)}100%{box-shadow:0 0 0 0 rgba(34,211,138,0)}}
-.btn-i{background:none;border:0;color:var(--mut);font-size:19px;padding:4px 6px}
-main{padding:14px 16px calc(env(safe-area-inset-bottom) + 96px);max-width:620px;margin:0 auto}
-.tela{display:none}.tela.on{display:block}
-@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-h1.t{font-size:26px;letter-spacing:-.8px;margin:6px 2px 2px}.sub{color:var(--mut);font-size:13px;margin:0 2px 14px}
-/* navegação inferior */
-nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:space-around;background:#0f141c;border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
-nav.bar button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);font-size:11px;font-weight:600;padding:6px 0;border-radius:12px}
-nav.bar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-nav.bar button.on{color:var(--verde)}
-nav.bar .bdg{position:absolute;margin-left:18px;margin-top:-2px;background:var(--verm);color:#fff;font-size:10px;border-radius:10px;padding:0 5px;min-width:16px;text-align:center}
-/* blocos */
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px;gap:2px}
-.seg button{flex:1;border:0;background:none;color:var(--mut);padding:9px 0;border-radius:10px;font-weight:600;font-size:14px}
-.seg button.on{background:var(--card2);color:var(--txt);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
-.seg.mini{margin:0 0 10px}.seg.mini button{padding:7px 0;font-size:13px}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}
-.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);padding:7px 13px;border-radius:20px;font-size:13px;font-weight:600}
-.chips button.on{background:var(--txt);color:var(--bg);border-color:var(--txt)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.k{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
-.k .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
-.k .v{font-size:22px;font-weight:800;margin-top:6px;letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grid3 .k .v{font-size:18px}
-.k .s{font-size:12px;color:var(--mut);margin-top:2px}
-.k.big{grid-column:1/-1}
-.k.lucro{background:linear-gradient(135deg,#0f5c41 0%,#0ea371 55%,#22d38a 100%);border:0;box-shadow:0 12px 32px -14px rgba(34,211,138,.6)}
-.k.ads{background:linear-gradient(135deg,#17306b 0%,#2f5fd0 60%,#4f8cff 100%);border:0;box-shadow:0 12px 32px -14px rgba(79,140,255,.6)}
-.k.ads .l,.k.ads .s{color:rgba(255,255,255,.85)}.k.ads .v{font-size:32px;color:#fff}.k.ads .d.up{background:rgba(255,255,255,.22);color:#fff}.k.ads .d.dn{background:rgba(40,0,10,.35);color:#ffd5da}
-.veredito{margin-top:10px;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;border:1px solid var(--line);background:var(--card)}
-.veredito b{display:block;margin-bottom:2px}.veredito.up{border-color:rgba(34,211,138,.4);background:rgba(34,211,138,.08)}.veredito.mid{border-color:rgba(255,194,75,.4);background:rgba(255,194,75,.07)}.veredito.dn{border-color:rgba(255,93,108,.4);background:rgba(255,93,108,.08)}
-.tab{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:0;font-size:13px}.tab div{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.tab div:nth-child(4n+1){text-align:left;color:var(--mut)}.tab .h{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}.tab div:nth-last-child(-n+4){border-bottom:0}
-.fun{display:flex;align-items:center;gap:10px;padding:7px 0}.fun .bx{height:26px;border-radius:8px;background:linear-gradient(90deg,#2f5fd0,#4f8cff);min-width:6px}.fun .nm{width:92px;font-size:12.5px;color:var(--mut)}.fun .vl{font-weight:700;font-size:14px;white-space:nowrap}.fun small{color:var(--mut);font-weight:500;margin-left:4px}
-.k.ig{background:linear-gradient(135deg,#5b2bd6 0%,#c13584 55%,#f77737 100%);border:0;box-shadow:0 12px 32px -14px rgba(193,53,132,.6)}.k.ig .l,.k.ig .s{color:rgba(255,255,255,.88)}.k.ig .v{font-size:34px;color:#fff}.k.ig .conta span{background:rgba(0,0,0,.2)}
-.post{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px;text-decoration:none;color:var(--txt)}
-.post .th{width:64px;height:80px;border-radius:10px;background:#1c2532 center/cover no-repeat;flex:none;position:relative}
-.post .th em{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:9.5px;font-weight:800;background:rgba(0,0,0,.65);color:#fff;border-radius:5px;padding:1px 5px;text-transform:uppercase}
-.post .cx{flex:1;min-width:0}.post .lg{font-size:13px;line-height:1.3;max-height:2.6em;overflow:hidden}.post .dt{font-size:11.5px;color:var(--mut);margin-top:3px}
-.post .ms{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mut);margin-top:6px}.post .ms b{color:var(--txt);font-weight:700}
-nav.bar button{font-size:10px}nav.bar svg{width:22px;height:22px}
-.car{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}.car .t1{display:flex;align-items:center;gap:8px}.car .t1 b{font-size:15px}.car .t1 .vl{margin-left:auto;font-weight:800}.car .pr{font-size:12.5px;color:var(--mut);margin:4px 0 8px;line-height:1.35}.car .ac{display:flex;gap:8px}.car .ac a,.car .ac button{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:9px 6px;font-size:13px;font-weight:700;border:1px solid var(--line);background:none;color:var(--txt)}.car .ac a.zap{background:#1fae5b;border-color:#1fae5b;color:#fff}.car.feito{opacity:.6}
-.tagv{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;white-space:nowrap;letter-spacing:.3px}.tagv.up{background:rgba(34,211,138,.16);color:var(--verde)}.tagv.mid{background:rgba(255,194,75,.16);color:var(--amar)}.tagv.dn{background:rgba(255,93,108,.16);color:var(--verm)}.tagv.no{background:#1f2834;color:var(--mut)}
-.k.lucro .l,.k.lucro .s{color:rgba(255,255,255,.85)}.k.lucro .v{font-size:32px;color:#fff}
-.conta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.conta span{background:rgba(0,0,0,.18);border-radius:20px;padding:3px 9px;font-size:12px;color:#eafff5}
-.d{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;vertical-align:3px;letter-spacing:0}
-.d.up{background:rgba(34,211,138,.15);color:var(--verde)}.d.dn{background:rgba(255,93,108,.15);color:var(--verm)}
-.k.lucro .d.up{background:rgba(255,255,255,.22);color:#fff}.k.lucro .d.dn{background:rgba(80,0,10,.3);color:#ffd5da}
-.barra{height:10px;background:#1c2532;border-radius:10px;overflow:hidden;margin:10px 0 6px}
-.barra i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#0ea371,#7cf0bd);transition:width .8s}
-.barra i.ok{background:linear-gradient(90deg,#ffc24b,#ffe39b)}
-.linha{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);gap:8px}
-.sec{margin:22px 2px 10px;font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.sec a{color:var(--verde);text-transform:none;letter-spacing:0;font-weight:600;font-size:13px;text-decoration:none}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
-.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px 8px}
-.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);padding:0 6px 8px;flex-wrap:wrap}.leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.alerta{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
-.alerta .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none}
-.alerta .tx{flex:1;font-size:14px}.alerta .tx small{display:block;color:var(--mut);font-size:12px}
-.alerta .seta{color:var(--mut)}
-.ic.am{background:rgba(255,194,75,.14)}.ic.vm{background:rgba(255,93,108,.14)}.ic.az{background:rgba(90,169,255,.14)}.ic.vd{background:rgba(34,211,138,.14)}
-.prod{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
-.prod:last-child{border-bottom:0}
-.prod .pos{width:22px;color:var(--mut);font-size:12px;text-align:center;flex:none}
-.prod .nm{flex:1;font-size:14px;line-height:1.25;min-width:0}.prod .nm small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
-.prod .vv{text-align:right;font-weight:700;font-size:14px;white-space:nowrap}.prod .vv small{display:block;color:var(--verde);font-weight:600;font-size:12px}
-.prod .vv small.r{color:var(--verm)}.prod .vv small.m{color:var(--mut)}
-.est{font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(255,93,108,.15);color:var(--verm);white-space:nowrap}
-.est.zero{background:var(--verm);color:#fff}
-.org{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;margin-right:6px;vertical-align:1px}
-.org.meta{background:rgba(79,140,255,.16);color:var(--meta)}.org.google{background:rgba(255,181,71,.16);color:var(--google)}
-.ped{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
-.ped .n{font-weight:700}.ped .h{font-size:12px;color:var(--mut)}
-.ped .r{margin-left:auto;text-align:right}.ped .t{font-weight:800}.ped .lu{font-size:12px;color:var(--verde)}
-.tag{font-size:11px;padding:2px 7px;border-radius:20px;margin-left:6px;font-weight:600}
-.tag.pago{background:rgba(34,211,138,.14);color:var(--verde)}.tag.pend{background:rgba(255,194,75,.14);color:var(--amar)}.tag.canc{background:rgba(255,93,108,.14);color:var(--verm)}
-.ped.novo{animation:novo 2.4s ease}@keyframes novo{0%{background:#1d4d3a}100%{background:var(--card)}}
-.dist{display:flex;height:12px;border-radius:8px;overflow:hidden;margin:10px 0}
-.dist i{display:block;height:100%}
-.legd{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px}
-.legd span{display:flex;align-items:center;gap:7px}.legd b{margin-left:auto}.legd em{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
-.vazio{color:var(--mut);text-align:center;padding:18px;font-size:14px}
-.nota{font-size:12px;color:var(--mut);margin-top:8px;padding:0 4px}
-.busca{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 14px;font-size:15px;margin:0 0 10px;outline:none}
-.link{display:block;text-align:center;margin:14px 0 4px;padding:13px;border-radius:14px;border:1px solid var(--line);color:var(--txt);text-decoration:none;font-weight:600;background:var(--card)}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 62px);transform:translateX(-50%) translateY(-30px);opacity:0;transition:.35s;background:#0ea371;color:#fff;padding:11px 16px;border-radius:14px;font-weight:700;z-index:20;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);max-width:90vw;pointer-events:none}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-.fundo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:15;display:flex;align-items:flex-end;justify-content:center}
-.folha{background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:620px;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);max-height:88vh;overflow:auto;animation:sobe .25s ease}
-@keyframes sobe{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-.folha .puxa{width:40px;height:5px;border-radius:5px;background:#2c3747;margin:0 auto 12px}
-.folha h2{margin:0 0 4px;font-size:20px}.folha p{color:var(--mut);font-size:13px;margin:0 0 12px}
-.campo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.campo label{font-size:14px}.campo input{width:110px;margin:0;text-align:right;padding:10px}
-.grupo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 14px;margin-bottom:12px}
-.grupo .campo:last-child{border-bottom:0}
-.grupo h3{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px;margin:12px 0 2px}
-.status{display:flex;align-items:center;gap:8px;font-size:14px;padding:10px 0;border-bottom:1px solid var(--line)}
-.status:last-child{border-bottom:0}.status b{margin-left:auto;font-size:13px}
-.ok{color:var(--verde)}.no{color:var(--verm)}.wa{color:var(--amar)}
-#login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px;max-width:420px;margin:0 auto}
-#login img{width:72px;height:72px;border-radius:18px;margin-bottom:18px}
-#login h1{margin:0 0 4px;font-size:28px;letter-spacing:-.8px}#login p{color:var(--mut);margin:0 0 22px}
-input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:14px;font-size:16px;margin-bottom:10px;outline:none}
-input:focus{border-color:var(--verde)}
-.prim{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;color:#06281b;background:linear-gradient(135deg,#22d38a,#7cf0bd);margin-top:12px}
-.sec2{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:15px;font-weight:600;color:var(--txt);background:none;margin-top:8px}
-.erro{color:var(--verm);font-size:13px;min-height:18px}
-.ios{background:linear-gradient(135deg,#1b2a44,#14304a);border:1px solid #27446b;border-radius:16px;padding:14px;margin-bottom:12px;font-size:14px}
-.ios b{display:block;margin-bottom:4px}
+<style>
+#dash-root{--dash-gutter:0}
+.fc{--fc-bg:#0A0C11;--fc-panel:#11141B;--fc-panel2:#161A23;--fc-border:#212734;--fc-text:#E8EBF2;--fc-muted:#8B93A7;--fc-dim:#5D6578;--fc-grid:#1C212C;--fc-red:#FF3B47;--fc-red-2:#5A1E25;--fc-yel:#FFC83D;--fc-green:#2BD37E;--fc-blue:#4C8DFF;--fc-r:14px;--fc-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  background:var(--fc-bg);color:var(--fc-text);font-family:var(--font-anthropic-sans);min-height:100vh;padding:0 0 40px;
+  background-image:radial-gradient(900px 400px at 85% -10%,rgba(255,59,71,.10),transparent 60%),radial-gradient(700px 300px at -10% 0%,rgba(76,141,255,.07),transparent 60%)}
+.fc *{box-sizing:border-box}
+.fc-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(16px,3vw,32px);background:rgba(10,12,17,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--fc-border)}
+.fc-logo{display:flex;align-items:center;gap:10px}
+.fc-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#FF3B47,#C3101C);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 6px 18px rgba(255,59,71,.35)}
+.fc-word{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.fc-word span{color:var(--fc-muted);font-weight:400;font-size:13px;margin-left:8px}
+.fc-live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fc-muted);font-family:var(--fc-mono)}
+.fc-pulse{width:8px;height:8px;border-radius:50%;background:var(--fc-green);box-shadow:0 0 0 0 rgba(43,211,126,.6)}
+@media (prefers-reduced-motion:no-preference){.fc-pulse{animation:fcp 2s infinite}@keyframes fcp{0%{box-shadow:0 0 0 0 rgba(43,211,126,.55)}70%{box-shadow:0 0 0 8px rgba(43,211,126,0)}100%{box-shadow:0 0 0 0 rgba(43,211,126,0)}}}
+.fc-wrap{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,32px) 0;display:flex;flex-direction:column;gap:22px}
+.fc-hello{display:flex;flex-direction:column;gap:6px}
+.fc-eyebrow{font-family:var(--fc-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fc-dim)}
+.fc-lead{font-size:clamp(17px,2.2vw,22px);line-height:1.45;margin:0;max-width:860px;letter-spacing:-.01em;color:var(--fc-muted)}
+.fc-lead b{color:var(--fc-text);font-weight:600;font-variant-numeric:tabular-nums}
+.fc-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--fc-border)}
+.fc-tabs::-webkit-scrollbar{display:none}
+.fc-tab{border:0;background:transparent;color:var(--fc-muted);font:inherit;font-size:14px;padding:12px 14px;cursor:pointer;white-space:nowrap;min-height:44px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.fc-tab:hover{color:var(--fc-text)}
+.fc-tab[aria-selected="true"]{color:var(--fc-text);border-bottom-color:var(--fc-red);font-weight:600}
+.fc-tab:focus-visible{outline:2px solid var(--fc-blue);outline-offset:-2px;border-radius:6px}
+.fc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--fc-border);border:1px solid var(--fc-border);border-radius:var(--fc-r);overflow:hidden}
+.fc-k{background:var(--fc-panel);padding:16px 18px 12px;min-width:0;display:flex;flex-direction:column}
+.fc-k .l{font-size:12px;color:var(--fc-muted);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fc-k .v{font-family:var(--fc-mono);font-size:clamp(20px,2.3vw,26px);font-weight:600;letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums;white-space:nowrap;min-height:1.2em}
+.fc-k .s{font-size:12px;color:var(--fc-dim);margin-top:4px;font-variant-numeric:tabular-nums}
+.fc-k .s span{color:var(--fc-muted)}
+.fc-spark{height:34px;margin-top:10px}
+.fc-spark svg{display:block;width:100%;height:34px}
+.fc-delta{font-family:var(--fc-mono);font-size:11px;padding:2px 7px;border-radius:6px;background:var(--fc-panel2);color:var(--fc-muted);white-space:nowrap;min-width:3ch;text-align:center}
+.fc-delta.up{color:var(--fc-green);background:rgba(43,211,126,.1)}
+.fc-delta.down{color:var(--fc-red);background:rgba(255,59,71,.12)}
+.fc-k.hero{background:linear-gradient(160deg,#1A0E12 0%,var(--fc-panel) 70%)}
+.fc-k.hero .v{color:#fff}
+.fc-pane{display:flex;flex-direction:column;gap:16px}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.fc-card{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:var(--fc-r);padding:18px 20px;min-width:0}
+.fc-card h2{font-size:14px;font-weight:600;margin:0;letter-spacing:-.01em}
+.fc-card .sub{font-size:12px;color:var(--fc-dim);margin:4px 0 0}
+.fc-chart{position:relative;min-height:230px;margin-top:12px}
+.fc-chart svg{display:block;width:100%}
+.fc-chart text{font-size:11px;fill:var(--fc-dim);font-family:var(--fc-mono)}
+.fc-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--fc-muted);margin-top:10px}
+.fc-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.fc-leg i.ln{height:2px;width:14px;border-radius:2px;vertical-align:3px}
+.fc-tip{position:absolute;pointer-events:none;background:#0D1016;border:1px solid var(--fc-border);box-shadow:0 12px 32px rgba(0,0,0,.5);border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.55;white-space:nowrap;z-index:2;color:var(--fc-text);font-family:var(--fc-mono)}
+.fc-tip b{font-weight:600}
+.fc-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column}
+.fc-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-top:1px solid var(--fc-grid);font-size:13px;align-items:center}
+.fc-row:first-child{border-top:0}
+.fc-row .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-row .r{font-family:var(--fc-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.fc-row .m{grid-column:1/-1;font-size:12px;color:var(--fc-dim);font-variant-numeric:tabular-nums}
+.fc-row .bar{grid-column:1/-1;height:4px;border-radius:999px;background:var(--fc-grid);overflow:hidden}
+.fc-row .bar i{display:block;height:100%;border-radius:999px}
+.neg{color:var(--fc-red)}
+.fc-status{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.fc-st{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:12px;background:var(--fc-panel2);border:1px solid var(--fc-border)}
+.fc-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;background:var(--fc-dim)}
+.fc-dot.ok{background:var(--fc-green);box-shadow:0 0 10px rgba(43,211,126,.6)}
+.fc-dot.atencao{background:var(--fc-yel);box-shadow:0 0 10px rgba(255,200,61,.5)}
+.fc-dot.pendente{background:var(--fc-red);box-shadow:0 0 10px rgba(255,59,71,.5)}
+.fc-st b{display:block;font-size:13px;font-weight:600}
+.fc-st span{display:block;font-size:12px;color:var(--fc-muted);margin-top:3px;line-height:1.45}
+.fc-tw{overflow-x:auto;margin-top:12px}
+.fc-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.fc-table th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fc-dim);padding:8px 10px;white-space:nowrap;border-bottom:1px solid var(--fc-border)}
+.fc-table td{padding:11px 10px;border-bottom:1px solid var(--fc-grid);vertical-align:top}
+.fc-table tbody tr:hover td{background:var(--fc-panel2)}
+.fc-table th.n,.fc-table td.n{text-align:right;white-space:nowrap;font-family:var(--fc-mono)}
+.fc-table td.cap{min-width:190px;max-width:330px;color:var(--fc-muted)}
+.fc-table a{color:var(--fc-text);text-decoration-color:var(--fc-border)}
+.fc-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:3px 8px;border-radius:6px;background:var(--fc-panel2);color:var(--fc-muted);white-space:nowrap;font-family:var(--fc-mono)}
+.fc-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--fc-dim)}
+.fc-pill.on{color:var(--fc-green);background:rgba(43,211,126,.1)}
+.fc-pill.on::before{background:var(--fc-green)}
+.fc-proj{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.fc-pj{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:var(--fc-r);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.fc-pj .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fc-pj b{font-size:14px;font-weight:600}
+.fc-pj .nx{font-size:13px;line-height:1.5;color:var(--fc-muted)}
+.fc-pj .mt{font-size:11px;color:var(--fc-dim);font-family:var(--fc-mono)}
+.fc-tag{font-size:11px;padding:3px 8px;border-radius:6px;white-space:nowrap;font-family:var(--fc-mono)}
+.fc-tag.andamento{background:rgba(76,141,255,.12);color:var(--fc-blue)}
+.fc-tag.aguardando{background:rgba(255,200,61,.12);color:var(--fc-yel)}
+.fc-tag.concluido{background:rgba(43,211,126,.1);color:var(--fc-green)}
+.fc-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
+.fc-mini div{background:var(--fc-panel2);border:1px solid var(--fc-border);border-radius:10px;padding:12px}
+.fc-mini .l{font-size:11px;color:var(--fc-dim)}
+.fc-mini .v{font-family:var(--fc-mono);font-size:18px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.fc-err{font-size:12px;color:var(--fc-dim);padding:20px 0;text-align:center}
+.fc-note{font-size:11px;color:var(--fc-dim);margin:12px 0 0;line-height:1.5}
+.fc .dash-skeleton{border-radius:6px}
+@media (prefers-reduced-motion:no-preference){.fc-row .bar i{transition:width var(--cds-dur-slow) var(--cds-ease-out)}}
+@media print{.fc-tabs,.fc-bar{position:static}.fc-tabs{display:none}}
+.fc-hoje-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fc-stale{color:var(--fc-yel)}
+
+/* polish v4 */
+.fc{--fc-green:#34D399;--fc-g1:#064E3B;--fc-g2:#059669;--fc-g3:#34D399}
+.fc-kpis{gap:12px;background:transparent;border:0;border-radius:0;overflow:visible}
+.fc-k{position:relative;border-radius:var(--fc-r);background:linear-gradient(180deg,#151922 0%,#10131A 100%);border:1px solid var(--fc-border);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:no-preference){.fc-k,.fc-card,.fc-pj{transition:transform .25s var(--cds-ease-out),border-color .25s}.fc-k:hover,.fc-card:hover,.fc-pj:hover{transform:translateY(-2px);border-color:#2C3445}}
+.fc-k.lucro{background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.18) 0%,transparent 45%),linear-gradient(135deg,var(--fc-g1) 0%,var(--fc-g2) 55%,var(--fc-g3) 100%);border-color:rgba(52,211,153,.45);box-shadow:0 0 0 1px rgba(52,211,153,.15) inset,0 18px 40px rgba(16,185,129,.28)}
+.fc-k.lucro .l,.fc-k.lucro .s,.fc-k.lucro .s span{color:rgba(255,255,255,.85)}
+.fc-k.lucro .v{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.18)}
+.fc-k.lucro .fc-delta,.fc-k.lucro .fc-delta.up,.fc-k.lucro .fc-delta.down{background:rgba(255,255,255,.18);color:#fff}
+.fc-k.hero:not(.lucro){background:radial-gradient(120% 140% at 100% 0%,rgba(255,59,71,.20) 0%,transparent 50%),linear-gradient(180deg,#171A23,#10131A)}
+.fc-k .l{font-weight:500;letter-spacing:.01em}
+.fc-card{background:linear-gradient(180deg,#131720 0%,#0F1218 100%);box-shadow:0 1px 0 rgba(255,255,255,.035) inset,0 12px 34px rgba(0,0,0,.22)}
+.fc-card h2{display:flex;align-items:center;gap:10px;font-size:15px}
+.fc-ic{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:var(--fc-panel2);border:1px solid var(--fc-border);flex:none}
+.fc-ic svg{width:15px;height:15px;stroke:var(--fc-muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc-ic.g{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3)}.fc-ic.g svg{stroke:var(--fc-green)}
+.fc-ic.r{background:rgba(255,59,71,.12);border-color:rgba(255,59,71,.3)}.fc-ic.r svg{stroke:var(--fc-red)}
+.fc-ic.y{background:rgba(255,200,61,.12);border-color:rgba(255,200,61,.3)}.fc-ic.y svg{stroke:var(--fc-yel)}
+.fc-ic.b{background:rgba(76,141,255,.12);border-color:rgba(76,141,255,.3)}.fc-ic.b svg{stroke:var(--fc-blue)}
+.fc-tabs{border-bottom:0;background:#0E1117;border:1px solid var(--fc-border);border-radius:12px;padding:4px;gap:4px;align-self:flex-start;max-width:100%}
+.fc-tab{border-bottom:0;margin:0;border-radius:9px;padding:9px 14px;min-height:40px}
+.fc-tab[aria-selected="true"]{background:linear-gradient(180deg,#1C212C,#161A23);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 4px 12px rgba(0,0,0,.3);border-bottom:0}
+.fc-tab[data-tab="hoje"]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fc-green);margin-right:7px;vertical-align:2px;box-shadow:0 0 8px rgba(52,211,153,.8)}
+.fc-lead{font-size:clamp(18px,2.4vw,24px)}
+.fc-lead b{background:linear-gradient(90deg,#fff,#C9D1E3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fc-lead b.ok{background:linear-gradient(90deg,#6EE7B7,#34D399);-webkit-background-clip:text;background-clip:text}
+.fc-row .bar{height:5px}
+.fc-mini div{background:linear-gradient(180deg,#171B25,#12151C)}
+.fc-st{background:linear-gradient(180deg,#171B25,#12151C)}
+.fc-bar{background:rgba(10,12,17,.72)}
+.fc-mark{width:32px;height:32px}
+
+.fc-hello{flex-direction:row;align-items:center;gap:10px;position:relative}
+.fc-sum summary{list-style:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--fc-panel2);border:1px solid var(--fc-border);transition:border-color .2s}
+.fc-sum summary::-webkit-details-marker{display:none}
+.fc-sum summary:hover,.fc-sum[open] summary{border-color:var(--fc-green)}
+.fc-sum summary:focus-visible{outline:2px solid var(--fc-blue);outline-offset:2px}
+.fc-sum summary svg{width:16px;height:16px;fill:none;stroke:var(--fc-muted);stroke-width:2;stroke-linecap:round}
+.fc-sum[open] summary svg{stroke:var(--fc-green)}
+.fc-sum-box{position:absolute;left:0;top:calc(100% + 10px);z-index:6;width:min(560px,calc(100vw - 32px));background:#0D1016;border:1px solid var(--fc-border);border-radius:14px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.fc-sum-box .fc-lead{font-size:15px;line-height:1.6}
+/* ---- extras do app ---- */
+.fc .dash-skeleton{color:transparent;background:linear-gradient(90deg,#141821,#1c212c,#141821);background-size:200% 100%;animation:fcsk 1.2s infinite}
+@keyframes fcsk{to{background-position:-200% 0}}
+.fc-right{display:flex;align-items:center;gap:10px}
+.fc-gear{background:none;border:1px solid var(--fc-border,#212734);border-radius:10px;width:34px;height:34px;display:grid;place-items:center;color:#8B93A7;cursor:pointer}
+.fc-gear svg{fill:currentColor}
+.fc-pulse.off{background:#5D6578!important;animation:none!important}
+.fc-menu{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.fc-menu .box{background:#11141B;border:1px solid #212734;border-radius:18px 18px 0 0;width:100%;max-width:560px;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);color:#E8EBF2;font-family:var(--font-anthropic-sans)}
+.fc-menu h3{margin:0 0 4px;font-size:18px}.fc-menu p{color:#8B93A7;font-size:13px;margin:0 0 12px}
+.fc-menu .st{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px solid #212734}
+.fc-menu .st b{font-weight:600}.fc-menu .ok{color:#2BD37E}.fc-menu .no{color:#FF3B47}.fc-menu .wa{color:#FFC83D}
+.fc-menu button{width:100%;margin-top:10px;padding:13px;border-radius:12px;border:1px solid #212734;background:none;color:#E8EBF2;font:inherit;font-weight:600;cursor:pointer}
+.fc-menu button.prim{background:#2BD37E;border-color:#2BD37E;color:#06281b}
+.fc-car-ac{display:flex;gap:8px;margin-top:8px;grid-column:1/-1}
+.fc-car-ac a,.fc-car-ac button{flex:1;text-align:center;text-decoration:none;border-radius:9px;padding:7px 6px;font-size:12.5px;font-weight:600;border:1px solid #212734;background:none;color:#E8EBF2;font-family:inherit;cursor:pointer}
+.fc-car-ac a.zap{background:#1fae5b;border-color:#1fae5b;color:#fff}
+.fc-row.feito{opacity:.55}
+#login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px;max-width:400px;margin:0 auto;color:#E8EBF2;font-family:var(--font-anthropic-sans)}
+#login .mk{width:56px;height:56px;border-radius:16px;background:#FF3B47;display:grid;place-items:center;margin-bottom:18px}
+#login h1{margin:0 0 4px;font-size:28px;letter-spacing:-.8px}#login p{color:#8B93A7;margin:0 0 22px}
+#login input{width:100%;box-sizing:border-box;background:#11141B;border:1px solid #212734;color:#E8EBF2;border-radius:12px;padding:14px;font-size:16px;margin-bottom:10px;outline:none}
+#login input:focus{border-color:#2BD37E}
+#login button{width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;color:#06281b;background:linear-gradient(135deg,#2BD37E,#6EE7B7);margin-top:8px;cursor:pointer}
+#lerro{color:#FF3B47;font-size:13px;min-height:18px}
 .hide{display:none!important}
-.sk{background:linear-gradient(90deg,#141b25,#1b2431,#141b25);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;color:transparent!important}
-@keyframes sk{to{background-position:-200% 0}}
+.fc-pane[hidden],[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <section id="login" class="hide">
-  <img src="icon.png" alt="">
-  <h1>farmacom<b style="color:var(--verde)">.</b></h1>
-  <p>Vendas, lucro e anúncios da RC Farma em tempo real.</p>
+  <div class="mk"><svg width="26" height="24" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 2.5 11.5A5.6 5.6 0 0 1 12 3.7a5.6 5.6 0 0 1 9.5 7.8Z" fill="#fff"></path></svg></div>
+  <h1>farmacom</h1>
+  <p>Vendas, lucro, anúncios e Instagram da RC Farma ao vivo.</p>
   <input id="email" type="email" placeholder="E-mail" autocomplete="username">
   <input id="senha" type="password" placeholder="Senha" autocomplete="current-password">
-  <div class="erro" id="lerro"></div>
-  <button class="prim" id="entrar">Entrar</button>
+  <div id="lerro"></div>
+  <button id="entrar" type="button">Entrar</button>
 </section>
+<div id="app" class="hide">
 
-<section id="app" class="hide">
-  <div class="top">
-    <div class="logo">farmacom<b>.</b></div>
-    <div class="vivo"><span class="dot" id="dot"></span><span id="vivo">ao vivo</span></div>
-    <button class="btn-i" id="recarregar" aria-label="Atualizar">↻</button>
+<div class="fc">
+  <header class="fc-bar" id="topo">
+    <div class="fc-logo">
+      <span class="fc-mark"><svg width="16" height="15" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 2.5 11.5A5.6 5.6 0 0 1 12 3.7a5.6 5.6 0 0 1 9.5 7.8Z" fill="#fff"></path></svg></span>
+      <div class="fc-word">farmacom<span>RC Farma</span></div>
+    </div>
+    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" id="fcPulse" aria-hidden="true"></span><span id="fcLive">Conectando…</span></div><button class="fc-gear" id="fcMenu" aria-label="Menu" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div>
+  </header>
+
+  <div class="fc-wrap">
+  <div class="fc-hello">
+    <div class="fc-eyebrow" id="fcPeriodo">Resumo · últimos 30 dias</div>
+    <details class="fc-sum" id="resumo">
+      <summary aria-label="Ver resumo do período"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></summary>
+      <div class="fc-sum-box"><p class="fc-lead" data-read lang="pt-BR">O site faturou <b data-draw="t-receita" data-source="kpi" data-field="receita" data-row="0">—</b> e deixou <b class="ok" data-draw="t-lucro" data-source="kpi" data-field="lucro" data-row="0">—</b> de lucro bruto, margem de <b data-draw="t-margem" data-source="kpi" data-field="margem" data-row="0">—</b>. Cada real no Meta voltou <b data-draw="t-roas" data-source="kpi" data-field="roas_meta" data-row="0">—</b> em vendas pelo pixel.</p></div>
+    </details>
   </div>
-  <main>
-    <!-- INÍCIO -->
-    <div class="tela on" id="t-inicio">
-      <h1 class="t" id="saudacao">Olá</h1>
-      <div class="sub" id="dataHoje"></div>
-      <div class="ios hide" id="iosDica"><b>Instale no iPhone</b>Toque em <b style="display:inline">Compartilhar</b> (quadrado com seta) → <b style="display:inline">Adicionar à Tela de Início</b>. Assim o Farmacom abre em tela cheia e pode receber avisos de venda.</div>
-      <div class="grid">
-        <div class="k lucro big">
-          <div class="l">Lucro real hoje <span id="iRealD"></span></div>
-          <div class="v sk" id="iReal">R$ 0,00</div>
-          <div class="conta" id="iConta"></div>
-        </div>
-        <div class="k big">
-          <div class="l">Meta do dia</div>
-          <div class="v sk" id="iFat">R$ 0</div>
-          <div class="barra"><i id="iBarra"></i></div>
-          <div class="linha"><span id="iPct">0%</span><span id="iFalta">—</span></div>
-          <div class="s" id="iComp" style="margin-top:6px"></div>
-        </div>
-      </div>
-      <div class="grid3" style="margin-top:10px">
-        <div class="k"><div class="l">Pedidos</div><div class="v sk" id="iPed">0</div></div>
-        <div class="k"><div class="l">Ticket</div><div class="v sk" id="iTic">R$ 0</div></div>
-        <div class="k" data-ir="anuncios" style="cursor:pointer"><div class="l">Anúncios</div><div class="v sk" id="iAds">R$ 0</div><div class="s" id="iAdsS"></div></div>
-      </div>
-      <div class="k" style="margin-top:10px">
-        <div class="l">Previsão do mês <span id="iProjD"></span></div>
-        <div class="v" id="iProj">—</div>
-        <div class="barra"><i id="iProjB"></i></div>
-        <div class="linha"><span id="iProjS"></span><span id="iProjL"></span></div>
-      </div>
-      <div class="sec"><span>Atenção</span></div>
-      <div id="alertas"></div>
-      <div class="sec"><span>Últimos pedidos</span><a href="#" data-ir="vendas">Ver todos</a></div>
-      <div id="iLista"><div class="vazio">Carregando…</div></div>
-    </div>
 
-    <!-- VENDAS -->
-    <div class="tela" id="t-vendas">
-      <h1 class="t">Vendas</h1><div class="sub" id="vSub">Faturamento, lucro e pedidos</div>
-      <div class="seg" data-per="v"><button data-p="hoje" class="on">Hoje</button><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Mês</button></div>
-      <div class="grid">
-        <div class="k lucro big"><div class="l">Lucro real <span id="vRealD"></span></div><div class="v" id="vReal">—</div><div class="conta" id="vConta"></div></div>
-        <div class="k"><div class="l">Faturamento</div><div class="v" id="vFat">—</div><div class="s" id="vFatS"></div></div>
-        <div class="k"><div class="l">Lucro bruto</div><div class="v" id="vBruto">—</div><div class="s" id="vMargem"></div></div>
-        <div class="k"><div class="l">Pedidos pagos</div><div class="v" id="vPag">—</div><div class="s" id="vPagS"></div></div>
-        <div class="k"><div class="l">Ticket médio</div><div class="v" id="vTic">—</div><div class="s" id="vTicS"></div></div>
-        <div class="k"><div class="l">Lucro por pedido</div><div class="v" id="vLpp">—</div><div class="s" id="vLppS"></div></div>
-        <div class="k" data-ir="vendas" data-f="pend" style="cursor:pointer"><div class="l">Ficou na mesa</div><div class="v" id="vPerda">—</div><div class="s" id="vPerdaS"></div></div>
-      </div>
-      <div class="sec"><span id="vGrafT">Por dia</span><span id="vGrafS"></span></div>
-      <div class="chart"><div class="leg"><span><i style="background:#3a4a5e"></i>Faturamento</span><span><i style="background:var(--verde)"></i>Lucro real</span><span><i style="background:var(--amar)"></i>Meta</span></div><svg id="vGraf" viewBox="0 0 340 150" width="100%" height="150"></svg></div>
-      <div class="sec"><span>Horário das vendas</span><span id="vPico"></span></div>
-      <div class="chart"><svg id="vHoras" viewBox="0 0 340 110" width="100%" height="110"></svg></div>
-      <div class="sec"><span>Pagamento</span></div>
-      <div class="box"><div class="dist" id="vMetDist"></div><div class="legd" id="vMetLeg"></div></div>
-      <div class="sec"><span>Entrega</span></div>
-      <div class="box"><div class="dist" id="vEntDist"></div><div class="legd" id="vEntLeg"></div></div>
-      <div class="sec"><span>Carrinhos abandonados</span><span id="vCarT"></span></div>
-      <div class="grid3">
-        <div class="k"><div class="l">Carrinhos</div><div class="v" id="vCarN">—</div><div class="s" id="vCarNS"></div></div>
-        <div class="k"><div class="l">Valor parado</div><div class="v" id="vCarV">—</div><div class="s" id="vCarVS"></div></div>
-        <div class="k"><div class="l">Abandono</div><div class="v" id="vCarP">—</div><div class="s">dos checkouts</div></div>
-      </div>
-      <div class="chips" id="vCarF" style="margin-top:10px"><button data-c="todos" class="on">Todos</button><button data-c="zap">Com WhatsApp</button><button data-c="pend">Não contatados</button><button data-c="altos">Acima de R$ 100</button></div>
-      <div id="vCar"></div>
-      <div class="nota" id="vCarNota"></div>
-      <div class="sec"><span>Pedidos</span><span id="vPedT"></span></div>
-      <input class="busca" id="vBusca" placeholder="Buscar pelo número do pedido" inputmode="numeric">
-      <div class="chips" id="vFiltro"><button data-f="todos" class="on">Todos</button><button data-f="pagos">Pagos</button><button data-f="pend">Aguardando</button><button data-f="canc">Cancelados</button><button data-f="ret">Retirada</button><button data-f="ent">Entrega</button></div>
-      <div id="vLista"></div>
-    </div>
+  <section class="fc-kpis" id="kpis" aria-label="Números principais">
+    <div class="fc-k hero lucro" id="kpi-lucro" data-embeddable><div class="l">Lucro bruto <span class="fc-delta" data-draw="d-lucro" data-source="semana" data-field="lucro_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-lucro" data-source="kpi" data-field="lucro" data-row="0" data-fetchpriority="high"></div><div class="s">Margem <span data-draw="k-margem" data-source="kpi" data-field="margem" data-row="0">—</span></div><div class="fc-spark" data-draw="sp-lucro" data-source="dias"></div></div>
+    <div class="fc-k" id="kpi-receita" data-embeddable><div class="l">Receita <span class="fc-delta" data-draw="d-receita" data-source="semana" data-field="receita_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-receita" data-source="kpi" data-field="receita" data-row="0" data-fetchpriority="high"></div><div class="s">Ticket <span data-draw="k-ticket" data-source="kpi" data-field="ticket" data-row="0">—</span></div><div class="fc-spark" data-draw="sp-receita" data-source="dias"></div></div>
+    <div class="fc-k" id="kpi-pedidos" data-embeddable><div class="l">Pedidos pagos <span class="fc-delta" data-draw="d-pagos" data-source="semana" data-field="pagos_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-pagos" data-source="kpi" data-field="pagos" data-row="0"></div><div class="s"><span data-draw="k-ret" data-source="kpi" data-field="retirada_pct" data-row="0">—</span> retirados na loja</div><div class="fc-spark" data-draw="sp-pagos" data-source="dias"></div></div>
+    <div class="fc-k" id="kpi-invest" data-embeddable><div class="l">Anúncios <span class="fc-delta" data-draw="d-invest" data-source="semana" data-field="invest_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-invest" data-source="kpi" data-field="invest_total" data-row="0"></div><div class="s">ROAS Meta <span data-draw="k-roas" data-source="kpi" data-field="roas_meta" data-row="0">—</span></div><div class="fc-spark" data-draw="sp-invest" data-source="dias"></div></div>
+    <div class="fc-k" id="kpi-sobra" data-embeddable><div class="l">Lucro − anúncios</div><div class="v dash-skeleton" data-draw="k-sobra" data-source="kpi" data-field="lucro_pos_ads" data-row="0"></div><div class="s">Antes de taxas e despesas</div></div>
+    <div class="fc-k" id="kpi-posts" data-embeddable><div class="l">Posts · 30 dias</div><div class="v dash-skeleton" data-draw="k-posts" data-source="conteudo" data-field="posts" data-row="0"></div><div class="s">+<span data-draw="k-seg" data-source="conteudo" data-field="seguidores" data-row="0">—</span> seguidores</div></div>
+  </section>
 
-    <!-- PRODUTOS -->
-    <div class="tela" id="t-produtos">
-      <h1 class="t">Produtos</h1><div class="sub">O que vende, o que dá lucro e o que falta</div>
-      <div class="seg" data-per="p"><button data-p="7">7 dias</button><button data-p="30" class="on">30 dias</button><button data-p="mes">Mês</button></div>
-      <div class="chips" id="pAba"><button data-t="vendidos" class="on">Mais vendidos</button><button data-t="lucro">Mais lucro</button><button data-t="margem">Menor margem</button><button data-t="estoque">Estoque crítico</button><button data-t="semcusto">Sem custo</button></div>
-      <input class="busca" id="pBusca" placeholder="Buscar produto">
-      <div class="box"><div id="pLista"><div class="vazio">Carregando…</div></div></div>
-      <div class="nota" id="pNota"></div>
-    </div>
+  <div class="fc-tabs" role="tablist" aria-label="Seções">
+    <button class="fc-tab" role="tab" type="button" data-tab="geral" aria-selected="true">Visão geral</button>
+    <button class="fc-tab" role="tab" type="button" data-tab="hoje" aria-selected="false">Hoje</button>
+    <button class="fc-tab" role="tab" type="button" data-tab="vendas" aria-selected="false">Vendas e lucro</button>
+    <button class="fc-tab" role="tab" type="button" data-tab="anuncios" aria-selected="false">Anúncios</button>
+    <button class="fc-tab" role="tab" type="button" data-tab="conteudo" aria-selected="false">Conteúdo</button>
+    <button class="fc-tab" role="tab" type="button" data-tab="projetos" aria-selected="false">Projetos</button>
+  </div>
 
-    <!-- ANÚNCIOS -->
-    <div class="tela" id="t-anuncios">
-      <h1 class="t">Anúncios</h1><div class="sub" id="aSub">Meta Ads e Google Ads</div>
-      <div class="seg" data-per="a"><button data-p="hoje">Hoje</button><button data-p="7" class="on">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Mês</button></div>
-      <div id="aDesc" class="hide alerta" style="cursor:default"><div class="ic vm">⚠</div><div class="tx">Anúncios desconectados<small id="aDescTx">Conecte o Windsor em Ajustes para ver gasto, compras e ROAS.</small></div></div>
-      <div class="grid">
-        <div class="k ads big">
-          <div class="l">Vendas vindas dos anúncios <span id="aRecD"></span></div>
-          <div class="v" id="aRec">—</div>
-          <div class="s" id="aRecS"></div>
-          <div class="conta" id="aRecConta"></div>
-        </div>
-        <div class="k"><div class="l">Lucro dos anúncios</div><div class="v" id="aLuc">—</div><div class="s" id="aLucS">vendas × margem − investido</div></div>
-        <div class="k"><div class="l">Retorno mínimo p/ lucrar</div><div class="v" id="aBe">—</div><div class="s" id="aBeS"></div></div>
-        <div class="k"><div class="l">Investido <span id="aGastoD"></span></div><div class="v" id="aGasto">—</div><div class="s" id="aGastoS"></div></div>
-        <div class="k"><div class="l">Custo por venda</div><div class="v" id="aCpa">—</div><div class="s" id="aCpaS"></div></div>
+  <section class="fc-pane" id="geral" role="tabpanel" aria-label="Visão geral">
+    <div class="fc-card" id="card-dias" data-embeddable>
+      <h2><span class="fc-ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span>Receita, lucro bruto e anúncios por dia</h2>
+      <div class="fc-leg"><span><i style="background:var(--fc-red-2)"></i>Receita</span><span><i style="background:var(--fc-green)"></i>Lucro bruto</span><span><i class="ln" style="background:var(--fc-yel)"></i>Anúncios</span></div>
+      <div class="fc-chart" data-draw="chart-dias" data-source="dias"></div>
+    </div>
+    <div class="fc-card" id="card-status" data-embeddable>
+      <h2><span class="fc-ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>Status do ecossistema</h2>
+      <p class="sub">Integração Inova, site e automações</p>
+      <ul class="fc-status" data-draw="status" data-source="ecossistema"></ul>
+    </div>
+  </section>
+
+
+  <section class="fc-pane" id="hoje" role="tabpanel" aria-label="Hoje" hidden>
+    <div class="fc-hoje-h"><span class="fc-eyebrow">Hoje · <span data-draw="h-data" data-source="hoje" data-field="dia" data-row="0">—</span></span><span class="fc-live"><span class="fc-pulse" aria-hidden="true"></span>Anúncios ao vivo · vendas até <span data-draw="h-atual">—</span></span></div>
+    <div><span data-draw="h-aviso"></span><p class="fc-note fc-stale" hidden>As vendas de hoje ainda não foram carregadas. Peça ao Claude para atualizar as vendas do site.</p></div>
+    <section class="fc-kpis" aria-label="Números de hoje">
+      <div class="fc-k hero" id="hoje-receita" data-embeddable><div class="l">Receita hoje <span class="fc-delta" data-draw="h-vs" data-source="hoje" data-field="vs_media" data-row="0">—</span></div><div class="v" data-draw="h-receita" data-source="hoje" data-field="receita" data-row="0">—</div><div class="s">Média diária <span data-draw="h-media" data-source="hoje" data-field="media_dia" data-row="0">—</span></div></div>
+      <div class="fc-k lucro" id="hoje-lucro" data-embeddable><div class="l">Lucro bruto hoje</div><div class="v" data-draw="h-lucro" data-source="hoje" data-field="lucro" data-row="0">—</div><div class="s">Margem <span data-draw="h-margem" data-source="hoje" data-field="margem" data-row="0">—</span></div></div>
+      <div class="fc-k" id="hoje-pedidos" data-embeddable><div class="l">Pedidos pagos hoje</div><div class="v" data-draw="h-pagos" data-source="hoje" data-field="pagos" data-row="0">—</div><div class="s">Ticket <span data-draw="h-ticket" data-source="hoje" data-field="ticket" data-row="0">—</span> · <span data-draw="h-ret" data-source="hoje" data-field="retirada" data-row="0">—</span> retiradas</div></div>
+      <div class="fc-k" id="hoje-ads" data-embeddable><div class="l">Anúncios hoje</div><div class="v" data-draw="h-ads" data-source="hoje" data-field="ads" data-row="0">—</div><div class="s"><span data-draw="h-cm" data-source="hoje" data-field="compras_meta" data-row="0">—</span> compras pelo pixel · ROAS <span data-draw="h-roas" data-source="hoje" data-field="roas_meta" data-row="0">—</span></div></div>
+      <div class="fc-k" id="hoje-posts" data-embeddable><div class="l">Posts hoje</div><div class="v" data-draw="h-posts" data-source="hoje" data-field="posts" data-row="0">—</div><div class="s"><span data-draw="h-nao" data-source="hoje" data-field="nao_pagos" data-row="0">—</span> pedidos não pagos</div></div>
+    </section>
+    <div class="fc-grid">
+      <div class="fc-card" id="card-horas" data-embeddable>
+        <h2><span class="fc-ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>Vendas por hora</h2>
+        <div class="fc-leg"><span><i style="background:var(--fc-red-2)"></i>Receita</span><span><i style="background:var(--fc-green)"></i>Lucro bruto</span></div>
+        <div class="fc-chart" data-draw="chart-horas" data-source="vendas_hoje"></div>
       </div>
-      <div class="veredito" id="aVer"></div>
-      <div class="sec"><span>Meta × Google</span></div>
-      <div class="box"><div class="tab" id="aPlat"></div></div>
-      <div class="sec"><span>Do anúncio à venda</span><span id="aFunS"></span></div>
-      <div class="box" id="aFun"></div>
-      <div class="sec"><span>Investido × vendas dos anúncios</span><span id="aGrafS"></span></div>
-      <div class="chart"><div class="leg"><span><i style="background:#2b3746"></i>Vendas dos anúncios</span><span><i style="background:var(--meta)"></i>Investido</span></div><svg id="aGraf" viewBox="0 0 340 150" width="100%" height="150"></svg></div>
-      <div class="sec"><span>Campanhas</span><span id="aCampT"></span></div>
-      <div class="chips" style="margin-bottom:8px"><span class="tagv up">Escalar</span><span class="tagv mid">Manter</span><span class="tagv dn">Rever</span><span class="tagv no">Pouco dado</span></div>
-      <div class="box"><div id="aCamp"><div class="vazio">Carregando…</div></div></div>
-      <div class="nota">"Vendas vindas dos anúncios" é o valor que o Meta (pixel) e o Google atribuem às campanhas: pode incluir quem compraria de qualquer jeito. O lucro usa a margem real da loja no mesmo período, já descontadas as taxas de pagamento.</div>
-      <a class="link" href="https://claude.ai/artifact/5rK5jAtzG8cuBPE26Mtmyf" target="_blank" rel="noopener">Painel completo · Instagram e conteúdo ↗</a>
+      <div class="fc-card" id="card-ads-hoje" data-embeddable>
+        <h2><span class="fc-ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Campanhas com gasto hoje</h2>
+        <p class="sub">Meta Ads, desde a meia-noite</p>
+        <ul class="fc-list" data-draw="ads-hoje" data-source="meta"></ul>
+      </div>
     </div>
+    <div class="fc-card" id="card-pedidos-hoje" data-embeddable>
+      <h2><span class="fc-ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>Pedidos de hoje</h2>
+      <div class="fc-tw">
+        <table class="fc-table" data-source="vendas_hoje" data-row-key="hora">
+          <thead><tr><th data-field="hora">Hora</th><th data-field="forma">Recebe</th><th data-field="status_pagamento">Pagamento</th><th class="n" data-field="itens">Itens</th><th class="n" data-field="total">Total</th><th class="n" data-field="lucro">Lucro</th></tr></thead>
+          <tbody data-draw="pedidos-hoje"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-    <!-- INSTAGRAM -->
-    <div class="tela" id="t-instagram">
-      <h1 class="t">Instagram</h1><div class="sub" id="gSub">@rcfarmabg</div>
-      <div id="gDesc" class="hide alerta" style="cursor:default"><div class="ic vm">⚠</div><div class="tx">Instagram sem dados ainda<small id="gDescTx">Os números chegam pelo Windsor em até 30 minutos.</small></div></div>
-      <div class="grid">
-        <div class="k ig big">
-          <div class="l">Seguidores</div>
-          <div class="v" id="gSeg">—</div>
-          <div class="s" id="gSegS"></div>
-          <div class="conta" id="gSegConta"></div>
+  <section class="fc-pane" id="vendas" role="tabpanel" aria-label="Vendas e lucro" hidden>
+    <div class="fc-grid">
+      <div class="fc-card" id="card-top" data-embeddable>
+        <h2><span class="fc-ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>Produtos que mais faturaram</h2>
+        <p class="sub">Receita e lucro bruto no período</p>
+        <ul class="fc-list" data-draw="top" data-source="produtos_top"></ul>
+      </div>
+      <div class="fc-card" id="card-prejuizo" data-embeddable>
+        <h2><span class="fc-ic r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m23 18-9.5-9.5-5 5L1 6"/><path d="M17 18h6v-6"/></svg></span>Vendidos abaixo do custo</h2>
+        <p class="sub">Iscas e brindes que deram prejuízo</p>
+        <ul class="fc-list" data-draw="prejuizo" data-source="prejuizo"></ul>
+      </div>
+    </div>
+    <div class="fc-grid">
+      <div class="fc-card" id="card-trafego" data-embeddable>
+        <h2><span class="fc-ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6"/></svg></span>Vendas por origem</h2>
+        <p class="sub">Pedidos pagos, pela atribuição de cada plataforma</p>
+        <ul class="fc-list" data-draw="trafego" data-source="trafego"></ul>
+        <p class="fc-note">Meta conta compras do pixel até 7 dias após o clique; Google conta as conversões dele. As duas podem contar o mesmo pedido. "Outras origens" junta orgânico, WhatsApp, grupo VIP e quem digitou o site.</p>
+      </div>
+      <div class="fc-card" id="card-entrega" data-embeddable>
+        <h2><span class="fc-ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>Retirada e entrega</h2>
+        <ul class="fc-list" data-draw="entrega" data-source="kpi"></ul>
+        <div class="fc-mini">
+          <div><div class="l">Taxa de entrega</div><div class="v" data-draw="k-taxa" data-source="kpi" data-field="taxa_entrega" data-row="0">—</div></div>
+          <div><div class="l">Não pagos ou cancelados</div><div class="v" data-draw="k-perd" data-source="kpi" data-field="nao_pagos" data-row="0">—</div></div>
+          <div><div class="l">Venda sem custo no Inova</div><div class="v" data-draw="k-semc" data-source="kpi" data-field="receita_sem_custo" data-row="0">—</div></div>
         </div>
       </div>
-      <div class="seg" data-per="g" style="margin-top:12px"><button data-p="7" class="on">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Mês</button></div>
-      <div class="grid">
-        <div class="k"><div class="l">Novos seguidores <span id="gNovD"></span></div><div class="v" id="gNov">—</div><div class="s" id="gNovS"></div></div>
-        <div class="k"><div class="l">Alcance médio/dia <span id="gAlcD"></span></div><div class="v" id="gAlc">—</div><div class="s">contas diferentes por dia</div></div>
-        <div class="k"><div class="l">Visualizações <span id="gViewD"></span></div><div class="v" id="gView">—</div><div class="s">posts, reels e stories</div></div>
-        <div class="k"><div class="l">Engajamento</div><div class="v" id="gEng">—</div><div class="s" id="gEngS"></div></div>
-        <div class="k"><div class="l">Posts publicados</div><div class="v" id="gPosts">—</div><div class="s" id="gPostsS"></div></div>
-        <div class="k"><div class="l">Contas engajadas</div><div class="v" id="gEngaj">—</div><div class="s" id="gEngajS"></div></div>
-      </div>
-      <div class="veredito" id="gVer"></div>
-      <div class="sec"><span>Alcance por dia</span><span id="gAlcT"></span></div>
-      <div class="chart"><div class="leg"><span><i style="background:#3a4a5e"></i>Alcance</span><span><i style="background:#e1306c"></i>Novos seguidores (×20)</span></div><svg id="gGraf" viewBox="0 0 340 150" width="100%" height="150"></svg></div>
-      <div class="sec"><span>Qual formato funciona melhor</span></div>
-      <div class="box"><div class="tab" id="gTipos"></div></div>
-      <div class="sec"><span>Conteúdos</span><span id="gPostT"></span></div>
-      <div class="chips" id="gOrd"><button data-o="alcance" class="on">Mais alcance</button><button data-o="eng">Mais engajamento</button><button data-o="compart">Mais compartilhados</button><button data-o="recentes">Mais recentes</button></div>
-      <div id="gLista"><div class="vazio">Carregando…</div></div>
-      <div class="nota">Alcance e engajamento de cada post são acumulados desde a publicação. Engajamento = (curtidas + comentários + compartilhamentos + salvos) ÷ alcance.</div>
     </div>
-
-    <!-- AJUSTES -->
-    <div class="tela" id="t-ajustes">
-      <h1 class="t">Ajustes</h1><div class="sub" id="ajConta"></div>
-      <div class="grupo">
-        <h3>Conexões</h3>
-        <div class="status">🛒 Loja Nuvemshop <b id="sLoja">—</b></div>
-        <div class="status">📣 Anúncios (Meta + Google) <b id="sAds">—</b></div>
-        <div class="status">📸 Instagram <b id="sIg">—</b></div>
-        <div class="status">🔔 Avisos neste aparelho <b id="sPush">—</b></div>
-        <button class="prim hide" id="ativarPush" style="margin:6px 0 10px">Ativar avisos de venda</button>
+    <div class="fc-card" id="card-carrinhos">
+      <h2><span class="fc-ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>Carrinhos abandonados</h2>
+      <p class="sub" id="carSub">Últimos 7 dias · some da lista quando vira pedido</p>
+      <div class="fc-mini" style="margin-top:12px">
+        <div><div class="l">Carrinhos</div><div class="v" id="carN">—</div></div>
+        <div><div class="l">Valor parado</div><div class="v" id="carV">—</div></div>
+        <div><div class="l">Taxa de abandono</div><div class="v" id="carP">—</div></div>
       </div>
-      <div class="grupo">
-        <h3>Meta e estoque</h3>
-        <div class="campo"><label>Meta de faturamento por dia (R$)</label><input id="cMeta" inputmode="decimal"></div>
-        <div class="campo"><label>Estoque crítico até (unidades)</label><input id="cEst" inputmode="numeric"></div>
-      </div>
-      <div class="grupo">
-        <h3>Taxas de pagamento (%)</h3>
-        <div class="campo"><label>Pix</label><input id="cPix" inputmode="decimal"></div>
-        <div class="campo"><label>Cartão de crédito à vista</label><input id="cCred" inputmode="decimal"></div>
-        <div class="campo"><label>+ por parcela extra</label><input id="cParc" inputmode="decimal"></div>
-        <div class="campo"><label>Débito</label><input id="cDeb" inputmode="decimal"></div>
-        <div class="campo"><label>Boleto</label><input id="cBol" inputmode="decimal"></div>
-        <div class="campo"><label>Carteira digital</label><input id="cWal" inputmode="decimal"></div>
-        <div class="campo"><label>Outros (na retirada etc.)</label><input id="cOut" inputmode="decimal"></div>
-      </div>
-      <div class="erro" id="cErro"></div>
-      <button class="prim" id="cSalvar">Salvar ajustes</button>
-      <button class="sec2" id="sair" style="color:var(--verm)">Sair da conta</button>
-      <div class="nota" id="rod" style="text-align:center;margin-top:16px"></div>
+      <ul class="fc-list" id="carLista"></ul>
     </div>
-  </main>
+  </section>
 
-  <nav class="bar" id="nav">
-    <button data-ir="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>Início</button>
-    <button data-ir="vendas"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Vendas</button>
-    <button data-ir="produtos"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>Produtos<span class="bdg hide" id="bdgProd"></span></button>
-    <button data-ir="anuncios"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Anúncios</button>
-    <button data-ir="instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</button>
-    <button data-ir="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
-  </nav>
-</section>
+  <section class="fc-pane" id="anuncios" role="tabpanel" aria-label="Anúncios" hidden>
+    <div class="fc-card" id="card-campanhas" data-embeddable>
+      <h2><span class="fc-ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Meta Ads por campanha</h2>
+      <p class="sub">Últimos 30 dias, campanhas com investimento</p>
+      <div class="fc-tw">
+        <table class="fc-table" data-source="campanhas" data-row-key="campanha">
+          <thead><tr><th data-field="campanha">Campanha</th><th data-field="status">Status</th><th class="n" data-field="gasto">Investido</th><th class="n" data-field="cliques">Cliques</th><th class="n" data-field="compras">Compras</th><th class="n" data-field="receita">Receita pixel</th><th class="n" data-field="roas">ROAS</th><th class="n" data-field="conversas">Conversas</th></tr></thead>
+          <tbody data-draw="campanhas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-<div class="fundo hide" id="folha"><div class="folha"><div class="puxa"></div><div id="folhaC"></div><button class="sec2" id="folhaF">Fechar</button></div></div>
-<div class="toast" id="toast"></div>
+  <section class="fc-pane" id="conteudo" role="tabpanel" aria-label="Conteúdo" hidden>
+    <div class="fc-grid">
+      <div class="fc-card" id="card-alcance" data-embeddable>
+        <h2><span class="fc-ic r" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>Alcance do perfil por dia</h2>
+        <div class="fc-leg"><span><i class="ln" style="background:var(--fc-red)"></i>Contas alcançadas</span><span><i style="background:var(--fc-yel)"></i>Seguidores novos</span></div>
+        <div class="fc-chart" data-draw="chart-alcance" data-source="ig_diario"></div>
+      </div>
+      <div class="fc-card" id="card-resumo-ig" data-embeddable>
+        <h2><span class="fc-ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Resumo dos posts</h2>
+        <p class="sub">@rcfarmabg · últimos 30 dias</p>
+        <div class="fc-mini">
+          <div><div class="l">Reels</div><div class="v" data-draw="c-reels" data-source="conteudo" data-field="reels" data-row="0">—</div></div>
+          <div><div class="l">Feed e carrossel</div><div class="v" data-draw="c-feed" data-source="conteudo" data-field="feed" data-row="0">—</div></div>
+          <div><div class="l">Visualizações</div><div class="v" data-draw="c-views" data-source="conteudo" data-field="views" data-row="0">—</div></div>
+          <div><div class="l">Alcance somado</div><div class="v" data-draw="c-reach" data-source="conteudo" data-field="alcance" data-row="0">—</div></div>
+          <div><div class="l">Curtidas</div><div class="v" data-draw="c-likes" data-source="conteudo" data-field="curtidas" data-row="0">—</div></div>
+          <div><div class="l">Dias sem postar</div><div class="v" data-draw="c-gap" data-source="conteudo" data-field="dias_sem_post" data-row="0">—</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-card" id="card-posts" data-embeddable>
+      <h2><span class="fc-ic r" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>Posts publicados</h2>
+      <div class="fc-tw">
+        <table class="fc-table" data-source="ig_posts" data-row-key="media_id">
+          <thead><tr><th data-field="date">Data</th><th data-field="media_type">Tipo</th><th data-field="media_caption">Post</th><th class="n" data-field="media_reach">Alcance</th><th class="n" data-field="media_views">Views</th><th class="n" data-field="media_like_count">Curtidas</th></tr></thead>
+          <tbody data-draw="posts"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="fc-pane" id="projetos" role="tabpanel" aria-label="Projetos" hidden>
+    <ul class="fc-proj" data-draw="projetos" data-source="projetos"></ul>
+  </section>
+  </div>
+</div>
+</div>
+<script>
+// Motor mínimo compatível com o painel: dash.calc / dash.data / dash.draw
+window.dash = (function () {
+  const raw = {}, calcs = {}, draws = {}, cache = {};
+  let pronto = false;
+  function data(n) {
+    if (cache[n]) return cache[n];
+    if (calcs[n]) {
+      const ins = calcs[n].inputs.map(data);
+      const ruim = ins.find((x) => x.status !== 'ok');
+      if (ruim) return { status: ruim.status };
+      try { return (cache[n] = { status: 'ok', data: calcs[n].fn(...ins.map((x) => x.data)) }); }
+      catch (e) { console.error('calc', n, e); return (cache[n] = { status: 'error' }); }
+    }
+    if (raw[n]) return (cache[n] = raw[n]);
+    return { status: pronto ? 'error' : 'loading' };
+  }
+  function run(name, root) {
+    (root || document).querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { try { draws[name](el); } catch (e) { console.error('draw', name, e); } });
+  }
+  function redesenhar(root) { Object.keys(draws).forEach((n) => run(n, root)); }
+  return {
+    calc(n, def) { calcs[n] = def; },
+    draw(n, fn) { draws[n] = fn; run(n); },
+    data,
+    setLink(id) { try { history.replaceState(null, '', '#' + id); } catch (e) {} const p = document.getElementById(id); if (p) requestAnimationFrame(() => redesenhar(p)); },
+    carregar(sets) { Object.keys(cache).forEach((k) => delete cache[k]); Object.assign(raw, sets); pronto = true; redesenhar(); },
+    redesenhar,
+  };
+})();
+</script>
+<script>
+window.RC = (function () {
+  const brl = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL', maximumFractionDigits: 0});
+  const brl2 = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const int = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0});
+  const compact = new Intl.NumberFormat('pt-BR', {notation: 'compact', maximumFractionDigits: 1});
+  const pct = new Intl.NumberFormat('pt-BR', {style: 'percent', maximumFractionDigits: 0});
+  const pct1 = new Intl.NumberFormat('pt-BR', {style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+  const dia = (s) => String(s || '').slice(0, 10);
+  const ddmm = (s) => { const d = dia(s); return d ? d.slice(8, 10) + '/' + d.slice(5, 7) : ''; };
+  const x = (v) => num(v).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '×';
+  return {brl, brl2, int, compact, pct, pct1, num, dia, ddmm, x};
+})();
+</script>
 
 <script>
-(() => {
+// Abas: só mostra/esconde e guarda o link
+(function () {
+  const tabs = document.querySelectorAll('.fc-tab');
+  const abrir = (id, link) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'));
+    document.querySelectorAll('.fc-pane').forEach((p) => { p.hidden = p.id !== id; });
+    if (link) dash.setLink(id);
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => abrir(t.dataset.tab, true)));
+  const h = (location.hash || '').slice(1);
+  if (h && document.getElementById(h) && document.getElementById(h).classList.contains('fc-pane')) abrir(h, false);
+  window.addEventListener('beforeprint', () => document.querySelectorAll('.fc-pane').forEach((p) => { p.hidden = false; }));
+  window.addEventListener('afterprint', () => { const s = document.querySelector('.fc-tab[aria-selected="true"]'); abrir(s ? s.dataset.tab : 'geral', false); });
+})();
+</script>
+
+<script>
+dash.calc('kpi', {
+  title: 'Números do período',
+  description: 'Totais do site, lucro bruto e anúncios no mesmo período das vendas do site.',
+  inputs: ['vendas', 'meta', 'google'],
+  fn: (vendas, meta, google) => {
+    const n = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+    const datas = vendas.map((r) => String(r.data)).sort();
+    const ini = datas[0] || '0000', fim = datas[datas.length - 1] || '9999';
+    const dentro = (r) => { const d = String(r.date || '').slice(0, 10); return d >= ini && d <= fim; };
+    const m = meta.filter(dentro), g = google.filter(dentro);
+    const soma = (arr, f) => arr.reduce((s, r) => s + n(r[f]), 0);
+    const receita = soma(vendas, 'receita'), pagos = soma(vendas, 'pagos'), pedidos = soma(vendas, 'pedidos');
+    const retirada = soma(vendas, 'retirada'), entrega = soma(vendas, 'entrega');
+    const produtos = soma(vendas, 'receita_produtos'), custo = soma(vendas, 'custo'), sem = soma(vendas, 'receita_sem_custo');
+    const lucro = produtos - sem - custo;
+    const invest_meta = soma(m, 'spend'), invest_google = soma(g, 'spend');
+    const compras_meta = soma(m, 'actions_offsite_conversion_fb_pixel_purchase');
+    const receita_meta = soma(m, 'action_values_offsite_conversion_fb_pixel_purchase');
+    return [{
+      receita, pagos, nao_pagos: pedidos - pagos, ticket: pagos ? receita / pagos : 0,
+      retirada, entrega, retirada_pct: retirada + entrega ? retirada / (retirada + entrega) : 0,
+      taxa_entrega: soma(vendas, 'taxa_entrega'),
+      receita_produtos: produtos, custo, receita_sem_custo: sem,
+      lucro, margem: produtos - sem > 0 ? lucro / (produtos - sem) : 0,
+      invest_meta, invest_google, invest_total: invest_meta + invest_google,
+      lucro_pos_ads: lucro - invest_meta - invest_google,
+      compras_meta, receita_meta, roas_meta: invest_meta ? receita_meta / invest_meta : 0,
+      conv_google: soma(g, 'conversions'),
+    }];
+  },
+});
+
+dash.calc('dias', {
+  title: 'Receita, lucro e anúncios por dia',
+  description: 'Por dia: receita do site, lucro bruto dos itens com custo e investimento somado do Meta e do Google.',
+  inputs: ['vendas', 'meta', 'google'],
+  fn: (vendas, meta, google) => {
+    const n = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+    const datas = vendas.map((r) => String(r.data)).sort();
+    const ini = datas[0], fim = datas[datas.length - 1];
+    const mapa = new Map();
+    const pega = (d) => { if (!mapa.has(d)) mapa.set(d, {data: d, receita: 0, lucro: 0, pagos: 0, investimento: 0}); return mapa.get(d); };
+    if (ini) { for (let t = Date.parse(ini + 'T00:00:00Z'); t <= Date.parse(fim + 'T00:00:00Z'); t += 864e5) pega(new Date(t).toISOString().slice(0, 10)); }
+    for (const r of vendas) { const o = pega(String(r.data)); o.receita += n(r.receita); o.pagos += n(r.pagos); o.lucro += n(r.receita_produtos) - n(r.receita_sem_custo) - n(r.custo); }
+    for (const r of meta.concat(google)) { const d = String(r.date || '').slice(0, 10); if (ini && d >= ini && d <= fim) pega(d).investimento += n(r.spend); }
+    return [...mapa.values()].sort((a, b) => (a.data < b.data ? -1 : 1));
+  },
+});
+
+dash.calc('trafego', {
+  title: 'Vendas por origem',
+  description: 'Pedidos pagos do site divididos pela atribuição do Meta (pixel), do Google Ads e o restante.',
+  inputs: ['kpi'],
+  fn: (kpi) => {
+    const k = (kpi && kpi[0]) || {};
+    const meta = Math.round(k.compras_meta || 0), google = Math.round(k.conv_google || 0), total = k.pagos || 0;
+    const outras = Math.max(0, total - meta - google);
+    return [
+      {canal: 'Meta Ads (pixel)', vendas: meta, parte: total ? meta / total : 0},
+      {canal: 'Google Ads', vendas: google, parte: total ? google / total : 0},
+      {canal: 'Outras origens', vendas: outras, parte: total ? outras / total : 0},
+    ];
+  },
+});
+
+dash.calc('campanhas', {
+  title: 'Campanhas do Meta',
+  description: 'Soma por campanha dos últimos 30 dias, só as que tiveram investimento.',
+  inputs: ['meta'],
+  fn: (meta) => {
+    const n = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+    const m = new Map();
+    for (const r of meta) {
+      const k = String(r.campaign || '—');
+      if (!m.has(k)) m.set(k, {campanha: k, status: '', ultima: '', gasto: 0, cliques: 0, compras: 0, receita: 0, conversas: 0});
+      const o = m.get(k); const d = String(r.date || '');
+      if (d >= o.ultima) { o.ultima = d; o.status = String(r.campaign_status || ''); }
+      o.gasto += n(r.spend); o.cliques += n(r.actions_link_click); o.compras += n(r.actions_offsite_conversion_fb_pixel_purchase);
+      o.receita += n(r.action_values_offsite_conversion_fb_pixel_purchase); o.conversas += n(r.actions_onsite_conversion_messaging_conversation_started_7d);
+    }
+    return [...m.values()].filter((o) => o.gasto > 0).map((o) => ({...o, gasto: Math.round(o.gasto * 100) / 100, receita: Math.round(o.receita * 100) / 100, roas: o.gasto ? Math.round((o.receita / o.gasto) * 100) / 100 : 0})).sort((a, b) => b.gasto - a.gasto);
+  },
+});
+
+dash.calc('conteudo', {
+  title: 'Resumo do Instagram',
+  description: 'Totais dos posts publicados e dos seguidores novos nos últimos 30 dias.',
+  inputs: ['ig_posts', 'ig_diario'],
+  fn: (posts, diario) => {
+    const n = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+    const datas = posts.map((p) => String(p.date || '').slice(0, 10)).filter(Boolean).sort();
+    const ultima = datas[datas.length - 1];
+    const hoje = new Date().toISOString().slice(0, 10);
+    const reel = (p) => /REEL/i.test(String(p.media_type) + String(p.media_product_type));
+    return [{
+      posts: posts.length, reels: posts.filter(reel).length, feed: posts.filter((p) => !reel(p)).length,
+      views: posts.reduce((s, p) => s + n(p.media_views), 0), alcance: posts.reduce((s, p) => s + n(p.media_reach), 0),
+      curtidas: posts.reduce((s, p) => s + n(p.media_like_count), 0),
+      seguidores: diario.reduce((s, d) => s + n(d.follower_count), 0),
+      dias_sem_post: ultima ? Math.max(0, Math.round((Date.parse(hoje) - Date.parse(ultima)) / 864e5)) : 0,
+    }];
+  },
+});
+</script>
+
+<script>
+dash.calc('semana', {
+  title: 'Últimos 7 dias × 7 anteriores',
+  description: 'Variação da receita, do lucro bruto, dos pedidos e do investimento: os 7 dias mais recentes do período contra os 7 anteriores.',
+  inputs: ['dias'],
+  fn: (dias) => {
+    const r = (dias || []).slice(-14);
+    const a = r.slice(0, Math.max(0, r.length - 7)), b = r.slice(-7);
+    const s = (arr, f) => arr.reduce((t, x) => t + (Number(x[f]) || 0), 0);
+    const v = (f) => { const x = s(a, f), y = s(b, f); return x ? (y - x) / Math.abs(x) : null; };
+    return [{receita_var: v('receita'), lucro_var: v('lucro'), pagos_var: v('pagos'), invest_var: v('investimento')}];
+  },
+});
+</script>
+
+<script>
+(function () {
+  const delta = (campo, bomSubir) => (el) => {
+    const d = dash.data('semana');
+    const row = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+    const v = row ? row[campo] : null;
+    el.classList.remove('up', 'down');
+    if (v == null || !Number.isFinite(v)) { el.textContent = '—'; return; }
+    el.textContent = (v > 0 ? '+' : '') + Math.round(v * 100) + '% 7d';
+    if (Math.abs(v) >= 0.005) el.classList.add((v > 0) === bomSubir ? 'up' : 'down');
+  };
+  dash.draw('d-receita', delta('receita_var', true));
+  dash.draw('d-lucro', delta('lucro_var', true));
+  dash.draw('d-pagos', delta('pagos_var', true));
+  dash.draw('d-invest', delta('invest_var', false));
+  const spark = (campo, cor) => (el) => {
+    const d = dash.data('dias');
+    if (d.status !== 'ok' || !d.data || !d.data.length) { el.replaceChildren(); return; }
+    const rows = d.data, W = el.clientWidth || 160, H = 34;
+    const x = d3.scaleLinear().domain([0, rows.length - 1]).range([1, W - 1]);
+    const ext = d3.extent(rows, (r) => Number(r[campo]) || 0);
+    const y = d3.scaleLinear().domain([Math.min(0, ext[0]), ext[1] || 1]).range([H - 2, 2]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'none').attr('aria-hidden', 'true');
+    const id = 'g' + campo;
+    const g = svg.append('defs').append('linearGradient').attr('id', id).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+    g.append('stop').attr('offset', '0%').attr('stop-color', cor).attr('stop-opacity', 0.35);
+    g.append('stop').attr('offset', '100%').attr('stop-color', cor).attr('stop-opacity', 0);
+    svg.append('path').datum(rows).attr('fill', `url(#${id})`).attr('d', d3.area().x((r, i) => x(i)).y0(H).y1((r) => y(Number(r[campo]) || 0)));
+    svg.append('path').datum(rows).attr('fill', 'none').attr('stroke', cor).attr('stroke-width', 1.5).attr('d', d3.line().x((r, i) => x(i)).y((r) => y(Number(r[campo]) || 0)));
+    el.replaceChildren(svg.node());
+  };
+  dash.draw('sp-lucro', spark('lucro', '#FFFFFF'));
+  dash.draw('sp-receita', spark('receita', '#4C8DFF'));
+  dash.draw('sp-pagos', spark('pagos', '#2BD37E'));
+  dash.draw('sp-invest', spark('investimento', '#FFC83D'));
+})();
+</script>
+
+<script>
+(function () {
+  const R = window.RC;
+  const anima = !window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const um = (id, campo, fmt) => (el) => {
+    const d = dash.data(id);
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const row = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+    const v = row ? row[campo] : null;
+    if (v == null) { el.textContent = '—'; return; }
+    if (anima && el.classList.contains('v') && !el.dataset.contou && typeof v === 'number') {
+      el.dataset.contou = '1';
+      const t0 = performance.now(), dur = 900;
+      const passo = (t) => { const p = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(p < 1 ? v * e : v); if (p < 1) requestAnimationFrame(passo); };
+      requestAnimationFrame(passo);
+      return;
+    }
+    el.textContent = fmt(v);
+  };
+  const map = {
+    't-receita': ['kpi', 'receita', (v) => R.brl.format(v)], 't-lucro': ['kpi', 'lucro', (v) => R.brl.format(v)], 't-margem': ['kpi', 'margem', (v) => R.pct1.format(v)], 't-roas': ['kpi', 'roas_meta', (v) => R.brl2.format(v)],
+    'k-lucro': ['kpi', 'lucro', (v) => R.brl.format(v)], 'k-margem': ['kpi', 'margem', (v) => R.pct1.format(v)],
+    'k-receita': ['kpi', 'receita', (v) => R.brl.format(v)], 'k-ticket': ['kpi', 'ticket', (v) => R.brl2.format(v)],
+    'k-pagos': ['kpi', 'pagos', (v) => R.int.format(v)], 'k-ret': ['kpi', 'retirada_pct', (v) => R.pct.format(v)],
+    'k-invest': ['kpi', 'invest_total', (v) => R.brl.format(v)], 'k-roas': ['kpi', 'roas_meta', R.x],
+    'k-sobra': ['kpi', 'lucro_pos_ads', (v) => R.brl.format(v)],
+    'k-taxa': ['kpi', 'taxa_entrega', (v) => R.brl.format(v)], 'k-perd': ['kpi', 'nao_pagos', (v) => R.int.format(v)], 'k-semc': ['kpi', 'receita_sem_custo', (v) => R.brl.format(v)],
+    'k-posts': ['conteudo', 'posts', (v) => R.int.format(v)], 'k-seg': ['conteudo', 'seguidores', (v) => R.int.format(v)],
+    'c-reels': ['conteudo', 'reels', (v) => R.int.format(v)], 'c-feed': ['conteudo', 'feed', (v) => R.int.format(v)], 'c-views': ['conteudo', 'views', (v) => R.int.format(v)],
+    'c-reach': ['conteudo', 'alcance', (v) => R.int.format(v)], 'c-likes': ['conteudo', 'curtidas', (v) => R.int.format(v)], 'c-gap': ['conteudo', 'dias_sem_post', (v) => R.int.format(v)],
+  };
+  for (const [nome, [id, campo, fmt]] of Object.entries(map)) dash.draw(nome, um(id, campo, fmt));
+})();
+</script>
+
+<script>
+(function () {
+  const R = window.RC;
+  const falha = (d) => (d.status === 'error' ? 'Não carregou. Atualize a página.' : d.status === 'loading' ? 'Carregando…' : '—');
+  const aviso = (el, d, tag) => { const x = document.createElement(tag || 'li'); x.className = 'fc-err'; x.textContent = falha(d); el.replaceChildren(x); };
+  const linha = (o) => {
+    const li = document.createElement('li'); li.className = 'fc-row';
+    if (o.mark) Object.assign(li.dataset, o.mark);
+    const a = document.createElement('span'); a.className = 'n'; a.textContent = o.nome;
+    const b = document.createElement('span'); b.className = 'r' + (o.cls ? ' ' + o.cls : ''); b.textContent = o.valor;
+    li.append(a, b);
+    if (o.meta) { const m = document.createElement('span'); m.className = 'm'; m.textContent = o.meta; li.append(m); }
+    if (o.p != null) { const k = document.createElement('span'); k.className = 'bar'; const i = document.createElement('i'); i.style.width = Math.max(2, o.p * 100) + '%'; i.style.background = o.cor || 'linear-gradient(90deg,#FF3B47,#FF7A59)'; k.append(i); li.append(k); }
+    return li;
+  };
+
+  dash.draw('status', (ul) => {
+    const d = dash.data('ecossistema');
+    if (d.status !== 'ok') return aviso(ul, d);
+    ul.replaceChildren(...d.data.map((r, i) => {
+      const li = document.createElement('li'); li.className = 'fc-st'; li.dataset.source = 'ecossistema'; li.dataset.row = String(i);
+      const dot = document.createElement('span'); dot.className = 'fc-dot ' + String(r.status || ''); dot.setAttribute('aria-hidden', 'true');
+      const box = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = r.item;
+      const s = document.createElement('span'); s.textContent = r.detalhe + ' · ' + ({ok: 'funcionando', atencao: 'atenção', pendente: 'pendente'}[r.status] || r.status);
+      box.append(b, s); li.append(dot, box); return li;
+    }));
+  });
+
+  dash.draw('top', (ul) => {
+    const d = dash.data('produtos_top');
+    if (d.status !== 'ok') return aviso(ul, d);
+    const max = d3.max(d.data, (r) => R.num(r.receita)) || 1;
+    ul.replaceChildren(...d.data.map((r, i) => {
+      const lucro = R.num(r.lucro), rec = R.num(r.receita);
+      return linha({nome: r.produto, valor: R.brl.format(rec), meta: R.int.format(R.num(r.unidades)) + ' un · lucro ' + R.brl.format(lucro) + ' · margem ' + (rec ? R.pct.format(lucro / rec) : '—'), p: rec / max, mark: {source: 'produtos_top', field: 'receita', row: String(i)}});
+    }));
+  });
+
+  dash.draw('prejuizo', (ul) => {
+    const d = dash.data('prejuizo');
+    if (d.status !== 'ok') return aviso(ul, d);
+    ul.replaceChildren(...d.data.map((r, i) => linha({nome: r.produto, valor: R.brl.format(R.num(r.lucro)), cls: 'neg', meta: R.int.format(R.num(r.unidades)) + ' un vendidas por ' + R.brl.format(R.num(r.receita)), mark: {source: 'prejuizo', field: 'lucro', row: String(i)}})));
+  });
+
+  dash.draw('trafego', (ul) => {
+    const d = dash.data('trafego');
+    if (d.status !== 'ok' || !d.data) return aviso(ul, d);
+    const cores = ['var(--fc-blue)', 'var(--fc-yel)', 'var(--fc-red)'];
+    ul.replaceChildren(...d.data.map((r, i) => linha({nome: r.canal, valor: R.int.format(r.vendas) + ' · ' + R.pct.format(r.parte), p: r.parte, cor: cores[i], mark: {source: 'trafego', field: 'vendas', row: String(i)}})));
+  });
+
+  dash.draw('entrega', (ul) => {
+    const d = dash.data('kpi');
+    if (d.status !== 'ok' || !d.data) return aviso(ul, d);
+    const k = d.data[0]; const t = (k.retirada + k.entrega) || 1;
+    ul.replaceChildren(
+      linha({nome: 'Retirada na loja', valor: R.int.format(k.retirada) + ' · ' + R.pct.format(k.retirada / t), p: k.retirada / t, mark: {source: 'kpi', field: 'retirada', row: '0'}}),
+      linha({nome: 'Entrega em casa', valor: R.int.format(k.entrega) + ' · ' + R.pct.format(k.entrega / t), p: k.entrega / t, cor: 'var(--fc-yel)', mark: {source: 'kpi', field: 'entrega', row: '0'}}),
+    );
+  });
+
+  dash.draw('campanhas', (tb) => {
+    const d = dash.data('campanhas');
+    if (d.status !== 'ok' || !d.data) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.className = 'fc-err'; td.textContent = falha(d); tr.append(td); tb.replaceChildren(tr); return; }
+    tb.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr');
+      const c = (txt, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = txt; return td; };
+      const st = document.createElement('td'); const p = document.createElement('span'); const on = /ACTIVE/i.test(r.status); p.className = 'fc-pill' + (on ? ' on' : ''); p.textContent = on ? 'Ativa' : 'Pausada'; st.append(p);
+      tr.append(c(r.campanha), st, c(R.brl2.format(r.gasto), 'n'), c(R.int.format(r.cliques), 'n'), c(R.int.format(r.compras), 'n'), c(R.brl2.format(r.receita), 'n'), c(r.roas ? R.x(r.roas) : '—', 'n'), c(R.int.format(r.conversas), 'n'));
+      return tr;
+    }));
+  });
+
+  dash.draw('posts', (tb) => {
+    const d = dash.data('ig_posts');
+    if (d.status !== 'ok') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className = 'fc-err'; td.textContent = falha(d); tr.append(td); tb.replaceChildren(tr); return; }
+    const rows = d.data.slice().sort((a, b) => (String(b.date) > String(a.date) ? 1 : -1));
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(String(r.media_id));
+      const c = (txt, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = txt; return td; };
+      const cap = document.createElement('td'); cap.className = 'cap';
+      const full = String(r.media_caption || '').replace(/\s+/g, ' ');
+      const texto = full.slice(0, 80) + (full.length > 80 ? '…' : '');
+      const url = String(r.media_permalink || '');
+      if (/^https:\/\//.test(url)) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = texto || 'Abrir post'; cap.append(a); } else cap.textContent = texto;
+      const tipo = /REEL/i.test(String(r.media_type)) ? 'Reels' : /CAROUSEL/i.test(String(r.media_type)) ? 'Carrossel' : 'Foto';
+      tr.append(c(R.ddmm(r.date)), c(tipo), cap, c(R.int.format(R.num(r.media_reach)), 'n'), c(R.int.format(R.num(r.media_views)), 'n'), c(R.int.format(R.num(r.media_like_count)), 'n'));
+      return tr;
+    }));
+  });
+
+  dash.draw('projetos', (ul) => {
+    const d = dash.data('projetos');
+    if (d.status !== 'ok') return aviso(ul, d);
+    const ordem = {aguardando: 0, andamento: 1, concluido: 2};
+    const rows = d.data.map((r, i) => ({r, i})).sort((a, b) => (ordem[a.r.status] ?? 9) - (ordem[b.r.status] ?? 9));
+    ul.replaceChildren(...rows.map(({r, i}) => {
+      const li = document.createElement('li'); li.className = 'fc-pj'; li.dataset.source = 'projetos'; li.dataset.row = String(i);
+      const top = document.createElement('div'); top.className = 't';
+      const b = document.createElement('b'); b.textContent = r.projeto;
+      const tag = document.createElement('span'); tag.className = 'fc-tag ' + r.status; tag.textContent = ({andamento: 'Em andamento', aguardando: 'Esperando você', concluido: 'Concluído'}[r.status] || r.status);
+      top.append(b, tag);
+      const nx = document.createElement('div'); nx.className = 'nx'; nx.textContent = r.proximo;
+      const mt = document.createElement('div'); mt.className = 'mt'; mt.textContent = r.chat + ' · ' + R.ddmm(r.atualizado);
+      li.append(top, nx, mt); return li;
+    }));
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const R = window.RC;
+  const msg = (el, d) => { const p = document.createElement('p'); p.className = 'fc-err'; p.textContent = d.status === 'error' ? 'Não carregou. Atualize a página.' : d.status === 'loading' ? 'Carregando…' : '—'; el.replaceChildren(p); };
+  const mkTip = () => { const t = document.createElement('div'); t.className = 'fc-tip'; t.hidden = true; return t; };
+  const showTip = (el, t, linhas, x, y) => {
+    t.replaceChildren(...linhas.map(([a, b]) => { const r = document.createElement('div'); if (b == null) { const s = document.createElement('b'); s.textContent = a; r.append(s); } else { r.append(a + ': '); const s = document.createElement('b'); s.textContent = b; r.append(s); } return r; }));
+    t.hidden = false;
+    const w = el.clientWidth, tw = t.offsetWidth;
+    t.style.left = Math.min(Math.max(0, x - tw / 2), Math.max(0, w - tw)) + 'px';
+    t.style.top = Math.max(0, y - t.offsetHeight - 10) + 'px';
+  };
+  const eixoX = (svg, rows, x, H, W, ml) => {
+    const passo = Math.max(1, Math.ceil(rows.length / Math.max(2, Math.floor((W - ml) / 50))));
+    svg.append('g').selectAll('text').data(rows.filter((r, i) => i % passo === 0)).join('text').attr('x', (r) => x(r.data) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((r) => R.ddmm(r.data));
+  };
+
+  dash.draw('chart-dias', (el) => {
+    const d = dash.data('dias');
+    if (d.status !== 'ok' || !d.data || !d.data.length) return msg(el, d);
+    const rows = d.data;
+    const W = el.clientWidth || 600, H = 250, m = {t: 10, r: 4, b: 24};
+    const y = d3.scaleLinear().domain([Math.min(0, d3.min(rows, (r) => r.lucro)), d3.max(rows, (r) => Math.max(r.receita, r.investimento)) || 1]).nice().range([H - m.b, m.t]);
+    const ticks = y.ticks(4);
+    const fmtY = (v) => (v === 0 ? '0' : R.compact.format(v));
+    m.l = 10 + d3.max(ticks, (t) => fmtY(t).length) * 7;
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Receita e lucro bruto por dia em barras e investimento em anúncios em linha');
+    const x = d3.scaleBand().domain(rows.map((r) => r.data)).range([m.l, W - m.r]).padding(0.28);
+    const defs = svg.append('defs');
+    const gg = defs.append('linearGradient').attr('id', 'fcGreen').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1); gg.append('stop').attr('offset', '0%').attr('stop-color', '#6EE7B7'); gg.append('stop').attr('offset', '100%').attr('stop-color', '#059669');
+    const gr = defs.append('linearGradient').attr('id', 'fcRed').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1); gr.append('stop').attr('offset', '0%').attr('stop-color', '#FF3B47').attr('stop-opacity', 0.55); gr.append('stop').attr('offset', '100%').attr('stop-color', '#FF3B47').attr('stop-opacity', 0.12);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--fc-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 8).attr('y', (t) => y(t) + 4).attr('text-anchor', 'end').text(fmtY);
+    eixoX(svg, rows, x, H, W, m.l);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.data)).attr('width', x.bandwidth()).attr('y', (r) => y(r.receita)).attr('height', (r) => Math.max(0, y(0) - y(r.receita))).attr('rx', 4).style('fill', 'url(#fcRed)');
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.data) + x.bandwidth() * 0.2).attr('width', x.bandwidth() * 0.6).attr('y', (r) => y(Math.max(0, r.lucro))).attr('height', (r) => Math.abs(y(0) - y(r.lucro))).attr('rx', 3).style('fill', (r) => (r.lucro < 0 ? 'var(--fc-red)' : 'url(#fcGreen)'));
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', 'var(--fc-yel)').attr('stroke-width', 2).style('filter', 'drop-shadow(0 0 4px rgba(255,200,61,.55))').attr('d', d3.line().x((r) => x(r.data) + x.bandwidth() / 2).y((r) => y(r.investimento)));
+    const t = mkTip();
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const i = Math.min(rows.length - 1, Math.max(0, Math.floor((px - m.l) / x.step()))); const r = rows[i];
+        const k = el.clientWidth / W;
+        showTip(el, t, [[R.ddmm(r.data)], ['Receita', R.brl.format(r.receita)], ['Lucro bruto', R.brl.format(r.lucro)], ['Pedidos', R.int.format(r.pagos)], ['Anúncios', R.brl.format(r.investimento)]], (x(r.data) + x.bandwidth() / 2) * k, y(Math.max(r.receita, r.investimento)) * k);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+    el.replaceChildren(svg.node(), t);
+  });
+
+  dash.draw('chart-alcance', (el) => {
+    const d = dash.data('ig_diario');
+    if (d.status !== 'ok' || !d.data || !d.data.length) return msg(el, d);
+    const rows = d.data.map((r) => ({data: R.dia(r.date), alcance: R.num(r.reach), seg: R.num(r.follower_count)})).sort((a, b) => (a.data < b.data ? -1 : 1));
+    const W = el.clientWidth || 600, H = 230, m = {t: 10, r: 4, b: 24, l: 44};
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Contas alcançadas por dia em linha e seguidores novos por dia em barras');
+    const x = d3.scaleBand().domain(rows.map((r) => r.data)).range([m.l, W - m.r]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.alcance) || 1]).nice().range([H - m.b, m.t]);
+    const y2 = d3.scaleLinear().domain([0, (d3.max(rows, (r) => r.seg) || 1) * 2.4]).range([H - m.b, m.t]);
+    const ticks = y.ticks(4);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--fc-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 8).attr('y', (t) => y(t) + 4).attr('text-anchor', 'end').text((v) => R.compact.format(v));
+    eixoX(svg, rows, x, H, W, m.l);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.data)).attr('width', x.bandwidth()).attr('y', (r) => y2(r.seg)).attr('height', (r) => y2(0) - y2(r.seg)).attr('rx', 3).style('fill', 'var(--fc-yel)');
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', 'var(--fc-red)').attr('stroke-width', 2.2).style('filter', 'drop-shadow(0 0 5px rgba(255,59,71,.6))').attr('d', d3.line().x((r) => x(r.data) + x.bandwidth() / 2).y((r) => y(r.alcance)));
+    const t = mkTip();
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const i = Math.min(rows.length - 1, Math.max(0, Math.floor((px - m.l) / x.step()))); const r = rows[i];
+        const k = el.clientWidth / W;
+        showTip(el, t, [[R.ddmm(r.data)], ['Contas alcançadas', R.int.format(r.alcance)], ['Seguidores novos', R.int.format(r.seg)]], (x(r.data) + x.bandwidth() / 2) * k, y(r.alcance) * k);
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+    el.replaceChildren(svg.node(), t);
+  });
+})();
+</script>
+
+<script>
+dash.calc('hoje', {
+  title: 'Números de hoje',
+  description: 'Vendas, lucro bruto, anúncios e posts só do dia de hoje (fuso de Cuiabá), comparados com a média diária do período.',
+  inputs: ['vendas_hoje', 'vendas', 'meta', 'google', 'ig_posts'],
+  fn: (pedidos, vendas, meta, google, posts) => {
+    const n = (v) => { const x = Number(v); return Number.isFinite(x) ? x : 0; };
+    const hoje = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+    const dHoje = (r, c) => String(r[c] || '').slice(0, 10) === hoje;
+    const pd = pedidos.filter((r) => dHoje(r, 'data'));
+    const pg = pd.filter((r) => n(r.pago) === 1);
+    const receita = pg.reduce((s, r) => s + n(r.total), 0);
+    const prod = pg.reduce((s, r) => s + n(r.receita_produtos), 0);
+    const lucro = pg.reduce((s, r) => s + n(r.lucro), 0);
+    const m = meta.filter((r) => dHoje(r, 'date')), g = google.filter((r) => dHoje(r, 'date'));
+    const ads_meta = m.reduce((s, r) => s + n(r.spend), 0), ads_google = g.reduce((s, r) => s + n(r.spend), 0);
+    const compras_meta = m.reduce((s, r) => s + n(r.actions_offsite_conversion_fb_pixel_purchase), 0);
+    const receita_meta = m.reduce((s, r) => s + n(r.action_values_offsite_conversion_fb_pixel_purchase), 0);
+    const antes = vendas.filter((r) => String(r.data) < hoje);
+    const media_dia = antes.length ? antes.reduce((s, r) => s + n(r.receita), 0) / antes.length : 0;
+    return [{
+      dia: hoje.slice(8, 10) + '/' + hoje.slice(5, 7), tem_vendas: pd.length > 0,
+      pedidos: pd.length, pagos: pg.length, nao_pagos: pd.length - pg.length, receita, lucro,
+      margem: prod ? lucro / prod : 0, ticket: pg.length ? receita / pg.length : 0,
+      retirada: pg.filter((r) => r.forma === 'retirada').length, entrega: pg.filter((r) => r.forma === 'entrega').length,
+      ads_meta, ads_google, ads: ads_meta + ads_google, compras_meta, receita_meta, roas_meta: ads_meta ? receita_meta / ads_meta : 0,
+      posts: posts.filter((r) => dHoje(r, 'date')).length,
+      media_dia, vs_media: media_dia ? (receita - media_dia) / media_dia : null,
+    }];
+  },
+});
+</script>
+
+<script>
+(function () {
+  const R = window.RC;
+  const um = (campo, fmt) => (el) => {
+    const d = dash.data('hoje');
+    const row = d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null;
+    el.textContent = row && row[campo] != null ? fmt(row[campo]) : '—';
+  };
+  const map = {
+    'h-data': ['dia', (v) => v], 'h-receita': ['receita', (v) => R.brl2.format(v)], 'h-media': ['media_dia', (v) => R.brl.format(v)],
+    'h-lucro': ['lucro', (v) => R.brl2.format(v)], 'h-margem': ['margem', (v) => R.pct.format(v)],
+    'h-pagos': ['pagos', (v) => R.int.format(v)], 'h-ticket': ['ticket', (v) => R.brl2.format(v)], 'h-ret': ['retirada', (v) => R.int.format(v)],
+    'h-ads': ['ads', (v) => R.brl2.format(v)], 'h-cm': ['compras_meta', (v) => R.int.format(v)], 'h-roas': ['roas_meta', R.x],
+    'h-posts': ['posts', (v) => R.int.format(v)], 'h-nao': ['nao_pagos', (v) => R.int.format(v)],
+  };
+  for (const [nome, [campo, fmt]] of Object.entries(map)) dash.draw(nome, um(campo, fmt));
+  dash.draw('h-vs', (el) => {
+    const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null; const v = row ? row.vs_media : null;
+    el.classList.remove('up', 'down');
+    if (v == null || !Number.isFinite(v)) { el.textContent = '—'; return; }
+    el.textContent = (v > 0 ? '+' : '') + Math.round(v * 100) + '% vs média';
+    el.classList.add(v >= 0 ? 'up' : 'down');
+  });
+  dash.draw('h-aviso', (el) => {
+    const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null;
+    const p = el.nextElementSibling; if (p) p.hidden = !(row && !row.tem_vendas);
+  });
+  dash.draw('h-atual', (el) => {
+    const d = dash.data('vendas_hoje');
+    const m = d.status === 'ok' && Array.isArray(d.meta) ? d.meta.find((x) => x && x.label === 'Atualizado') : null;
+    el.textContent = m ? String(m.value).replace(/^\d{2}\/\d{2}\/\d{4} às /, '') : '—';
+  });
+  dash.draw('ads-hoje', (ul) => {
+    const d = dash.data('meta');
+    if (d.status !== 'ok') { const li = document.createElement('li'); li.className = 'fc-err'; li.textContent = d.status === 'error' ? 'Não carregou.' : 'Carregando…'; ul.replaceChildren(li); return; }
+    const hoje = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+    const rows = d.data.filter((r) => String(r.date || '').slice(0, 10) === hoje && Number(r.spend) > 0).sort((a, b) => Number(b.spend) - Number(a.spend));
+    if (!rows.length) { const li = document.createElement('li'); li.className = 'fc-err'; li.textContent = 'Nenhum gasto registrado hoje ainda.'; ul.replaceChildren(li); return; }
+    const max = Number(rows[0].spend) || 1;
+    ul.replaceChildren(...rows.map((r) => {
+      const li = document.createElement('li'); li.className = 'fc-row';
+      li.dataset.source = 'meta'; li.dataset.field = 'spend'; li.dataset.where = 'date=' + encodeURIComponent(String(r.date)) + '&campaign=' + encodeURIComponent(String(r.campaign));
+      const a = document.createElement('span'); a.className = 'n'; a.textContent = r.campaign;
+      const b = document.createElement('span'); b.className = 'r'; b.textContent = R.brl2.format(Number(r.spend) || 0);
+      const m = document.createElement('span'); m.className = 'm'; m.textContent = R.int.format(Number(r.actions_link_click) || 0) + ' cliques · ' + R.int.format(Number(r.actions_offsite_conversion_fb_pixel_purchase) || 0) + ' compras · ' + R.int.format(Number(r.actions_onsite_conversion_messaging_conversation_started_7d) || 0) + ' conversas';
+      const k = document.createElement('span'); k.className = 'bar'; const i = document.createElement('i'); i.style.width = Math.max(2, (Number(r.spend) / max) * 100) + '%'; i.style.background = 'var(--fc-yel)'; k.append(i);
+      li.append(a, b, m, k); return li;
+    }));
+  });
+  dash.draw('pedidos-hoje', (tb) => {
+    const d = dash.data('vendas_hoje');
+    const hoje = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+    const rows = d.status === 'ok' ? d.data.filter((r) => String(r.data) === hoje).slice().sort((a, b) => (a.hora < b.hora ? 1 : -1)) : [];
+    if (!rows.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className = 'fc-err'; td.textContent = d.status === 'loading' ? 'Carregando…' : d.status === 'error' ? 'Não carregou.' : 'Sem pedidos de hoje carregados.'; tr.append(td); tb.replaceChildren(tr); return; }
+    tb.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      const c = (txt, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = txt; return td; };
+      const st = document.createElement('td'); const p = document.createElement('span'); const ok = Number(r.pago) === 1; p.className = 'fc-pill' + (ok ? ' on' : ''); p.textContent = ok ? 'Pago' : 'Pendente'; st.append(p);
+      tr.append(c(r.hora), c(r.forma === 'retirada' ? 'Retirada' : 'Entrega'), st, c(R.int.format(Number(r.itens) || 0), 'n'), c(R.brl2.format(Number(r.total) || 0), 'n'), c(R.brl2.format(Number(r.lucro) || 0), 'n'));
+      return tr;
+    }));
+  });
+  dash.draw('chart-horas', (el) => {
+    const d = dash.data('vendas_hoje');
+    const hoje = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
+    if (d.status !== 'ok') { const p = document.createElement('p'); p.className = 'fc-err'; p.textContent = d.status === 'error' ? 'Não carregou.' : 'Carregando…'; el.replaceChildren(p); return; }
+    const horas = d3.range(7, 23).map((h) => ({h, receita: 0, lucro: 0, pedidos: 0}));
+    for (const r of d.data) { if (String(r.data) !== hoje || Number(r.pago) !== 1) continue; const h = parseInt(String(r.hora).slice(0, 2), 10); const o = horas.find((x) => x.h === h); if (o) { o.receita += Number(r.total) || 0; o.lucro += Number(r.lucro) || 0; o.pedidos++; } }
+    const W = el.clientWidth || 500, H = 220, m = {t: 10, r: 4, b: 22, l: 40};
+    const x = d3.scaleBand().domain(horas.map((o) => o.h)).range([m.l, W - m.r]).padding(0.28);
+    const y = d3.scaleLinear().domain([0, d3.max(horas, (o) => o.receita) || 10]).nice().range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Receita e lucro bruto de hoje por hora');
+    const defs = svg.append('defs');
+    const gg = defs.append('linearGradient').attr('id', 'fcGreenH').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1); gg.append('stop').attr('offset', '0%').attr('stop-color', '#6EE7B7'); gg.append('stop').attr('offset', '100%').attr('stop-color', '#059669');
+    const gr = defs.append('linearGradient').attr('id', 'fcRedH').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1); gr.append('stop').attr('offset', '0%').attr('stop-color', '#FF3B47').attr('stop-opacity', 0.55); gr.append('stop').attr('offset', '100%').attr('stop-color', '#FF3B47').attr('stop-opacity', 0.12);
+    const ticks = y.ticks(4);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--fc-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 8).attr('y', (t) => y(t) + 4).attr('text-anchor', 'end').text((v) => R.compact.format(v));
+    const passo = W < 420 ? 3 : W < 640 ? 2 : 1;
+    svg.append('g').selectAll('text').data(horas.filter((o, i) => i % passo === 0)).join('text').attr('x', (o) => x(o.h) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((o) => o.h + 'h');
+    svg.append('g').selectAll('rect').data(horas).join('rect').attr('x', (o) => x(o.h)).attr('width', x.bandwidth()).attr('y', (o) => y(o.receita)).attr('height', (o) => y(0) - y(o.receita)).attr('rx', 4).style('fill', 'url(#fcRedH)');
+    svg.append('g').selectAll('rect').data(horas).join('rect').attr('x', (o) => x(o.h) + x.bandwidth() * 0.2).attr('width', x.bandwidth() * 0.6).attr('y', (o) => y(Math.max(0, o.lucro))).attr('height', (o) => Math.abs(y(0) - y(o.lucro))).attr('rx', 3).style('fill', 'url(#fcGreenH)');
+    const t = document.createElement('div'); t.className = 'fc-tip'; t.hidden = true;
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const i = Math.min(horas.length - 1, Math.max(0, Math.floor((px - m.l) / x.step()))); const o = horas[i];
+        t.replaceChildren(...[[o.h + 'h às ' + (o.h + 1) + 'h'], ['Pedidos', R.int.format(o.pedidos)], ['Receita', R.brl2.format(o.receita)], ['Lucro', R.brl2.format(o.lucro)]].map(([a, b]) => { const r = document.createElement('div'); if (b == null) { const s = document.createElement('b'); s.textContent = a; r.append(s); } else { r.append(a + ': '); const s = document.createElement('b'); s.textContent = b; r.append(s); } return r; }));
+        t.hidden = false; const k = el.clientWidth / W; const tw = t.offsetWidth;
+        t.style.left = Math.min(Math.max(0, (x(o.h) + x.bandwidth() / 2) * k - tw / 2), Math.max(0, el.clientWidth - tw)) + 'px';
+        t.style.top = Math.max(0, y(o.receita) * k - t.offsetHeight - 10) + 'px';
+      })
+      .on('pointerleave', () => { t.hidden = true; });
+    el.replaceChildren(svg.node(), t);
+  });
+})();
+</script>
+<script>
+(function () {
   const C = window.FARMACOM || {};
+  let ECO = [], PROJ = [];
   const $ = (id) => document.getElementById(id);
   const num = (v) => Number(v || 0) || 0;
-  const F2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), F0 = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
-  const brl = (v) => "R$ " + F2.format(v || 0);
-  const brl0 = (v) => "R$ " + F0.format(Math.round(v || 0));
-  const int = (v) => F0.format(Math.round(v || 0));
-  const pct = (v, c = 1) => (isFinite(v) ? (v * 100).toFixed(c).replace(".", ",") : "0") + "%";
-  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const TZ = "America/Sao_Paulo";
-  const OFF = 3 * 3600e3; // Brasília = UTC-3 fixo
-  const br = (d) => new Date((typeof d === "number" ? d : Date.parse(d)) - OFF);
-  const diaDe = (d) => br(d).toISOString().slice(0, 10);
-  const minDe = (d) => { const x = br(d); return x.getUTCHours() * 60 + x.getUTCMinutes(); };
-  const prep = (p) => { const x = br(p.criado); p._d = x.toISOString().slice(0, 10); p._m = x.getUTCHours() * 60 + x.getUTCMinutes(); return p; };
-  const hoje = () => diaDe(Date.now());
-  const diaMenos = (n) => diaDe(Date.now() - n * 864e5);
-  const somaDias = (d, n) => diaDe(new Date(d + "T12:00:00-03:00").getTime() + n * 864e5);
-  const hora = (iso) => { const x = br(iso); return String(x.getUTCHours()).padStart(2, "0") + ":" + String(x.getUTCMinutes()).padStart(2, "0"); };
-  const dataCurta = (d) => { const [, m, dd] = d.split("-"); return dd + "/" + m; };
-  const delta = (a, b, inv) => { if (!(b > 0)) return ""; const v = (a - b) / b; const bom = inv ? v <= 0 : v >= 0; return `<span class="d ${bom ? "up" : "dn"}">${v >= 0 ? "▲" : "▼"} ${Math.abs(v * 100).toFixed(0)}%</span>`; };
-  const METODOS = { pix: ["Pix", "#22d38a"], credit_card: ["Crédito", "#5aa9ff"], debit_card: ["Débito", "#8b7bff"], boleto: ["Boleto", "#ffc24b"], wallet: ["Carteira", "#ff8ad8"], custom: ["Na retirada", "#9aa8b8"], other: ["Outros", "#5d6b7c"], outro: ["Outros", "#5d6b7c"] };
+  const OFF = 4 * 3600e3; // Barra do Garças (Cuiabá) = UTC-4
+  const br = (t) => new Date((typeof t === 'number' ? t : Date.parse(t)) - OFF);
+  const dia = (t) => br(t).toISOString().slice(0, 10);
+  const hm = (t) => br(t).toISOString().slice(11, 16);
+  const hoje = () => dia(Date.now());
+  const diaMenos = (n) => dia(Date.now() - n * 864e5);
+  const R = window.RC;
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  if (!window.supabase || !C.url || !C.anon) { document.body.innerHTML = '<p style="padding:30px;color:#FF3B47;font-family:sans-serif">App sem configuração do servidor.</p>'; return; }
+  const sb = window.supabase.createClient(C.url, C.anon, { auth: { persistSession: true, autoRefreshToken: true } });
+  const S = { est: null, carrinhos: [], pedidos: [] };
+
+  async function tudo(q, passo) { // pagina consultas grandes
+    const out = []; for (let i = 0; i < 20; i++) { const { data, error } = await q().range(i * passo, i * passo + passo - 1); if (error) throw error; out.push(...(data || [])); if (!data || data.length < passo) break; } return out;
+  }
+
+  async function carregar() {
+    const ini = diaMenos(29), desde = new Date(Date.parse(ini + 'T00:00:00Z') + OFF).toISOString();
+    const [pedidos, camp, igd, igp, igf, est, carr, cfg] = await Promise.all([
+      tudo(() => sb.from('pedidos').select('id,numero,criado,pago,status,total,frete,produtos,custo,sem_custo,lucro,entrega,itens,metodo').gte('criado', desde).order('criado'), 1000),
+      sb.from('ads_campanha').select('dia,origem,campanha,status,gasto,cliques,compras,receita,conversas').gte('dia', ini).limit(5000).then((r) => r.data || []),
+      sb.from('ig_dia').select('dia,alcance,novos').gte('dia', ini).then((r) => r.data || []),
+      sb.from('ig_posts').select('id,dia,tipo,legenda,alcance,views,curtidas,link').gte('dia', ini).then((r) => r.data || []),
+      sb.from('ig_perfil').select('seguidores,posts').order('dia', { ascending: false }).limit(1).then((r) => r.data || []),
+      sb.from('sync_estado').select('ultimo_ok,ultimo_erro,ads_em,ads_erro,ig_em,ig_erro,carrinhos_em,carrinhos_erro').eq('id', 1).maybeSingle().then((r) => r.data),
+      sb.from('carrinhos').select('id,criado,total,itens,produtos,nome,telefone,link,contatado_em').gte('criado', new Date(Date.now() - 7 * 864e5).toISOString()).order('criado', { ascending: false }).then((r) => r.data || []),
+      sb.from('config').select('chave,valor').in('chave', ['ecossistema', 'projetos']).then((r) => r.data || []),
+    ]);
+    S.est = est; S.carrinhos = carr; S.pedidos = pedidos;
+    for (const c of cfg) { if (c.chave === 'ecossistema') ECO = c.valor || []; if (c.chave === 'projetos') PROJ = c.valor || []; }
+    const valido = (p) => p.pago && p.status !== 'cancelled';
+    // vendas por dia (mesmo formato do painel)
+    const vd = new Map();
+    for (const p of pedidos) {
+      const d = dia(p.criado); if (d < ini) continue;
+      const o = vd.get(d) || { data: d, pedidos: 0, pagos: 0, receita: 0, retirada: 0, entrega: 0, taxa_entrega: 0, receita_produtos: 0, custo: 0, receita_sem_custo: 0 };
+      o.pedidos++;
+      if (valido(p)) { o.pagos++; o.receita += num(p.total); o[p.entrega === 'retirada' ? 'retirada' : 'entrega']++; o.taxa_entrega += num(p.frete); o.receita_produtos += num(p.produtos); o.custo += num(p.custo); o.receita_sem_custo += num(p.sem_custo); }
+      vd.set(d, o);
+    }
+    if (!vd.has(hoje())) vd.set(hoje(), { data: hoje(), pedidos: 0, pagos: 0, receita: 0, retirada: 0, entrega: 0, taxa_entrega: 0, receita_produtos: 0, custo: 0, receita_sem_custo: 0 });
+    const vendas = [...vd.values()].sort((a, b) => (a.data < b.data ? -1 : 1));
+    // anúncios
+    const meta = camp.filter((c) => c.origem === 'meta').map((c) => ({ date: c.dia, campaign: c.campanha, campaign_status: c.status || '', spend: num(c.gasto), actions_link_click: num(c.cliques), actions_offsite_conversion_fb_pixel_purchase: num(c.compras), action_values_offsite_conversion_fb_pixel_purchase: num(c.receita), actions_onsite_conversion_messaging_conversation_started_7d: num(c.conversas) }));
+    const google = camp.filter((c) => c.origem === 'google').map((c) => ({ date: c.dia, campaign: c.campanha, spend: num(c.gasto), conversions: num(c.compras), conversion_value: num(c.receita) }));
+    // Instagram
+    const tipoIG = (t) => (t === 'reels' ? 'REELS' : t === 'carrossel' ? 'CAROUSEL_ALBUM' : t === 'video' ? 'VIDEO' : 'IMAGE');
+    const ig_posts = igp.filter((x) => x.tipo !== 'story').map((x) => ({ date: x.dia, media_id: x.id, media_type: tipoIG(x.tipo), media_product_type: x.tipo === 'reels' ? 'REELS' : 'FEED', media_caption: x.legenda, media_reach: num(x.alcance), media_views: num(x.views), media_like_count: num(x.curtidas), media_permalink: x.link }));
+    const ig_diario = igd.filter((x) => x.dia < hoje()).map((x) => ({ date: x.dia, reach: num(x.alcance), follower_count: num(x.novos) }));
+    // produtos (itens dos pedidos pagos do período)
+    const ids = pedidos.filter(valido).map((p) => p.id);
+    const itens = [];
+    for (let i = 0; i < ids.length; i += 200) { const { data } = await sb.from('itens').select('pedido_id,nome,qtd,preco,custo_unit').in('pedido_id', ids.slice(i, i + 200)); itens.push(...(data || [])); }
+    const g = new Map();
+    for (const it of itens) { const o = g.get(it.nome) || { produto: it.nome, unidades: 0, receita: 0, lucro: 0 }; const q = num(it.qtd); o.unidades += q; o.receita += num(it.preco) * q; if (it.custo_unit != null) o.lucro += (num(it.preco) - num(it.custo_unit)) * q; g.set(it.nome, o); }
+    const prods = [...g.values()];
+    const produtos_top = prods.slice().sort((a, b) => b.receita - a.receita).slice(0, 10);
+    const prejuizo = prods.filter((x) => x.lucro < -0.5).sort((a, b) => a.lucro - b.lucro).slice(0, 10);
+    // pedidos de hoje
+    const hj = hoje();
+    const vendas_hoje = pedidos.filter((p) => dia(p.criado) === hj).map((p) => ({ data: hj, hora: hm(p.criado), forma: p.entrega === 'retirada' ? 'retirada' : 'entrega', status_pagamento: p.pago ? 'pago' : 'pendente', pago: valido(p) ? 1 : 0, itens: num(p.itens), total: num(p.total), lucro: num(p.lucro), receita_produtos: num(p.produtos) }));
+    // status ao vivo + itens do resumo
+    const ok = (t, min) => t && Date.now() - Date.parse(t) < min * 60e3;
+    const vivo = [
+      { item: 'App Farmacom · loja ao vivo', status: est?.ultimo_erro ? 'atencao' : ok(est?.ultimo_ok, 5) ? 'ok' : 'atencao', detalhe: est?.ultimo_erro ? est.ultimo_erro.slice(0, 90) : 'Pedidos da Nuvemshop sincronizados às ' + (est?.ultimo_ok ? hm(est.ultimo_ok) : '—') },
+      { item: 'Anúncios Meta + Google', status: est?.ads_erro ? 'atencao' : ok(est?.ads_em, 30) ? 'ok' : 'atencao', detalhe: est?.ads_erro ? est.ads_erro.slice(0, 90) : 'Windsor atualizado às ' + (est?.ads_em ? hm(est.ads_em) : '—') },
+      { item: 'Instagram', status: est?.ig_erro ? 'atencao' : ok(est?.ig_em, 90) ? 'ok' : 'atencao', detalhe: est?.ig_erro ? est.ig_erro.slice(0, 90) : 'Perfil e posts atualizados às ' + (est?.ig_em ? hm(est.ig_em) : '—') },
+      { item: 'Carrinhos abandonados', status: est?.carrinhos_erro ? 'atencao' : 'ok', detalhe: carr.length + ' nos últimos 7 dias · ' + R.brl.format(carr.reduce((s, c) => s + num(c.total), 0)) + ' parados' },
+    ];
+    const ecossistema = vivo.concat(ECO);
+    const atual = { status: 'ok', data: vendas_hoje, meta: [{ label: 'Atualizado', value: '00/00/0000 às ' + (est?.ultimo_ok ? hm(est.ultimo_ok) : hm(Date.now())) }] };
+    dash.carregar({
+      vendas: { status: 'ok', data: vendas }, meta: { status: 'ok', data: meta }, google: { status: 'ok', data: google },
+      ig_posts: { status: 'ok', data: ig_posts }, ig_diario: { status: 'ok', data: ig_diario },
+      produtos_top: { status: 'ok', data: produtos_top }, prejuizo: { status: 'ok', data: prejuizo },
+      vendas_hoje: atual, ecossistema: { status: 'ok', data: ecossistema }, projetos: { status: 'ok', data: PROJ },
+    });
+    // cabeçalho
+    $('fcPeriodo').textContent = 'Resumo · ' + R.ddmm(vendas[0].data) + ' a ' + R.ddmm(hj) + (igf[0] ? ' · ' + R.int.format(igf[0].seguidores) + ' seguidores' : '');
+    const vivoOk = ok(est?.ultimo_ok, 5);
+    $('fcLive').textContent = (vivoOk ? 'Ao vivo' : 'Sem sinal') + ' · vendas até ' + (est?.ultimo_ok ? hm(est.ultimo_ok) : '—');
+    $('fcPulse').classList.toggle('off', !vivoOk);
+    desenharCarrinhos();
+    S.carregadoEm = Date.now();
+  }
+
+  // ---- carrinhos abandonados ----
+  function msgZap(c) {
+    const nome = c.nome ? c.nome.charAt(0).toUpperCase() + c.nome.slice(1).toLowerCase() : '';
+    return 'Oi' + (nome ? ' ' + nome : '') + '! Aqui é da RC Farma 😊 Vi que você deixou alguns itens no carrinho do nosso site. Ficou alguma dúvida ou posso te ajudar a finalizar?' + (c.link ? ' Seu carrinho continua salvo aqui: ' + c.link : '');
+  }
+  function desenharCarrinhos() {
+    const l = S.carrinhos, valor = l.reduce((s, c) => s + num(c.total), 0);
+    const ped7 = S.pedidos.filter((p) => Date.now() - Date.parse(p.criado) < 7 * 864e5).length;
+    $('carN').textContent = R.int.format(l.length); $('carV').textContent = R.brl.format(valor);
+    $('carP').textContent = l.length + ped7 ? R.pct.format(l.length / (l.length + ped7)) : '—';
+    const max = Math.max(1, ...l.map((c) => num(c.total)));
+    $('carLista').innerHTML = l.length ? l.slice(0, 25).map((c) => {
+      const nome = c.nome ? c.nome.charAt(0).toUpperCase() + c.nome.slice(1).toLowerCase() : 'Cliente';
+      const prods = (c.produtos || []).slice(0, 3).map((x) => R.int.format(num(x.qtd)) + '× ' + String(x.nome || '').slice(0, 34)).join(' · ');
+      const zap = c.telefone ? '<a class="zap" href="https://wa.me/' + c.telefone + '?text=' + encodeURIComponent(msgZap(c)) + '" target="_blank" rel="noopener" data-car="' + c.id + '">WhatsApp</a>' : '';
+      const lk = c.link ? '<button type="button" data-link="' + esc(c.link) + '">Copiar link</button>' : '';
+      return '<li class="fc-row' + (c.contatado_em ? ' feito' : '') + '"><span class="n">' + esc(nome) + ' · ' + R.ddmm(dia(c.criado)) + ' ' + hm(c.criado) + (c.contatado_em ? ' · contatado ✓' : '') + '</span><span class="r">' + R.brl2.format(num(c.total)) + '</span><span class="m">' + esc(prods) + '</span><span class="bar"><i style="width:' + Math.max(2, num(c.total) / max * 100) + '%;background:var(--fc-yel)"></i></span>' + (zap || lk ? '<div class="fc-car-ac">' + zap + lk + '</div>' : '') + '</li>';
+    }).join('') : '<li class="fc-err">Nenhum carrinho abandonado nos últimos 7 dias 👍</li>';
+  }
+  document.addEventListener('click', async (e) => {
+    const z = e.target.closest('[data-car]');
+    if (z) { const c = S.carrinhos.find((x) => String(x.id) === z.dataset.car); if (c && !c.contatado_em) { c.contatado_em = new Date().toISOString(); sb.from('carrinhos').update({ contatado_em: c.contatado_em }).eq('id', c.id); setTimeout(desenharCarrinhos, 300); } }
+    const lk = e.target.closest('[data-link]');
+    if (lk) { try { await navigator.clipboard.writeText(lk.dataset.link); lk.textContent = 'Copiado ✓'; } catch (x) { lk.textContent = 'Não copiou'; } }
+  });
+
+  // ---- avisos (Android nativo e web/iPhone) ----
   const NATIVO = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const STANDALONE = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-
-  if (!window.supabase || !C.url || !C.anon) {
-    document.body.innerHTML = '<p style="padding:30px;color:#ff5d6c">App sem configuração do servidor.</p>';
-    return;
-  }
-  const sb = window.supabase.createClient(C.url, C.anon, { auth: { persistSession: true, autoRefreshToken: true } });
-  const S = { ig: { dia: {}, perfil: [], posts: [] }, gOrd: "alcance", carrinhos: [], cFiltro: "todos", tela: "inicio", per: { v: "hoje", p: "30", a: "7", g: "7" }, vFiltro: "todos", pAba: "vendidos", pedidos: [], itens: [], ads: {}, camp: [], custos: {}, custosData: null, est: null,
-    cfg: { meta: 500, taxas: {}, estMin: 3 }, ultimoId: null, canal: null, itensOk: false };
-
-  function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 3800); }
-  const valido = (p) => p.pago && p.status !== "cancelled";
-  const taxaDe = (p) => {
-    const t = S.cfg.taxas, m = p.metodo || "outro";
-    const base = num(t[m] ?? (m === "custom" || m === "other" ? t.outro : t.outro));
-    const extra = m === "credit_card" && num(p.parcelas) > 1 ? num(t.parcela_extra) * (num(p.parcelas) - 1) : 0;
-    return (num(p.total) * (base + extra)) / 100;
-  };
-
-  // ---------- Períodos ----------
-  function periodo(p) {
-    const t = hoje();
-    if (p === "hoje") return { dias: [t], ant: [diaMenos(7)], ateMin: minDe(Date.now()), nome: "hoje", comp: "mesmo dia da semana passada" };
-    if (p === "mes") {
-      const ini = t.slice(0, 8) + "01", dias = []; for (let d = ini; d <= t; d = somaDias(d, 1)) dias.push(d);
-      const [y, m] = t.split("-").map(Number); const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y;
-      const ultimo = new Date(py, pm, 0).getDate();
-      const ant = dias.map((d) => `${py}-${String(pm).padStart(2, "0")}-${String(Math.min(Number(d.slice(8)), ultimo)).padStart(2, "0")}`);
-      return { dias, ant: [...new Set(ant)], nome: "este mês", comp: "mesmo período do mês passado" };
-    }
-    const n = Number(p), dias = [], ant = [];
-    for (let i = n - 1; i >= 0; i--) dias.push(diaMenos(i));
-    for (let i = 2 * n - 1; i >= n; i--) ant.push(diaMenos(i));
-    return { dias, ant, nome: `${n} dias`, comp: `${n} dias anteriores` };
-  }
-  const dentro = (pr, dias, ateMin) => { const set = new Set(dias); return pr.filter((p) => set.has(p._d) && (ateMin == null || p._m <= ateMin)); };
-
-  function numeros(lista, dias) {
-    const pagos = lista.filter(valido);
-    const s = (k) => pagos.reduce((a, p) => a + num(p[k]), 0);
-    const fat = s("total"), prod = s("produtos"), bruto = s("lucro"), sem = s("sem_custo");
-    const taxas = pagos.reduce((a, p) => a + taxaDe(p), 0);
-    const gasto = dias.reduce((a, d) => a + num(S.ads[d]?.gasto), 0);
-    return { lista, pagos, fat, prod, bruto, sem, taxas, gasto, real: bruto - taxas - gasto, ret: pagos.filter((p) => p.entrega === "retirada").length };
-  }
-
-  // ---------- Carregamento ----------
-  async function lerConfig() {
-    const { data } = await sb.from("config").select("chave,valor");
-    const c = Object.fromEntries((data || []).map((r) => [r.chave, r.valor]));
-    S.cfg = { meta: num(c.meta_dia ?? 500), taxas: { pix: 0.99, credit_card: 4.99, parcela_extra: 1.5, debit_card: 2.39, boleto: 3.49, wallet: 0, outro: 0, ...(c.taxas || {}) }, estMin: num(c.estoque_minimo ?? 3) };
-  }
-  async function carregar() {
-    const desde = new Date(Date.now() - 64 * 864e5).toISOString(), dDia = diaMenos(64);
-    const [pr, ar, cr, er, , gd, gp, gq, kr] = await Promise.all([
-      sb.from("pedidos").select("id,numero,criado,pago_em,pago,status,total,frete,produtos,custo,sem_custo,lucro,entrega,itens,metodo,parcelas").gte("criado", desde).order("criado", { ascending: false }).limit(8000),
-      sb.from("ads_dia").select("dia,gasto,compras,receita").gte("dia", dDia),
-      sb.from("ads_campanha").select("dia,origem,campanha,gasto,impressoes,cliques,compras,receita").gte("dia", dDia).limit(5000),
-      sb.from("sync_estado").select("ultimo_ok,ultimo_erro,ads_em,ads_erro,ads_fonte,carrinhos_em,carrinhos_erro,ig_em,ig_erro").eq("id", 1).maybeSingle(),
-      lerConfig(),
-      sb.from("ig_dia").select("dia,alcance,novos,views,engajados,interacoes").gte("dia", dDia),
-      sb.from("ig_perfil").select("dia,seguidores,posts,usuario").order("dia", { ascending: false }).limit(120),
-      sb.from("ig_posts").select("id,dia,tipo,legenda,alcance,views,curtidas,comentarios,compart,salvos,link,imagem").gte("dia", diaMenos(95)).order("dia", { ascending: false }).limit(400),
-      sb.from("carrinhos").select("id,criado,total,itens,produtos,nome,telefone,link,contatado_em").gte("criado", desde).order("criado", { ascending: false }).limit(1500),
-    ]);
-
-    if (pr.error) { toast("Erro: " + pr.error.message); return; }
-    S.pedidos = (pr.data || []).map(prep);
-    S.ads = Object.fromEntries((ar.data || []).map((a) => [a.dia, a]));
-    S.camp = cr.data || [];
-    S.est = er.data || null;
-    S.carrinhos = (kr && kr.data ? kr.data : []).map(prep);
-    S.ig = { dia: Object.fromEntries((gd?.data || []).map((x) => [x.dia, x])), perfil: gp?.data || [], posts: gq?.data || [] };
-    document.querySelectorAll(".sk").forEach((e) => e.classList.remove("sk"));
-    S.carregadoEm = Date.now();
-    desenharTudo();
-    carregarItens();
-  }
-  const itensDe = new Set();
-  async function carregarItens() {
-    if (S.carregandoItens) return; S.carregandoItens = true;
+  const STANDALONE = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const salvarToken = (token, plataforma) => token && sb.from('dispositivos').upsert({ token, plataforma });
+  const script = (src) => new Promise((ok, err) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = err; document.head.appendChild(s); });
+  async function avisos(pedir) {
     try {
-    const ids = S.pedidos.filter((p) => valido(p) && p._d >= diaMenos(62) && !itensDe.has(p.id)).map((p) => p.id);
-    if (!ids.length && S.itensOk) return;
-    const todos = [];
-    for (let i = 0; i < ids.length; i += 200) {
-      const { data } = await sb.from("itens").select("pedido_id,nome,ean,qtd,preco,custo_unit").in("pedido_id", ids.slice(i, i + 200));
-      todos.push(...(data || []));
-    }
-    ids.forEach((id) => itensDe.add(id));
-    S.itens = S.itens.concat(todos);
-    const eans = [...new Set(todos.map((i) => i.ean).filter((e) => e && !S.custos[e]))];
-    for (let i = 0; i < eans.length; i += 200) {
-      const { data } = await sb.from("custos").select("ean,estoque,atualizado").in("ean", eans.slice(i, i + 150));
-      (data || []).forEach((c) => { S.custos[c.ean] = c; if (!S.custosData || c.atualizado > S.custosData) S.custosData = c.atualizado; });
-    }
-    S.itensOk = true;
-    marcar("produtos", "inicio");
-    } finally { S.carregandoItens = false; }
+      if (NATIVO) {
+        const P = window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications; if (!P || !C.push) return 'indisponível';
+        await P.createChannel({ id: 'vendas', name: 'Vendas e avisos', importance: 5, sound: 'default', vibration: true });
+        let perm = await P.checkPermissions(); if (perm.receive !== 'granted' && pedir) perm = await P.requestPermissions(); if (perm.receive !== 'granted') return 'desligado';
+        P.addListener('registration', (t) => salvarToken(t.value, 'android')); P.addListener('pushNotificationReceived', () => carregar()); await P.register(); return 'ligado';
+      }
+      if (!C.firebase || !C.vapid || !('serviceWorker' in navigator) || !('Notification' in window)) return IOS && !STANDALONE ? 'instale na tela de início' : 'indisponível';
+      if (Notification.permission === 'denied') return 'bloqueado';
+      if (Notification.permission !== 'granted') { if (!pedir) return 'desligado'; if ((await Notification.requestPermission()) !== 'granted') return 'desligado'; }
+      await script('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'); await script('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+      if (!firebase.apps.length) firebase.initializeApp(C.firebase);
+      const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
+      await salvarToken(await firebase.messaging().getToken({ vapidKey: C.vapid, serviceWorkerRegistration: reg }), IOS ? 'ios-web' : 'web');
+      firebase.messaging().onMessage(() => carregar());
+      return 'ligado';
+    } catch (e) { console.log(e); return 'erro'; }
   }
 
-  // ---------- Desenho ----------
-  const sujo = new Set();
-  const DESENHO = () => ({ inicio: desenharInicio, vendas: desenharVendas, produtos: desenharProdutos, anuncios: desenharAnuncios, instagram: desenharInstagram, ajustes: desenharAjustes });
-  let memo = {};
-  function desenharTudo() { memo = {}; ["inicio", "vendas", "produtos", "anuncios", "instagram", "ajustes"].forEach((t) => sujo.add(t)); desenharAtual(); }
-  function marcar(...ts) { memo = {}; ts.forEach((t) => sujo.add(t)); desenharAtual(); }
-  function desenharAtual() { if (sujo.has(S.tela)) { sujo.delete(S.tela); try { DESENHO()[S.tela](); } catch (e) { console.log(e); } } }
-
-  function linhaPedido(p, comData) {
-    const tag = p.status === "cancelled" ? '<span class="tag canc">cancelado</span>' : p.pago ? '<span class="tag pago">pago</span>' : '<span class="tag pend">aguardando</span>';
-    const quando = comData ? dataCurta(p._d) + " " + hora(p.criado) : hora(p.criado);
-    const met = (METODOS[p.metodo] || METODOS.outro)[0];
-    return `<div class="ped${p.id === S.ultimoId ? " novo" : ""}" data-ped="${p.id}"><div><div class="n">#${p.numero}${tag}</div><div class="h">${quando} · ${p.itens} ${p.itens == 1 ? "item" : "itens"} · ${p.entrega} · ${met}</div></div>
-      <div class="r"><div class="t">${brl(num(p.total))}</div><div class="lu">${valido(p) ? "lucro " + brl(num(p.lucro) - taxaDe(p)) : ""}</div></div></div>`;
-  }
-
-  function desenharInicio() {
-    const h = new Date().toLocaleString("en-US", { timeZone: TZ, hour: "numeric", hour12: false }) % 24;
-    $("saudacao").textContent = h < 12 ? "Bom dia ☀️" : h < 18 ? "Boa tarde 👋" : "Boa noite 🌙";
-    $("dataHoje").textContent = new Date().toLocaleDateString("pt-BR", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" });
-    const pr = periodo("hoje"), n = numeros(dentro(S.pedidos, pr.dias), pr.dias), a = numeros(dentro(S.pedidos, pr.ant, pr.ateMin), []);
-    $("iReal").textContent = brl(n.real);
-    $("iRealD").innerHTML = delta(n.real, a.real - num(S.ads[pr.ant[0]]?.gasto) * (pr.ateMin / 1440));
-    $("iConta").innerHTML = `<span>bruto ${brl0(n.bruto)}</span><span>− taxas ${brl0(n.taxas)}</span><span>− anúncios ${brl0(n.gasto)}</span>`;
-    const p = S.cfg.meta > 0 ? n.fat / S.cfg.meta : 0;
-    $("iFat").innerHTML = brl0(n.fat) + delta(n.fat, a.fat);
-    $("iBarra").style.width = Math.min(100, p * 100) + "%"; $("iBarra").classList.toggle("ok", p >= 1);
-    $("iPct").textContent = Math.round(p * 100) + "% de " + brl0(S.cfg.meta);
-    $("iFalta").textContent = p >= 1 ? "Meta batida 🎉" : "faltam " + brl0(S.cfg.meta - n.fat);
-    $("iComp").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", timeZone: TZ }) + " passada até esta hora: " + brl0(a.fat);
-    $("iPed").innerHTML = n.pagos.length;
-    $("iTic").textContent = brl0(n.pagos.length ? n.fat / n.pagos.length : 0);
-    $("iAds").textContent = brl0(n.gasto);
-    const campH = S.camp.filter((c) => c.dia === pr.dias[0]), recH = campH.reduce((s2, c) => s2 + num(c.receita), 0), gH = campH.reduce((s2, c) => s2 + num(c.gasto), 0);
-    $("iAdsS").textContent = gH > 0 ? "trouxe " + brl0(recH) : "";
-    // previsão do mês no ritmo atual
-    const pm = periodo("mes"), nm = numeros(dentro(S.pedidos, pm.dias), pm.dias);
-    const [yy, mm] = pm.dias[0].split("-").map(Number), totalDias = new Date(yy, mm, 0).getDate();
-    const decorrido = pm.dias.length - 1 + Math.max(0.15, minDe(Date.now()) / 1440);
-    const projF = (nm.fat / decorrido) * totalDias, projL = (nm.real / decorrido) * totalDias, metaM = S.cfg.meta * totalDias;
-    const pa = periodo("mes"), ant = numeros(dentro(S.pedidos, pa.ant), pa.ant);
-    $("iProj").innerHTML = brl0(projF);
-    $("iProjD").innerHTML = ant.fat > 0 ? delta(nm.fat, ant.fat) : "";
-    $("iProjB").style.width = Math.min(100, (nm.fat / Math.max(1, metaM)) * 100) + "%"; $("iProjB").classList.toggle("ok", projF >= metaM);
-    $("iProjS").textContent = `até agora ${brl0(nm.fat)} · lucro real previsto ${brl0(projL)}`;
-    $("iProjL").textContent = projF >= metaM ? "acima da meta 🎯" : "meta " + brl0(metaM);
-    // alertas
-    const al = [];
-    const pend = S.pedidos.filter((x) => !x.pago && x.status !== "cancelled" && Date.now() - new Date(x.criado) < 48 * 3600e3);
-    if (pend.length) al.push(["am", "⏳", `${pend.length} ${pend.length === 1 ? "pedido aguardando" : "pedidos aguardando"} pagamento`, brl0(pend.reduce((s, x) => s + num(x.total), 0)) + " nas últimas 48h", "vendas", "pend"]);
-    const car24 = S.carrinhos.filter((c) => Date.now() - Date.parse(c.criado) < 24 * 3600e3 && !c.contatado_em);
-    if (car24.length) al.push(["am", "🛒", `${car24.length} ${car24.length === 1 ? "carrinho abandonado" : "carrinhos abandonados"} nas últimas 24h`, brl0(car24.reduce((x, c) => x + num(c.total), 0)) + " parados · " + car24.filter((c) => c.telefone).length + " com WhatsApp", "vendas", "carrinhos"]);
-    if (S.itensOk) {
-      const crit = estoqueCritico();
-      if (crit.length) al.push(["vm", "📦", `${crit.length} ${crit.length === 1 ? "produto campeão" : "produtos campeões"} com estoque baixo`, crit.slice(0, 2).map((x) => x.nome.split(" ").slice(0, 3).join(" ")).join(", "), "produtos", "estoque"]);
-      const sem = agrupar(S.itens.filter((i) => idsPeriodo("30").has(i.pedido_id))).filter((x) => x.semCusto > 0);
-      if (sem.length) al.push(["az", "🏷️", `${sem.length} ${sem.length === 1 ? "produto vendido" : "produtos vendidos"} sem custo cadastrado`, "ficam fora do lucro · cadastre no Inova", "produtos", "semcusto"]);
-    }
-    if (!S.est?.ads_fonte && !Object.keys(S.ads).length) al.push(["vm", "📣", "Anúncios desconectados", "Conecte o Windsor para o lucro real descontar os anúncios", "ajustes", ""]);
-    if (n.fat >= S.cfg.meta && S.cfg.meta > 0) al.unshift(["vd", "🎯", "Meta do dia batida!", brl0(n.fat) + " de " + brl0(S.cfg.meta), "vendas", ""]);
-    $("alertas").innerHTML = al.length ? al.map(([c, i, t, s, ir, f]) => `<div class="alerta" data-ir="${ir}" data-f="${f}"><div class="ic ${c}">${i}</div><div class="tx">${t}<small>${esc(s)}</small></div><div class="seta">›</div></div>`).join("") : '<div class="vazio">Tudo em dia por aqui ✨</div>';
-    const crit = S.itensOk ? estoqueCritico().length : 0;
-    $("bdgProd").textContent = crit; $("bdgProd").classList.toggle("hide", !crit);
-    const ult = S.pedidos.filter((x) => x._d === hoje()).slice(0, 5);
-    $("iLista").innerHTML = ult.length ? ult.map((x) => linhaPedido(x)).join("") : '<div class="vazio">Nenhum pedido hoje ainda.</div>';
-    // status ao vivo
-    const ok = S.est?.ultimo_ok ? (Date.now() - new Date(S.est.ultimo_ok)) / 60000 : 999;
-    $("dot").classList.toggle("off", ok > 5); $("vivo").textContent = ok > 5 ? "sem sinal" : "ao vivo";
-  }
-
-  function barrasDia(svgId, dias, serieA, serieB, meta, corB) {
-    const nd = dias.length, W = 340, Hh = 128, bw = W / Math.max(nd, 1);
-    const max = Math.max(1, meta ? meta * 1.1 : 0, ...dias.map((d) => serieA[d] || 0), ...dias.map((d) => serieB[d] || 0));
-    let s = "<defs><linearGradient id='gv" + svgId + "' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='" + (corB || "#7cf0bd") + "'/><stop offset='1' stop-color='" + (corB ? corB : "#0ea371") + "' stop-opacity='" + (corB ? ".7" : "1") + "'/></linearGradient></defs>";
-    dias.forEach((d, i) => {
-      const x = i * bw + bw * 0.16, w = bw * 0.68, ha = ((serieA[d] || 0) / max) * Hh, hb = (Math.max(0, serieB[d] || 0) / max) * Hh;
-      s += `<rect x="${x}" y="${Hh - ha}" width="${w}" height="${ha}" rx="3" fill="${meta && (serieA[d] || 0) >= meta ? "#3b5a4c" : "#2b3746"}"/>`;
-      s += `<rect x="${x + w * 0.2}" y="${Hh - hb}" width="${w * 0.6}" height="${hb}" rx="2" fill="url(#gv${svgId})"/>`;
-      if (nd <= 8 || i % Math.ceil(nd / 7) === 0) s += `<text x="${x + w / 2}" y="146" font-size="9" text-anchor="middle" fill="#8a97a8">${nd === 1 ? "hoje" : dataCurta(d)}</text>`;
+  // ---- menu ----
+  $('fcMenu').addEventListener('click', async () => {
+    const e = S.est || {}, h = (t) => (t ? hm(t) : '—');
+    const st = await avisos(false);
+    const m = document.createElement('div'); m.className = 'fc-menu';
+    m.innerHTML = '<div class="box"><h3>Farmacom</h3><p id="mConta"></p>' +
+      '<div class="st">Loja Nuvemshop <b class="' + (e.ultimo_erro ? 'no' : 'ok') + '">' + (e.ultimo_erro ? 'erro' : 'ao vivo · ' + h(e.ultimo_ok)) + '</b></div>' +
+      '<div class="st">Anúncios <b class="' + (e.ads_erro ? 'no' : 'ok') + '">' + (e.ads_erro ? 'erro' : h(e.ads_em)) + '</b></div>' +
+      '<div class="st">Instagram <b class="' + (e.ig_erro ? 'no' : 'ok') + '">' + (e.ig_erro ? 'erro' : h(e.ig_em)) + '</b></div>' +
+      '<div class="st">Avisos neste aparelho <b class="' + (st === 'ligado' ? 'ok' : 'wa') + '">' + st + '</b></div>' +
+      (st === 'desligado' ? '<button class="prim" data-a="push">Ativar avisos de venda</button>' : '') +
+      (IOS && !STANDALONE ? '<p style="margin-top:12px">No iPhone: Compartilhar → Adicionar à Tela de Início, depois abra pelo ícone para ativar os avisos.</p>' : '') +
+      '<button data-a="atualizar">Atualizar agora</button><button data-a="sair" style="color:#FF3B47">Sair da conta</button><button data-a="fechar">Fechar</button></div>';
+    document.body.append(m);
+    sb.auth.getUser().then(({ data }) => { const el = m.querySelector('#mConta'); if (el) el.textContent = data?.user?.email ? 'Conectado como ' + data.user.email : ''; });
+    m.addEventListener('click', async (ev) => {
+      const a = ev.target.dataset.a; if (ev.target === m || a === 'fechar') return m.remove();
+      if (a === 'push') { const r = await avisos(true); ev.target.textContent = r === 'ligado' ? 'Avisos ativados ✓' : 'Avisos: ' + r; }
+      if (a === 'atualizar') { m.remove(); carregar(); }
+      if (a === 'sair') { await sb.auth.signOut(); location.reload(); }
     });
-    if (meta > 0) { const y = Hh - (meta / max) * Hh; s += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#ffc24b" stroke-dasharray="4 4" stroke-width="1"/>`; }
-    $(svgId).innerHTML = s;
-  }
-  function distribuicao(distId, legId, partes) {
-    const tot = partes.reduce((s, p) => s + p.v, 0) || 1;
-    $(distId).innerHTML = partes.filter((p) => p.v > 0).map((p) => `<i style="width:${(p.v / tot) * 100}%;background:${p.c}"></i>`).join("");
-    $(legId).innerHTML = partes.filter((p) => p.v > 0).map((p) => `<span><em style="background:${p.c}"></em>${p.n}<b>${p.txt ?? pct(p.v / tot, 0)}</b></span>`).join("") || '<span style="color:var(--mut)">Sem dados no período</span>';
-  }
-
-  function desenharVendas() {
-    const pr = periodo(S.per.v), sel = dentro(S.pedidos, pr.dias), n = numeros(sel, pr.dias), a = numeros(dentro(S.pedidos, pr.ant, pr.ateMin), S.per.v === "hoje" ? [] : pr.ant);
-    $("vSub").textContent = "Comparando com " + pr.comp;
-    $("vReal").textContent = brl(n.real); $("vRealD").innerHTML = delta(n.real, a.real);
-    $("vConta").innerHTML = `<span>bruto ${brl0(n.bruto)}</span><span>− taxas ${brl0(n.taxas)}</span><span>− anúncios ${brl0(n.gasto)}</span>`;
-    $("vFat").innerHTML = brl0(n.fat) + delta(n.fat, a.fat); $("vFatS").textContent = "meta " + brl0(S.cfg.meta * pr.dias.length) + " · " + pct(n.fat / Math.max(1, S.cfg.meta * pr.dias.length), 0);
-    $("vBruto").textContent = brl0(n.bruto); $("vMargem").textContent = "margem " + pct(n.bruto / Math.max(1, n.prod - n.sem)) + (n.sem > 0 ? " · " + brl0(n.sem) + " s/ custo" : "");
-    $("vPag").innerHTML = n.pagos.length + delta(n.pagos.length, a.pagos.length);
-    const pend = sel.length - n.pagos.length - sel.filter((p) => p.status === "cancelled").length;
-    $("vPagS").textContent = pend > 0 ? pend + " aguardando pagamento" : "nenhum aguardando";
-    $("vTic").innerHTML = brl(n.pagos.length ? n.fat / n.pagos.length : 0);
-    $("vTicS").textContent = a.pagos.length ? "antes " + brl(a.fat / a.pagos.length) : "";
-    $("vLpp").innerHTML = brl(n.pagos.length ? n.real / n.pagos.length : 0);
-    $("vLppS").textContent = "lucro real ÷ pedidos pagos";
-    const naoPagos = sel.filter((p) => !p.pago && p.status !== "cancelled"), canc = sel.filter((p) => p.status === "cancelled");
-    const perda = naoPagos.reduce((x, p) => x + num(p.total), 0) + canc.reduce((x, p) => x + num(p.total), 0);
-    $("vPerda").innerHTML = `<span class="${perda > 0 ? "wa" : ""}">${brl0(perda)}</span>`;
-    $("vPerdaS").textContent = `${naoPagos.length} sem pagar · ${canc.length} cancelados · ${pct(sel.length ? (naoPagos.length + canc.length) / sel.length : 0, 0)} dos pedidos`;
-    // gráfico diário (mínimo 14 dias)
-    const dias = pr.dias.length >= 7 ? pr.dias : Array.from({ length: 14 }, (_, i) => diaMenos(13 - i));
-    const fat = {}, real = {};
-    S.pedidos.filter(valido).forEach((p) => { const d = p._d; fat[d] = (fat[d] || 0) + num(p.total); real[d] = (real[d] || 0) + num(p.lucro) - taxaDe(p); });
-    dias.forEach((d) => (real[d] = (real[d] || 0) - num(S.ads[d]?.gasto)));
-    barrasDia("vGraf", dias, fat, real, S.cfg.meta);
-    $("vGrafT").textContent = dias.length + " dias"; $("vGrafS").textContent = brl0(dias.reduce((s, d) => s + (fat[d] || 0), 0)) + " · real " + brl0(dias.reduce((s, d) => s + (real[d] || 0), 0));
-    // horas
-    const hrs = Array(24).fill(0); n.pagos.forEach((p) => (hrs[Math.floor(p._m / 60)] += num(p.total)));
-    const mh = Math.max(1, ...hrs), bw = 340 / 24; let sh = "";
-    hrs.forEach((v, i) => { const h = (v / mh) * 84; sh += `<rect x="${i * bw + 1.5}" y="${88 - h}" width="${bw - 3}" height="${h}" rx="2" fill="${v === mh && v > 0 ? "#22d38a" : "#2f3c4d"}"/>`; if (i % 3 === 0) sh += `<text x="${i * bw + bw / 2}" y="104" font-size="9" text-anchor="middle" fill="#8a97a8">${i}h</text>`; });
-    $("vHoras").innerHTML = sh;
-    const pico = hrs.indexOf(mh); $("vPico").textContent = n.pagos.length ? `pico ${pico}h–${pico + 1}h` : "";
-    // pagamento e entrega
-    const met = {}; n.pagos.forEach((p) => { const k = METODOS[p.metodo] ? p.metodo : "outro"; met[k] = (met[k] || 0) + num(p.total); });
-    distribuicao("vMetDist", "vMetLeg", Object.entries(met).sort((x, y) => y[1] - x[1]).map(([k, v]) => ({ n: METODOS[k][0], c: METODOS[k][1], v })));
-    const vr = n.pagos.filter((p) => p.entrega === "retirada").reduce((s, p) => s + num(p.total), 0);
-    distribuicao("vEntDist", "vEntLeg", [{ n: `Retirada (${n.ret})`, c: "#22d38a", v: vr }, { n: `Entrega (${n.pagos.length - n.ret})`, c: "#5aa9ff", v: n.fat - vr }]);
-    // lista
-    const q = $("vBusca").value.replace(/\D/g, "");
-    const f = S.vFiltro;
-    let l = q ? S.pedidos.filter((p) => String(p.numero).includes(q)) : sel;
-    l = l.filter((p) => f === "todos" || (f === "pagos" && valido(p)) || (f === "pend" && !p.pago && p.status !== "cancelled") || (f === "canc" && p.status === "cancelled") || (f === "ret" && p.entrega === "retirada") || (f === "ent" && p.entrega !== "retirada"));
-    desenharCarrinhos(pr);
-    $("vPedT").textContent = l.length + (l.length === 1 ? " pedido" : " pedidos");
-    $("vLista").innerHTML = l.length ? l.slice(0, 60).map((p) => linhaPedido(p, S.per.v !== "hoje" || !!q)).join("") : '<div class="vazio">Nenhum pedido com esse filtro.</div>';
-  }
-
-  function msgZap(c) {
-    const nome = c.nome ? c.nome.charAt(0).toUpperCase() + c.nome.slice(1).toLowerCase() : "";
-    return `Oi${nome ? " " + nome : ""}! Aqui é da RC Farma 😊 Vi que você deixou alguns itens no carrinho do nosso site. Ficou alguma dúvida ou posso te ajudar a finalizar?` + (c.link ? ` Seu carrinho continua salvo aqui: ${c.link}` : "");
-  }
-  function desenharCarrinhos(pr) {
-    const todos = dentro(S.carrinhos, pr.dias);
-    const pedidosPer = dentro(S.pedidos, pr.dias).length;
-    const valor = todos.reduce((x, c) => x + num(c.total), 0);
-    $("vCarN").textContent = int(todos.length);
-    $("vCarNS").textContent = todos.filter((c) => c.telefone).length + " com WhatsApp";
-    $("vCarV").textContent = brl0(valor);
-    $("vCarVS").textContent = todos.length ? "médio " + brl0(valor / todos.length) : "";
-    $("vCarP").textContent = todos.length + pedidosPer ? pct(todos.length / (todos.length + pedidosPer), 0) : "—";
-    $("vCarT").textContent = S.est?.carrinhos_em ? "atualizado " + hora(S.est.carrinhos_em) : "";
-    const f = S.cFiltro;
-    const l = todos.filter((c) => f === "todos" || (f === "zap" && c.telefone) || (f === "pend" && !c.contatado_em) || (f === "altos" && num(c.total) >= 100));
-    $("vCar").innerHTML = l.length ? l.slice(0, 40).map((c) => {
-      const prods = (c.produtos || []).slice(0, 3).map((x) => `${int(x.qtd)}× ${esc(String(x.nome || "").slice(0, 38))}`).join(" · ") + ((c.produtos || []).length > 3 ? ` +${c.produtos.length - 3}` : "");
-      const quando = pr.dias.length === 1 ? hora(c.criado) : dataCurta(c._d) + " " + hora(c.criado);
-      const zap = c.telefone ? `<a class="zap" href="https://wa.me/${c.telefone}?text=${encodeURIComponent(msgZap(c))}" target="_blank" rel="noopener" data-car="${c.id}">WhatsApp</a>` : "";
-      const lk = c.link ? `<button data-link="${esc(c.link)}">Copiar link</button>` : "";
-      return `<div class="car${c.contatado_em ? " feito" : ""}"><div class="t1"><b>${esc(c.nome ? c.nome.charAt(0).toUpperCase() + c.nome.slice(1).toLowerCase() : "Cliente")}</b><span class="h" style="color:var(--mut);font-size:12px">${quando}${c.contatado_em ? " · contatado ✓" : ""}</span><span class="vl">${brl(num(c.total))}</span></div><div class="pr">${prods || "—"}</div>${zap || lk ? `<div class="ac">${zap}${lk}</div>` : ""}</div>`;
-    }).join("") : `<div class="vazio">${todos.length ? "Nenhum carrinho com esse filtro." : "Nenhum carrinho abandonado neste período 👍"}</div>`;
-    $("vCarNota").textContent = S.est?.carrinhos_erro ? "⚠ " + S.est.carrinhos_erro.slice(0, 120) : "Some da lista quando vira pedido. O WhatsApp abre com a mensagem pronta; você revisa antes de enviar.";
-  }
-  document.addEventListener("click", async (e) => {
-    const z = e.target.closest("[data-car]");
-    if (z) { const id = z.dataset.car; const c = S.carrinhos.find((x) => String(x.id) === id); if (c && !c.contatado_em) { c.contatado_em = new Date().toISOString(); await sb.from("carrinhos").update({ contatado_em: c.contatado_em }).eq("id", id); setTimeout(desenharVendas, 400); } }
-    const lk = e.target.closest("[data-link]");
-    if (lk) { try { await navigator.clipboard.writeText(lk.dataset.link); toast("Link do carrinho copiado"); } catch (x) { toast("Não foi possível copiar"); } }
   });
-  function idsPeriodo(p) { return (memo["ids" + p] ||= (() => { const pr = periodo(p); return new Set(dentro(S.pedidos, pr.dias).filter(valido).map((x) => x.id)); })()); }
-  function agrupar(lista) {
-    const g = {};
-    lista.forEach((i) => {
-      const k = i.ean || i.nome, x = (g[k] ||= { nome: i.nome, ean: i.ean, qtd: 0, receita: 0, lucro: 0, receitaCusto: 0, semCusto: 0 });
-      x.qtd += num(i.qtd); x.receita += num(i.preco) * num(i.qtd);
-      if (i.custo_unit != null) { x.lucro += (num(i.preco) - num(i.custo_unit)) * num(i.qtd); x.receitaCusto += num(i.preco) * num(i.qtd); } else x.semCusto += num(i.preco) * num(i.qtd);
-    });
-    return Object.values(g);
-  }
-  function estoqueCritico() { return (memo.crit ||= estoqueCritico0()); }
-  function estoqueCritico0() {
-    const ids = idsPeriodo("30");
-    return agrupar(S.itens.filter((i) => ids.has(i.pedido_id))).sort((a, b) => b.qtd - a.qtd).slice(0, 50)
-      .filter((x) => x.ean && S.custos[x.ean] && num(S.custos[x.ean].estoque) <= S.cfg.estMin)
-      .map((x) => ({ ...x, est: num(S.custos[x.ean].estoque), porDia: x.qtd / 30 }));
-  }
-  function desenharProdutos() {
-    if (!S.itensOk) return;
-    const ids = idsPeriodo(S.per.p), q = $("pBusca").value.trim().toLowerCase();
-    let g = agrupar(S.itens.filter((i) => ids.has(i.pedido_id)));
-    if (q) g = g.filter((x) => (x.nome || "").toLowerCase().includes(q) || (x.ean || "").includes(q));
-    let lista, html = "", nota = "";
-    const aba = S.pAba;
-    if (aba === "vendidos") lista = g.sort((a, b) => b.qtd - a.qtd || b.receita - a.receita).slice(0, 30);
-    else if (aba === "lucro") lista = g.filter((x) => x.receitaCusto > 0).sort((a, b) => b.lucro - a.lucro).slice(0, 30);
-    else if (aba === "margem") lista = g.filter((x) => x.receitaCusto > 0).sort((a, b) => a.lucro / a.receitaCusto - b.lucro / b.receitaCusto).slice(0, 30);
-    else if (aba === "semcusto") { lista = g.filter((x) => x.semCusto > 0).sort((a, b) => b.semCusto - a.semCusto); nota = "Cadastre o custo no Inova com o mesmo código de barras da loja. Esses itens ficam fora do lucro."; }
-    else { lista = estoqueCritico().filter((x) => !q || x.nome.toLowerCase().includes(q)); nota = S.custosData ? "Estoque do Inova em " + new Date(S.custosData).toLocaleDateString("pt-BR", { timeZone: TZ }) + ". Atualiza sozinho quando o PC da loja estiver ligado ao Farmacom. Limite em Ajustes." : ""; }
-    if (!lista.length) { $("pLista").innerHTML = `<div class="vazio">${aba === "semcusto" ? "Todos os itens vendidos têm custo cadastrado 👍" : aba === "estoque" ? "Nenhum campeão de vendas com estoque baixo 👍" : "Sem vendas neste período."}</div>`; $("pNota").textContent = nota; return; }
-    html = lista.map((x, i) => {
-      let dir;
-      if (aba === "vendidos") dir = `${int(x.qtd)} un<small>${brl0(x.receita)}</small>`;
-      else if (aba === "lucro") dir = `${brl(x.lucro)}<small>margem ${pct(x.lucro / x.receitaCusto, 0)}</small>`;
-      else if (aba === "margem") dir = `${pct(x.lucro / x.receitaCusto, 0)}<small class="${x.lucro < 0 ? "r" : "m"}">${brl(x.lucro)} em ${int(x.qtd)} un</small>`;
-      else if (aba === "semcusto") dir = `${brl0(x.semCusto)}<small class="r">sem custo</small>`;
-      else { const fim = x.porDia > 0 && x.est > 0 ? Math.max(1, Math.round(x.est / x.porDia)) : 0; dir = `<span class="est${x.est <= 0 ? " zero" : ""}">${x.est <= 0 ? "zerado" : int(x.est) + " un"}</span><small class="m">${fim ? "~" + fim + (fim === 1 ? " dia" : " dias") : ""}</small>`; }
-      const sub = aba === "estoque" ? `vendeu ${int(x.qtd)} un em 30 dias` : x.ean ? "EAN " + esc(x.ean) : "sem código de barras";
-      return `<div class="prod"><div class="pos">${i + 1}</div><div class="nm">${esc(x.nome)}<small>${sub}</small></div><div class="vv">${dir}</div></div>`;
-    }).join("");
-    $("pLista").innerHTML = html; $("pNota").textContent = nota;
-  }
 
-  // margem real da loja (lucro bruto − taxas) ÷ vendas de produtos com custo, no período (mínimo 30 dias de base)
-  function margemReal(dias) {
-    const base = dias.length >= 30 ? dias : periodo("30").dias;
-    const n = numeros(dentro(S.pedidos, base), []);
-    const comCusto = n.prod - n.sem;
-    return comCusto > 0 ? Math.max(0, (n.bruto - n.taxas) / comCusto) : 0;
-  }
-  const roasTxt = (v) => (isFinite(v) && v > 0 ? v.toFixed(1).replace(".", ",") + "x" : "—");
-  function veredito(roas, be, gasto) {
-    if (gasto < 30 || !be) return ["no", "Pouco dado"];
-    if (roas >= be * 1.3) return ["up", "Escalar"];
-    if (roas >= be) return ["mid", "Manter"];
-    return ["dn", "Rever"];
-  }
-
-  function desenharAnuncios() {
-    const pr = periodo(S.per.a), dias = pr.dias, set = new Set(dias), setA = new Set(pr.ant);
-    const conectado = !!S.est?.ads_fonte || S.camp.length > 0 || Object.keys(S.ads).length > 0;
-    $("aDesc").classList.toggle("hide", conectado && !S.est?.ads_erro);
-    if (S.est?.ads_erro) $("aDescTx").textContent = "Erro ao ler anúncios: " + S.est.ads_erro.slice(0, 120);
-    const cp = S.camp.filter((c) => set.has(c.dia)), ca = S.camp.filter((c) => setA.has(c.dia));
-    const tot = (l, k) => l.reduce((s, c) => s + num(c[k]), 0);
-    const gasto = tot(cp, "gasto"), gastoA = tot(ca, "gasto");
-    const rec = tot(cp, "receita"), recA = tot(ca, "receita");
-    const compras = tot(cp, "compras"), cliques = tot(cp, "cliques"), imp = tot(cp, "impressoes");
-    const loja = numeros(dentro(S.pedidos, dias), []);
-    const fatLoja = loja.fat;
-    const mg = margemReal(dias), be = mg > 0 ? 1 / mg : 0;
-    const roas = gasto > 0 ? rec / gasto : 0;
-    const lucroAds = rec * mg - gasto;
-    $("aSub").textContent = S.est?.ads_em ? "Atualizado às " + hora(S.est.ads_em) + " · comparando com " + pr.comp : "Meta Ads e Google Ads";
-
-    // destaque: vendas vindas dos anúncios
-    $("aRec").innerHTML = brl(rec);
-    $("aRecD").innerHTML = delta(rec, recA);
-    const parte = fatLoja > 0 ? Math.min(1, rec / fatLoja) : 0;
-    $("aRecS").textContent = `${pct(parte, 0)} do faturamento da loja (${brl0(fatLoja)}) · ${int(compras)} ${Math.round(compras) === 1 ? "venda" : "vendas"}`;
-    $("aRecConta").innerHTML = `<span>investido ${brl0(gasto)}</span><span>cada R$ 1 → R$ ${gasto > 0 ? roas.toFixed(2).replace(".", ",") : "0"}</span><span>orgânico ${brl0(Math.max(0, fatLoja - rec))}</span>`;
-    // lucro e equilíbrio
-    $("aLuc").innerHTML = `<span class="${lucroAds >= 0 ? "ok" : "no"}">${brl0(lucroAds)}</span>`;
-    $("aLucS").textContent = `${brl0(rec)} × margem ${pct(mg, 0)} − ${brl0(gasto)}`;
-    $("aBe").textContent = roasTxt(be);
-    $("aBeS").textContent = be ? `margem ${pct(mg, 0)} · hoje está em ${roasTxt(roas)}` : "sem margem calculada";
-    $("aGasto").innerHTML = brl0(gasto); $("aGastoD").innerHTML = delta(gasto, gastoA, true);
-    $("aGastoS").textContent = fatLoja > 0 ? pct(gasto / fatLoja) + " do faturamento" : "";
-    $("aCpa").textContent = compras > 0 ? brl(gasto / compras) : "—";
-    $("aCpaS").textContent = compras > 0 && loja.pagos.length ? `ticket da loja ${brl0(fatLoja / loja.pagos.length)}` : "";
-
-    // veredito em uma frase
-    const v = $("aVer");
-    if (!gasto) { v.className = "veredito"; v.innerHTML = "<b>Sem investimento neste período.</b>Escolha outro período ou confira as campanhas ativas."; }
-    else if (roas >= be * 1.3) { v.className = "veredito up"; v.innerHTML = `<b>✅ Anúncios dando lucro</b>Retorno de ${roasTxt(roas)}, acima do mínimo de ${roasTxt(be)}. Há espaço para aumentar o orçamento das campanhas marcadas como "Escalar".`; }
-    else if (roas >= be) { v.className = "veredito mid"; v.innerHTML = `<b>⚖️ No limite</b>Retorno de ${roasTxt(roas)}, pouco acima do mínimo de ${roasTxt(be)}. Mantenha e corte as campanhas marcadas como "Rever".`; }
-    else { v.className = "veredito dn"; v.innerHTML = `<b>⚠️ Anúncios abaixo do equilíbrio</b>Retorno de ${roasTxt(roas)}, abaixo do mínimo de ${roasTxt(be)} para a sua margem. Revise as campanhas marcadas como "Rever" antes de investir mais.`; }
-
-    // Meta × Google
-    const plat = ["meta", "google"].map((o) => { const l = cp.filter((c) => c.origem === o); const g = tot(l, "gasto"), r = tot(l, "receita"), c = tot(l, "compras"); return { o, g, r, c }; });
-    $("aPlat").innerHTML = `<div class="h"></div><div class="h">Investido</div><div class="h">Vendas</div><div class="h">Retorno</div>` +
-      plat.map((x) => `<div><span class="org ${x.o}">${x.o === "meta" ? "META" : "GOOGLE"}</span></div><div>${brl0(x.g)}</div><div>${brl0(x.r)}</div><div class="${x.g > 0 && x.r / x.g >= be ? "ok" : x.g > 0 ? "no" : ""}">${roasTxt(x.g > 0 ? x.r / x.g : 0)}</div>`).join("") +
-      `<div><b>Total</b></div><div><b>${brl0(gasto)}</b></div><div><b>${brl0(rec)}</b></div><div><b>${roasTxt(roas)}</b></div>`;
-
-    // funil
-    const etapas = [["Impressões", imp, ""], ["Cliques", cliques, imp > 0 ? pct(cliques / imp) + " clicam" : ""], ["Vendas", compras, cliques > 0 ? pct(compras / cliques) + " compram" : ""]];
-    const mx = Math.max(1, imp);
-    $("aFun").innerHTML = etapas.map(([n, v, t]) => `<div class="fun"><div class="nm">${n}</div><div class="bx" style="width:${Math.max(3, Math.sqrt(v / mx) * 62)}%"></div><div class="vl">${int(v)}<small>${t}</small></div></div>`).join("");
-    $("aFunS").textContent = cliques > 0 ? "CPC " + brl(gasto / cliques) : "";
-
-    // gráfico diário: vendas atribuídas × investido
-    const gd = dias.length >= 7 ? dias : Array.from({ length: 14 }, (_, i) => diaMenos(13 - i));
-    const recD = {}, inv = {};
-    S.camp.forEach((c) => { recD[c.dia] = (recD[c.dia] || 0) + num(c.receita); inv[c.dia] = (inv[c.dia] || 0) + num(c.gasto); });
-    barrasDia("aGraf", gd, recD, inv, 0, "#4f8cff");
-    $("aGrafS").textContent = gd.length + " dias";
-
-    // campanhas com veredito
-    const g = {};
-    cp.forEach((c) => { const k = c.origem + "|" + c.campanha; const x = (g[k] ||= { origem: c.origem, nome: c.campanha, gasto: 0, compras: 0, receita: 0, cliques: 0 }); x.gasto += num(c.gasto); x.compras += num(c.compras); x.receita += num(c.receita); x.cliques += num(c.cliques); });
-    const lc = Object.values(g).filter((x) => x.gasto > 0 || x.compras > 0).sort((a, b) => b.gasto - a.gasto);
-    $("aCampT").textContent = lc.length ? lc.length + " com investimento" : "";
-    $("aCamp").innerHTML = lc.length ? lc.map((x) => {
-      const r = x.gasto > 0 ? x.receita / x.gasto : 0, [cl, tx] = veredito(r, be, x.gasto), luc = x.receita * mg - x.gasto;
-      return `<div class="prod"><div class="nm"><span class="org ${x.origem}">${x.origem === "meta" ? "META" : "GOOGLE"}</span><span class="tagv ${cl}">${tx}</span><br>${esc(x.nome)}<small>${brl0(x.receita)} em vendas · ${int(x.compras)} ${Math.round(x.compras) === 1 ? "venda" : "vendas"}${x.compras > 0 ? " · " + brl(x.gasto / x.compras) + "/venda" : ""} · lucro ${brl0(luc)}</small></div><div class="vv">${brl0(x.gasto)}<small class="${cl === "dn" ? "r" : cl === "no" ? "m" : ""}">retorno ${roasTxt(r)}</small></div></div>`;
-    }).join("") : `<div class="vazio">${conectado ? "Sem investimento neste período." : "Conecte os anúncios em Ajustes."}</div>`;
-  }
-
-  const TIPOS = { reels: "Reels", foto: "Foto", carrossel: "Carrossel", video: "Vídeo", story: "Story" };
-  const engDe = (x) => num(x.curtidas) + num(x.comentarios) + num(x.compart) + num(x.salvos);
-  function desenharInstagram() {
-    const pr = periodo(S.per.g), dias = pr.dias.filter((d) => d < hoje()), ant = pr.ant;
-    const dd = (l) => l.map((d) => S.ig.dia[d]).filter(Boolean);
-    const cur = dd(dias), pre = dd(ant);
-    const soma = (l, k) => l.reduce((x, r) => x + num(r[k]), 0);
-    const perf = S.ig.perfil, atual = perf[0];
-    const temDados = cur.length || S.ig.posts.length || atual;
-    $("gDesc").classList.toggle("hide", !!temDados && !S.est?.ig_erro);
-    if (S.est?.ig_erro) $("gDescTx").textContent = "Erro ao ler o Instagram: " + S.est.ig_erro.slice(0, 120);
-    $("gSub").textContent = "@" + (atual?.usuario || "rcfarmabg") + (S.est?.ig_em ? " · atualizado às " + hora(S.est.ig_em) : "");
-    // seguidores
-    const novos = soma(cur, "novos"), novosA = soma(pre, "novos");
-    $("gSeg").textContent = atual ? int(atual.seguidores) : "—";
-    const ref = perf.find((x) => x.dia <= (dias[0] || hoje()));
-    $("gSegS").textContent = `+${int(novos)} novos seguidores em ${pr.nome}` + (cur.length ? ` · ${(novos / cur.length).toFixed(1).replace(".", ",")} por dia` : "");
-    const mesesP = novos > 0 && cur.length ? Math.ceil(((Math.ceil((num(atual?.seguidores) + 1) / 500) * 500) - num(atual?.seguidores)) / (novos / cur.length)) : 0;
-    $("gSegConta").innerHTML = (atual ? `<span>${int(atual.posts)} posts no perfil</span>` : "") + (mesesP ? `<span>${int(Math.ceil((num(atual.seguidores) + 1) / 500) * 500)} seguidores em ~${mesesP} dias</span>` : "") + (ref && ref !== atual ? `<span>${num(atual.seguidores) - num(ref.seguidores) >= 0 ? "+" : ""}${int(num(atual.seguidores) - num(ref.seguidores))} no saldo</span>` : "");
-    // KPIs
-    $("gNov").textContent = "+" + int(novos); $("gNovD").innerHTML = delta(novos, novosA); $("gNovS").textContent = pre.length ? "antes +" + int(novosA) : "";
-    const alc = cur.length ? soma(cur, "alcance") / cur.length : 0, alcA = pre.length ? soma(pre, "alcance") / pre.length : 0;
-    $("gAlc").textContent = int(alc); $("gAlcD").innerHTML = delta(alc, alcA);
-    const vw = soma(cur, "views"), vwA = soma(pre, "views");
-    $("gView").textContent = int(vw); $("gViewD").innerHTML = delta(vw, vwA);
-    const set = new Set(pr.dias), posts = S.ig.posts.filter((x) => set.has(x.dia) && x.tipo !== "story");
-    const pAlc = posts.reduce((x, p) => x + num(p.alcance), 0), pEng = posts.reduce((x, p) => x + engDe(p), 0);
-    const taxa = pAlc > 0 ? pEng / pAlc : 0;
-    $("gEng").textContent = pAlc > 0 ? pct(taxa) : "—";
-    $("gEngS").textContent = `${int(pEng)} interações nos posts`;
-    const semanas = Math.max(1, pr.dias.length / 7);
-    $("gPosts").textContent = int(posts.length);
-    $("gPostsS").textContent = `${(posts.length / semanas).toFixed(1).replace(".", ",")} por semana`;
-    $("gEngaj").textContent = int(soma(cur, "engajados")); $("gEngajS").textContent = int(soma(cur, "interacoes")) + " interações no perfil";
-    // formatos
-    const tp = {};
-    posts.forEach((x) => { const t = (tp[x.tipo] ||= { n: 0, alc: 0, eng: 0, comp: 0 }); t.n++; t.alc += num(x.alcance); t.eng += engDe(x); t.comp += num(x.compart); });
-    const lt = Object.entries(tp).sort((a, b) => b[1].alc / b[1].n - a[1].alc / a[1].n);
-    $("gTipos").innerHTML = `<div class="h">Formato</div><div class="h">Posts</div><div class="h">Alcance médio</div><div class="h">Engaj.</div>` +
-      (lt.length ? lt.map(([k, t], i) => `<div>${i === 0 ? "🏆 " : ""}${TIPOS[k] || k}</div><div>${t.n}</div><div>${int(t.alc / t.n)}</div><div>${t.alc ? pct(t.eng / t.alc, 1) : "—"}</div>`).join("") : `<div style="grid-column:1/-1;text-align:center;color:var(--mut)">Sem posts no período</div><div></div><div></div><div></div>`);
-    // veredito
-    const v = $("gVer"), melhor = lt[0], pior = lt[lt.length - 1];
-    if (!posts.length) { v.className = "veredito dn"; v.innerHTML = `<b>📭 Nenhum post em ${pr.nome}</b>Sem publicação, o alcance cai e os seguidores param de crescer.`; }
-    else {
-      const frases = [];
-      if (melhor && lt.length > 1 && pior[1].alc > 0) frases.push(`${TIPOS[melhor[0]]} alcança em média ${((melhor[1].alc / melhor[1].n) / (pior[1].alc / pior[1].n)).toFixed(1).replace(".", ",")}× mais que ${TIPOS[pior[0]]}.`);
-      const top = [...posts].sort((a, b) => num(b.alcance) - num(a.alcance))[0];
-      if (top) frases.push(`Melhor conteúdo: "${esc(String(top.legenda || "").split("\n")[0].slice(0, 50))}" com ${int(top.alcance)} de alcance.`);
-      frases.push(`Ritmo de ${(posts.length / semanas).toFixed(1).replace(".", ",")} posts por semana.`);
-      v.className = "veredito " + (novos >= novosA ? "up" : "mid");
-      v.innerHTML = `<b>${novos >= novosA ? "📈 Perfil crescendo" : "📉 Crescimento mais lento que no período anterior"}</b>${frases.join(" ")}`;
-    }
-    // gráfico
-    const gdias = Array.from({ length: Math.max(14, Math.min(30, pr.dias.length)) }, (_, i) => diaMenos(Math.max(14, Math.min(30, pr.dias.length)) - i));
-    const A = {}, B = {}; gdias.forEach((d) => { A[d] = num(S.ig.dia[d]?.alcance); B[d] = num(S.ig.dia[d]?.novos) * 20; });
-    barrasDia("gGraf", gdias, A, B, 0, "#e1306c");
-    $("gAlcT").textContent = gdias.length + " dias";
-    // lista de conteúdos
-    const o = S.gOrd;
-    const l = [...posts].sort((a, b) => o === "recentes" ? (a.dia < b.dia ? 1 : -1) : o === "eng" ? (num(b.alcance) ? engDe(b) / num(b.alcance) : 0) - (num(a.alcance) ? engDe(a) / num(a.alcance) : 0) : o === "compart" ? num(b.compart) - num(a.compart) : num(b.alcance) - num(a.alcance));
-    $("gPostT").textContent = posts.length + " no período";
-    $("gLista").innerHTML = l.length ? l.slice(0, 30).map((x) => {
-      const lg = esc(String(x.legenda || "(sem legenda)").replace(/\s+/g, " ").slice(0, 110));
-      const img = x.imagem ? `background-image:url('${esc(x.imagem)}')` : "";
-      return `<a class="post" href="${esc(x.link || "#")}" target="_blank" rel="noopener"><div class="th" style="${img}"><em>${TIPOS[x.tipo] || x.tipo}</em></div><div class="cx"><div class="lg">${lg}</div><div class="dt">${dataCurta(x.dia)} · engajamento ${num(x.alcance) ? pct(engDe(x) / num(x.alcance), 1) : "—"}</div>
-        <div class="ms"><span>👁 <b>${int(x.alcance)}</b></span><span>▶ <b>${int(x.views)}</b></span><span>❤ <b>${int(x.curtidas)}</b></span><span>💬 <b>${int(x.comentarios)}</b></span><span>↗ <b>${int(x.compart)}</b></span><span>🔖 <b>${int(x.salvos)}</b></span></div></div></a>`;
-    }).join("") : '<div class="vazio">Nenhum post neste período.</div>';
-  }
-  $("gOrd").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.gOrd = b.dataset.o; $("gOrd").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharInstagram(); });
-
-  function desenharAjustes() {
-    const e = S.est || {};
-    const okLoja = e.ultimo_ok && Date.now() - new Date(e.ultimo_ok) < 5 * 60e3;
-    $("sLoja").innerHTML = e.ultimo_erro ? '<span class="no">erro</span>' : okLoja ? `<span class="ok">ao vivo · ${hora(e.ultimo_ok)}</span>` : '<span class="wa">aguardando</span>';
-    $("sAds").innerHTML = e.ads_erro ? '<span class="no">erro</span>' : e.ads_fonte ? `<span class="ok">conectado · ${hora(e.ads_em)}</span>` : '<span class="no">desconectado</span>';
-    $("sIg").innerHTML = e.ig_erro ? '<span class="no">erro</span>' : e.ig_em ? `<span class="ok">conectado · ${hora(e.ig_em)}</span>` : '<span class="wa">aguardando</span>';
-    const campos = { cMeta: S.cfg.meta, cEst: S.cfg.estMin, cPix: S.cfg.taxas.pix, cCred: S.cfg.taxas.credit_card, cParc: S.cfg.taxas.parcela_extra, cDeb: S.cfg.taxas.debit_card, cBol: S.cfg.taxas.boleto, cWal: S.cfg.taxas.wallet ?? 0, cOut: S.cfg.taxas.outro ?? 0 };
-    for (const [id, v] of Object.entries(campos)) if (document.activeElement !== $(id)) $(id).value = String(v).replace(".", ",");
-    $("rod").textContent = (NATIVO ? "App Android" : STANDALONE ? "App instalado" : "Versão web") + " · v" + (C.versao || "dev");
-  }
-
-  // ---------- Detalhe do pedido ----------
-  async function abrirPedido(id) {
-    const p = S.pedidos.find((x) => x.id == id); if (!p) return;
-    $("folhaC").innerHTML = `<h2>Pedido #${p.numero}</h2><p>${dataCurta(p._d)} às ${hora(p.criado)} · ${p.entrega} · ${(METODOS[p.metodo] || METODOS.outro)[0]}${num(p.parcelas) > 1 ? " " + p.parcelas + "x" : ""}</p><div class="vazio">Carregando itens…</div>`;
-    $("folha").classList.remove("hide");
-    const { data } = await sb.from("itens").select("nome,ean,qtd,preco,custo_unit").eq("pedido_id", p.id).order("linha");
-    const its = (data || []).map((i) => `<div class="prod"><div class="nm">${esc(i.nome)}<small>${int(i.qtd)} × ${brl(num(i.preco))}${i.custo_unit != null ? " · custo " + brl(num(i.custo_unit)) : ""}</small></div><div class="vv">${brl(num(i.preco) * num(i.qtd))}<small class="${i.custo_unit == null ? "r" : ""}">${i.custo_unit != null ? "lucro " + brl((num(i.preco) - num(i.custo_unit)) * num(i.qtd)) : "sem custo"}</small></div></div>`).join("");
-    const taxa = taxaDe(p);
-    $("folhaC").innerHTML = `<h2>Pedido #${p.numero}</h2><p>${dataCurta(p._d)} às ${hora(p.criado)} · ${p.entrega} · ${(METODOS[p.metodo] || METODOS.outro)[0]}${num(p.parcelas) > 1 ? " " + p.parcelas + "x" : ""} · ${p.status === "cancelled" ? "cancelado" : p.pago ? "pago" : "aguardando pagamento"}</p>
-      <div class="box">${its || '<div class="vazio">Sem itens</div>'}</div>
-      <div class="grupo" style="margin-top:12px">
-        <div class="status">Total <b>${brl(num(p.total))}</b></div>
-        ${num(p.frete) ? `<div class="status">Frete <b>${brl(num(p.frete))}</b></div>` : ""}
-        <div class="status">Custo dos produtos <b>− ${brl(num(p.custo))}</b></div>
-        <div class="status">Taxa do pagamento (estimada) <b>− ${brl(taxa)}</b></div>
-        <div class="status">Lucro do pedido <b class="${num(p.lucro) - taxa >= 0 ? "ok" : "no"}">${brl(num(p.lucro) - taxa)}</b></div>
-      </div>`;
-  }
-  $("folhaF").onclick = () => $("folha").classList.add("hide");
-  $("folha").addEventListener("click", (e) => { if (e.target.id === "folha") $("folha").classList.add("hide"); });
-
-  // ---------- Navegação ----------
-  function ir(t, filtro) {
-    S.tela = t;
-    document.querySelectorAll(".tela").forEach((x) => x.classList.toggle("on", x.id === "t-" + t));
-    document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.ir === t));
-    if (t === "vendas" && filtro === "carrinhos") { desenharVendas(); setTimeout(() => $("vCarF").scrollIntoView({ block: "center" }), 60); return; }
-    if (t === "vendas" && filtro) { S.vFiltro = filtro; document.querySelectorAll("#vFiltro button").forEach((b) => b.classList.toggle("on", b.dataset.f === filtro)); desenharVendas(); }
-    if (t === "produtos" && filtro) { S.pAba = filtro; document.querySelectorAll("#pAba button").forEach((b) => b.classList.toggle("on", b.dataset.t === filtro)); desenharProdutos(); }
-    window.scrollTo(0, 0);
-    requestAnimationFrame(desenharAtual);
-    try { localStorage.setItem("fc_tela", t); } catch (e) {}
-  }
-  document.addEventListener("click", (e) => {
-    const n = e.target.closest("[data-ir]"); if (n) { e.preventDefault(); ir(n.dataset.ir, n.dataset.f); return; }
-    const pd = e.target.closest("[data-ped]"); if (pd) { abrirPedido(pd.dataset.ped); return; }
-    const sg = e.target.closest(".seg[data-per] button"); if (sg) {
-      const k = sg.parentElement.dataset.per; S.per[k] = sg.dataset.p;
-      sg.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === sg));
-      ({ v: desenharVendas, p: desenharProdutos, a: desenharAnuncios, g: desenharInstagram })[k]();
-    }
-  });
-  $("vCarF").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.cFiltro = b.dataset.c; $("vCarF").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharVendas(); });
-  $("vFiltro").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.vFiltro = b.dataset.f; $("vFiltro").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharVendas(); });
-  $("pAba").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.pAba = b.dataset.t; $("pAba").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); desenharProdutos(); });
-  const espera = (fn) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, 250); }; };
-  $("vBusca").addEventListener("input", espera(desenharVendas));
-  $("pBusca").addEventListener("input", espera(desenharProdutos));
-  $("recarregar").onclick = () => { carregar(); toast("Atualizado"); };
-
-  // ---------- Ajustes ----------
-  $("cSalvar").onclick = async () => {
-    const v = (id) => Number(String($(id).value).replace(",", "."));
-    const ids = ["cMeta", "cEst", "cPix", "cCred", "cParc", "cDeb", "cBol", "cWal", "cOut"];
-    for (const id of ids) if (!isFinite(v(id)) || v(id) < 0) { $("cErro").textContent = "Confira os valores: use só números."; return; }
-    $("cErro").textContent = "";
-    const agora = new Date().toISOString();
-    const taxas = { ...S.cfg.taxas, pix: v("cPix"), credit_card: v("cCred"), parcela_extra: v("cParc"), debit_card: v("cDeb"), boleto: v("cBol"), wallet: v("cWal"), outro: v("cOut") };
-    const r = await Promise.all([
-      sb.from("config").update({ valor: v("cMeta"), atualizado: agora }).eq("chave", "meta_dia"),
-      sb.from("config").update({ valor: taxas, atualizado: agora }).eq("chave", "taxas"),
-      sb.from("config").update({ valor: v("cEst"), atualizado: agora }).eq("chave", "estoque_minimo"),
-    ]);
-    const erro = r.find((x) => x.error);
-    if (erro) { $("cErro").textContent = "Não salvou: " + erro.error.message; return; }
-    await lerConfig(); desenharTudo(); toast("Ajustes salvos");
-  };
-  $("sair").onclick = async () => { await sb.auth.signOut(); location.reload(); };
-
-  // ---------- Avisos (Android nativo e web/iPhone) ----------
-  async function salvarToken(token, plataforma) { if (token) await sb.from("dispositivos").upsert({ token, plataforma }); }
-  async function pushNativo(pedir) {
-    const P = window.Capacitor?.Plugins?.PushNotifications; if (!P || !C.push) return "indisponível";
-    await P.createChannel({ id: "vendas", name: "Vendas e avisos", description: "Venda paga, resumo das 20h e alerta de dia fraco", importance: 5, sound: "default", vibration: true });
-    let perm = await P.checkPermissions();
-    if (perm.receive !== "granted" && pedir) perm = await P.requestPermissions();
-    if (perm.receive !== "granted") return "desligado";
-    P.addListener("registration", (t) => salvarToken(t.value, "android"));
-    P.addListener("pushNotificationReceived", (n) => { toast(n.title || "Nova venda"); carregar(); });
-    P.addListener("pushNotificationActionPerformed", () => { ir("inicio"); carregar(); });
-    await P.register();
-    return "ligado";
-  }
-  function carregarScript(src) { return new Promise((ok, erro) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }); }
-  async function pushWeb(pedir) {
-    if (!C.firebase || !C.vapid || !("serviceWorker" in navigator) || !("Notification" in window)) return IOS && !STANDALONE ? "instale primeiro" : "indisponível";
-    if (Notification.permission === "denied") return "bloqueado";
-    if (Notification.permission !== "granted") { if (!pedir) return "desligado"; if ((await Notification.requestPermission()) !== "granted") return "desligado"; }
-    await carregarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
-    await carregarScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
-    if (!firebase.apps.length) firebase.initializeApp(C.firebase);
-    const reg = await navigator.serviceWorker.register("firebase-messaging-sw.js");
-    const token = await firebase.messaging().getToken({ vapidKey: C.vapid, serviceWorkerRegistration: reg });
-    await salvarToken(token, IOS ? "ios-web" : "web");
-    firebase.messaging().onMessage((m) => { toast(m.notification?.title || "Nova venda"); carregar(); });
-    return "ligado";
-  }
-  async function statusPush(pedir) {
-    let st;
-    try { st = NATIVO ? await pushNativo(pedir) : await pushWeb(pedir); } catch (e) { st = "erro"; console.log(e); }
-    const cor = st === "ligado" ? "ok" : st === "desligado" || st === "instale primeiro" ? "wa" : "no";
-    $("sPush").innerHTML = `<span class="${cor}">${st}</span>`;
-    $("ativarPush").classList.toggle("hide", st !== "desligado");
-    return st;
-  }
-  $("ativarPush").onclick = async () => { const st = await statusPush(true); toast(st === "ligado" ? "Avisos ativados 🔔" : "Avisos: " + st); };
-
-  // ---------- Ao vivo ----------
+  // ---- tempo real ----
   function aoVivo() {
-    if (S.canal) sb.removeChannel(S.canal);
-    S.canal = sb.channel("pedidos").on("postgres_changes", { event: "*", schema: "public", table: "pedidos" }, (m) => {
-      const p = m.new; if (!p || !p.id) return;
-      prep(p);
-      const i = S.pedidos.findIndex((x) => x.id === p.id), antes = i >= 0 ? S.pedidos[i] : null;
-      if (i >= 0) S.pedidos[i] = p; else S.pedidos.unshift(p);
-      S.pedidos.sort((a, b) => (a.criado < b.criado ? 1 : -1));
-      if (p.pago && (!antes || !antes.pago) && p.status !== "cancelled") { S.ultimoId = p.id; toast("💰 Venda paga · " + brl(num(p.total)) + " · #" + p.numero); carregarItens(); }
-      marcar("inicio", "vendas", "anuncios");
-    }).subscribe((st) => $("dot").classList.toggle("off", st !== "SUBSCRIBED"));
+    let t; sb.channel('pedidos').on('postgres_changes', { event: '*', schema: 'public', table: 'pedidos' }, () => { clearTimeout(t); t = setTimeout(carregar, 1500); }).subscribe();
   }
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const p = document.querySelector('.fc-pane:not([hidden])'); dash.redesenhar(p || document); }, 250); });
 
-  // ---------- Login ----------
-  $("entrar").onclick = async () => {
-    $("lerro").textContent = "";
-    const { error } = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("senha").value });
-    if (error) { $("lerro").textContent = "E-mail ou senha inválidos."; return; }
+  // ---- login ----
+  async function iniciar() {
+    $('login').classList.add('hide'); $('app').classList.remove('hide');
+    try { await carregar(); } catch (e) { console.error(e); $('fcLive').textContent = 'Erro ao carregar: ' + (e.message || e); }
+    aoVivo(); setTimeout(() => avisos(false), 2000);
+    setInterval(() => { if (!document.hidden) carregar(); }, 120000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - (S.carregadoEm || 0) > 45000) carregar(); });
+  }
+  $('entrar').onclick = async () => {
+    $('lerro').textContent = '';
+    const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('senha').value });
+    if (error) { $('lerro').textContent = 'E-mail ou senha inválidos.'; return; }
     iniciar();
   };
-  $("senha").addEventListener("keydown", (e) => { if (e.key === "Enter") $("entrar").click(); });
-  async function iniciar() {
-    $("login").classList.add("hide"); $("app").classList.remove("hide");
-    $("iosDica").classList.toggle("hide", !(IOS && !STANDALONE && !NATIVO));
-    const { data } = await sb.auth.getUser(); $("ajConta").textContent = data?.user?.email ? "Conectado como " + data.user.email : "";
-    let t = "inicio"; try { t = localStorage.getItem("fc_tela") || "inicio"; } catch (e) {}
-    ir(["inicio", "vendas", "produtos", "anuncios", "instagram", "ajustes"].includes(t) ? t : "inicio");
-    await carregar(); aoVivo();
-    setTimeout(() => statusPush(), 1500);
-    setInterval(() => { if (!document.hidden) carregar(); }, 120000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - (S.carregadoEm || 0) > 45000) carregar(); });
-  }
-  sb.auth.getSession().then(({ data }) => { if (data.session) iniciar(); else $("login").classList.remove("hide"); });
+  $('senha').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('entrar').click(); });
+  sb.auth.getSession().then(({ data }) => { if (data.session) iniciar(); else $('login').classList.remove('hide'); });
 })();
 </script>
 </body>
