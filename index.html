@@ -54,6 +54,13 @@ nav.bar .bdg{position:absolute;margin-left:18px;margin-top:-2px;background:var(-
 .k .s{font-size:12px;color:var(--mut);margin-top:2px}
 .k.big{grid-column:1/-1}
 .k.lucro{background:linear-gradient(135deg,#0f5c41 0%,#0ea371 55%,#22d38a 100%);border:0;box-shadow:0 12px 32px -14px rgba(34,211,138,.6)}
+.k.ads{background:linear-gradient(135deg,#17306b 0%,#2f5fd0 60%,#4f8cff 100%);border:0;box-shadow:0 12px 32px -14px rgba(79,140,255,.6)}
+.k.ads .l,.k.ads .s{color:rgba(255,255,255,.85)}.k.ads .v{font-size:32px;color:#fff}.k.ads .d.up{background:rgba(255,255,255,.22);color:#fff}.k.ads .d.dn{background:rgba(40,0,10,.35);color:#ffd5da}
+.veredito{margin-top:10px;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;border:1px solid var(--line);background:var(--card)}
+.veredito b{display:block;margin-bottom:2px}.veredito.up{border-color:rgba(34,211,138,.4);background:rgba(34,211,138,.08)}.veredito.mid{border-color:rgba(255,194,75,.4);background:rgba(255,194,75,.07)}.veredito.dn{border-color:rgba(255,93,108,.4);background:rgba(255,93,108,.08)}
+.tab{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:0;font-size:13px}.tab div{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.tab div:nth-child(4n+1){text-align:left;color:var(--mut)}.tab .h{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}.tab div:nth-last-child(-n+4){border-bottom:0}
+.fun{display:flex;align-items:center;gap:10px;padding:7px 0}.fun .bx{height:26px;border-radius:8px;background:linear-gradient(90deg,#2f5fd0,#4f8cff);min-width:6px}.fun .nm{width:92px;font-size:12.5px;color:var(--mut)}.fun .vl{font-weight:700;font-size:14px;white-space:nowrap}.fun small{color:var(--mut);font-weight:500;margin-left:4px}
+.tagv{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;white-space:nowrap;letter-spacing:.3px}.tagv.up{background:rgba(34,211,138,.16);color:var(--verde)}.tagv.mid{background:rgba(255,194,75,.16);color:var(--amar)}.tagv.dn{background:rgba(255,93,108,.16);color:var(--verm)}.tagv.no{background:#1f2834;color:var(--mut)}
 .k.lucro .l,.k.lucro .s{color:rgba(255,255,255,.85)}.k.lucro .v{font-size:32px;color:#fff}
 .conta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .conta span{background:rgba(0,0,0,.18);border-radius:20px;padding:3px 9px;font-size:12px;color:#eafff5}
@@ -168,7 +175,13 @@ input:focus{border-color:var(--verde)}
       <div class="grid3" style="margin-top:10px">
         <div class="k"><div class="l">Pedidos</div><div class="v sk" id="iPed">0</div></div>
         <div class="k"><div class="l">Ticket</div><div class="v sk" id="iTic">R$ 0</div></div>
-        <div class="k"><div class="l">Anúncios</div><div class="v sk" id="iAds">R$ 0</div></div>
+        <div class="k" data-ir="anuncios" style="cursor:pointer"><div class="l">Anúncios</div><div class="v sk" id="iAds">R$ 0</div><div class="s" id="iAdsS"></div></div>
+      </div>
+      <div class="k" style="margin-top:10px">
+        <div class="l">Previsão do mês <span id="iProjD"></span></div>
+        <div class="v" id="iProj">—</div>
+        <div class="barra"><i id="iProjB"></i></div>
+        <div class="linha"><span id="iProjS"></span><span id="iProjL"></span></div>
       </div>
       <div class="sec"><span>Atenção</span></div>
       <div id="alertas"></div>
@@ -186,6 +199,8 @@ input:focus{border-color:var(--verde)}
         <div class="k"><div class="l">Lucro bruto</div><div class="v" id="vBruto">—</div><div class="s" id="vMargem"></div></div>
         <div class="k"><div class="l">Pedidos pagos</div><div class="v" id="vPag">—</div><div class="s" id="vPagS"></div></div>
         <div class="k"><div class="l">Ticket médio</div><div class="v" id="vTic">—</div><div class="s" id="vTicS"></div></div>
+        <div class="k"><div class="l">Lucro por pedido</div><div class="v" id="vLpp">—</div><div class="s" id="vLppS"></div></div>
+        <div class="k" data-ir="vendas" data-f="pend" style="cursor:pointer"><div class="l">Ficou na mesa</div><div class="v" id="vPerda">—</div><div class="s" id="vPerdaS"></div></div>
       </div>
       <div class="sec"><span id="vGrafT">Por dia</span><span id="vGrafS"></span></div>
       <div class="chart"><div class="leg"><span><i style="background:#3a4a5e"></i>Faturamento</span><span><i style="background:var(--verde)"></i>Lucro real</span><span><i style="background:var(--amar)"></i>Meta</span></div><svg id="vGraf" viewBox="0 0 340 150" width="100%" height="150"></svg></div>
@@ -217,19 +232,28 @@ input:focus{border-color:var(--verde)}
       <div class="seg" data-per="a"><button data-p="hoje">Hoje</button><button data-p="7" class="on">7 dias</button><button data-p="30">30 dias</button><button data-p="mes">Mês</button></div>
       <div id="aDesc" class="hide alerta" style="cursor:default"><div class="ic vm">⚠</div><div class="tx">Anúncios desconectados<small id="aDescTx">Conecte o Windsor em Ajustes para ver gasto, compras e ROAS.</small></div></div>
       <div class="grid">
-        <div class="k big"><div class="l">Investido <span id="aGastoD"></span></div><div class="v" id="aGasto">—</div><div class="s" id="aGastoS"></div></div>
-        <div class="k"><div class="l">ROAS (plataforma)</div><div class="v" id="aRoas">—</div><div class="s" id="aRoasS"></div></div>
-        <div class="k"><div class="l">Custo por compra</div><div class="v" id="aCpa">—</div><div class="s" id="aCpaS"></div></div>
-        <div class="k"><div class="l">% do faturamento</div><div class="v" id="aPct">—</div><div class="s">anúncios ÷ vendas da loja</div></div>
-        <div class="k"><div class="l">Cliques</div><div class="v" id="aCli">—</div><div class="s" id="aCliS"></div></div>
+        <div class="k ads big">
+          <div class="l">Vendas vindas dos anúncios <span id="aRecD"></span></div>
+          <div class="v" id="aRec">—</div>
+          <div class="s" id="aRecS"></div>
+          <div class="conta" id="aRecConta"></div>
+        </div>
+        <div class="k"><div class="l">Lucro dos anúncios</div><div class="v" id="aLuc">—</div><div class="s" id="aLucS">vendas × margem − investido</div></div>
+        <div class="k"><div class="l">Retorno mínimo p/ lucrar</div><div class="v" id="aBe">—</div><div class="s" id="aBeS"></div></div>
+        <div class="k"><div class="l">Investido <span id="aGastoD"></span></div><div class="v" id="aGasto">—</div><div class="s" id="aGastoS"></div></div>
+        <div class="k"><div class="l">Custo por venda</div><div class="v" id="aCpa">—</div><div class="s" id="aCpaS"></div></div>
       </div>
+      <div class="veredito" id="aVer"></div>
       <div class="sec"><span>Meta × Google</span></div>
-      <div class="box"><div class="dist" id="aOrgDist"></div><div class="legd" id="aOrgLeg"></div></div>
-      <div class="sec"><span>Investimento × vendas</span><span id="aGrafS"></span></div>
-      <div class="chart"><div class="leg"><span><i style="background:#3a4a5e"></i>Vendas da loja</span><span><i style="background:var(--meta)"></i>Investido</span></div><svg id="aGraf" viewBox="0 0 340 150" width="100%" height="150"></svg></div>
+      <div class="box"><div class="tab" id="aPlat"></div></div>
+      <div class="sec"><span>Do anúncio à venda</span><span id="aFunS"></span></div>
+      <div class="box" id="aFun"></div>
+      <div class="sec"><span>Investido × vendas dos anúncios</span><span id="aGrafS"></span></div>
+      <div class="chart"><div class="leg"><span><i style="background:#2b3746"></i>Vendas dos anúncios</span><span><i style="background:var(--meta)"></i>Investido</span></div><svg id="aGraf" viewBox="0 0 340 150" width="100%" height="150"></svg></div>
       <div class="sec"><span>Campanhas</span><span id="aCampT"></span></div>
+      <div class="chips" style="margin-bottom:8px"><span class="tagv up">Escalar</span><span class="tagv mid">Manter</span><span class="tagv dn">Rever</span><span class="tagv no">Pouco dado</span></div>
       <div class="box"><div id="aCamp"><div class="vazio">Carregando…</div></div></div>
-      <div class="nota">Compras e receita são as que o Meta e o Google atribuem aos anúncios. O ROAS real da loja é o faturamento ÷ investido.</div>
+      <div class="nota">"Vendas vindas dos anúncios" é o valor que o Meta (pixel) e o Google atribuem às campanhas: pode incluir quem compraria de qualquer jeito. O lucro usa a margem real da loja no mesmo período, já descontadas as taxas de pagamento.</div>
       <a class="link" href="https://claude.ai/artifact/5rK5jAtzG8cuBPE26Mtmyf" target="_blank" rel="noopener">Painel completo · Instagram e conteúdo ↗</a>
     </div>
 
@@ -430,6 +454,19 @@ input:focus{border-color:var(--verde)}
     $("iPed").innerHTML = n.pagos.length;
     $("iTic").textContent = brl0(n.pagos.length ? n.fat / n.pagos.length : 0);
     $("iAds").textContent = brl0(n.gasto);
+    const campH = S.camp.filter((c) => c.dia === pr.dias[0]), recH = campH.reduce((s2, c) => s2 + num(c.receita), 0), gH = campH.reduce((s2, c) => s2 + num(c.gasto), 0);
+    $("iAdsS").textContent = gH > 0 ? "trouxe " + brl0(recH) : "";
+    // previsão do mês no ritmo atual
+    const pm = periodo("mes"), nm = numeros(dentro(S.pedidos, pm.dias), pm.dias);
+    const [yy, mm] = pm.dias[0].split("-").map(Number), totalDias = new Date(yy, mm, 0).getDate();
+    const decorrido = pm.dias.length - 1 + Math.max(0.15, minDe(Date.now()) / 1440);
+    const projF = (nm.fat / decorrido) * totalDias, projL = (nm.real / decorrido) * totalDias, metaM = S.cfg.meta * totalDias;
+    const pa = periodo("mes"), ant = numeros(dentro(S.pedidos, pa.ant), pa.ant);
+    $("iProj").innerHTML = brl0(projF);
+    $("iProjD").innerHTML = ant.fat > 0 ? delta(nm.fat, ant.fat) : "";
+    $("iProjB").style.width = Math.min(100, (nm.fat / Math.max(1, metaM)) * 100) + "%"; $("iProjB").classList.toggle("ok", projF >= metaM);
+    $("iProjS").textContent = `até agora ${brl0(nm.fat)} · lucro real previsto ${brl0(projL)}`;
+    $("iProjL").textContent = projF >= metaM ? "acima da meta 🎯" : "meta " + brl0(metaM);
     // alertas
     const al = [];
     const pend = S.pedidos.filter((x) => !x.pago && x.status !== "cancelled" && Date.now() - new Date(x.criado) < 48 * 3600e3);
@@ -483,6 +520,12 @@ input:focus{border-color:var(--verde)}
     $("vPagS").textContent = pend > 0 ? pend + " aguardando pagamento" : "nenhum aguardando";
     $("vTic").innerHTML = brl(n.pagos.length ? n.fat / n.pagos.length : 0);
     $("vTicS").textContent = a.pagos.length ? "antes " + brl(a.fat / a.pagos.length) : "";
+    $("vLpp").innerHTML = brl(n.pagos.length ? n.real / n.pagos.length : 0);
+    $("vLppS").textContent = "lucro real ÷ pedidos pagos";
+    const naoPagos = sel.filter((p) => !p.pago && p.status !== "cancelled"), canc = sel.filter((p) => p.status === "cancelled");
+    const perda = naoPagos.reduce((x, p) => x + num(p.total), 0) + canc.reduce((x, p) => x + num(p.total), 0);
+    $("vPerda").innerHTML = `<span class="${perda > 0 ? "wa" : ""}">${brl0(perda)}</span>`;
+    $("vPerdaS").textContent = `${naoPagos.length} sem pagar · ${canc.length} cancelados · ${pct(sel.length ? (naoPagos.length + canc.length) / sel.length : 0, 0)} dos pedidos`;
     // gráfico diário (mínimo 14 dias)
     const dias = pr.dias.length >= 7 ? pr.dias : Array.from({ length: 14 }, (_, i) => diaMenos(13 - i));
     const fat = {}, real = {};
@@ -553,38 +596,89 @@ input:focus{border-color:var(--verde)}
     $("pLista").innerHTML = html; $("pNota").textContent = nota;
   }
 
+  // margem real da loja (lucro bruto − taxas) ÷ vendas de produtos com custo, no período (mínimo 30 dias de base)
+  function margemReal(dias) {
+    const base = dias.length >= 30 ? dias : periodo("30").dias;
+    const n = numeros(dentro(S.pedidos, base), []);
+    const comCusto = n.prod - n.sem;
+    return comCusto > 0 ? Math.max(0, (n.bruto - n.taxas) / comCusto) : 0;
+  }
+  const roasTxt = (v) => (isFinite(v) && v > 0 ? v.toFixed(1).replace(".", ",") + "x" : "—");
+  function veredito(roas, be, gasto) {
+    if (gasto < 30 || !be) return ["no", "Pouco dado"];
+    if (roas >= be * 1.3) return ["up", "Escalar"];
+    if (roas >= be) return ["mid", "Manter"];
+    return ["dn", "Rever"];
+  }
+
   function desenharAnuncios() {
     const pr = periodo(S.per.a), dias = pr.dias, set = new Set(dias), setA = new Set(pr.ant);
     const conectado = !!S.est?.ads_fonte || S.camp.length > 0 || Object.keys(S.ads).length > 0;
-    $("aDesc").classList.toggle("hide", conectado);
-    if (S.est?.ads_erro) { $("aDesc").classList.remove("hide"); $("aDescTx").textContent = "Erro ao ler anúncios: " + S.est.ads_erro.slice(0, 120); }
+    $("aDesc").classList.toggle("hide", conectado && !S.est?.ads_erro);
+    if (S.est?.ads_erro) $("aDescTx").textContent = "Erro ao ler anúncios: " + S.est.ads_erro.slice(0, 120);
     const cp = S.camp.filter((c) => set.has(c.dia)), ca = S.camp.filter((c) => setA.has(c.dia));
     const tot = (l, k) => l.reduce((s, c) => s + num(c[k]), 0);
-    const gasto = cp.length ? tot(cp, "gasto") : dias.reduce((s, d) => s + num(S.ads[d]?.gasto), 0);
-    const gastoA = ca.length ? tot(ca, "gasto") : pr.ant.reduce((s, d) => s + num(S.ads[d]?.gasto), 0);
-    const compras = tot(cp, "compras"), receita = tot(cp, "receita"), cliques = tot(cp, "cliques"), imp = tot(cp, "impressoes");
-    const fatLoja = numeros(dentro(S.pedidos, dias), []).fat;
-    $("aSub").textContent = S.est?.ads_em ? "Atualizado às " + hora(S.est.ads_em) + " · " + pr.comp : "Meta Ads e Google Ads";
-    $("aGasto").innerHTML = brl(gasto) + delta(gasto, gastoA, true);
-    $("aGastoS").textContent = `ROAS da loja ${gasto > 0 ? (fatLoja / gasto).toFixed(1).replace(".", ",") : "—"} · vendas ${brl0(fatLoja)}`;
-    $("aRoas").textContent = gasto > 0 ? (receita / gasto).toFixed(1).replace(".", ",") + "x" : "—"; $("aRoasS").textContent = brl0(receita) + " atribuídos";
-    $("aCpa").textContent = compras > 0 ? brl(gasto / compras) : "—"; $("aCpaS").textContent = int(compras) + " compras";
-    $("aPct").textContent = fatLoja > 0 ? pct(gasto / fatLoja) : "—";
-    $("aCli").textContent = int(cliques); $("aCliS").textContent = cliques > 0 ? "CPC " + brl(gasto / cliques) + " · CTR " + pct(cliques / Math.max(1, imp)) : "";
-    const gm = tot(cp.filter((c) => c.origem === "meta"), "gasto"), gg = tot(cp.filter((c) => c.origem === "google"), "gasto");
-    distribuicao("aOrgDist", "aOrgLeg", [{ n: "Meta Ads", c: "#4f8cff", v: gm, txt: brl0(gm) }, { n: "Google Ads", c: "#ffb547", v: gg, txt: brl0(gg) }]);
+    const gasto = tot(cp, "gasto"), gastoA = tot(ca, "gasto");
+    const rec = tot(cp, "receita"), recA = tot(ca, "receita");
+    const compras = tot(cp, "compras"), cliques = tot(cp, "cliques"), imp = tot(cp, "impressoes");
+    const loja = numeros(dentro(S.pedidos, dias), []);
+    const fatLoja = loja.fat;
+    const mg = margemReal(dias), be = mg > 0 ? 1 / mg : 0;
+    const roas = gasto > 0 ? rec / gasto : 0;
+    const lucroAds = rec * mg - gasto;
+    $("aSub").textContent = S.est?.ads_em ? "Atualizado às " + hora(S.est.ads_em) + " · comparando com " + pr.comp : "Meta Ads e Google Ads";
+
+    // destaque: vendas vindas dos anúncios
+    $("aRec").innerHTML = brl(rec);
+    $("aRecD").innerHTML = delta(rec, recA);
+    const parte = fatLoja > 0 ? Math.min(1, rec / fatLoja) : 0;
+    $("aRecS").textContent = `${pct(parte, 0)} do faturamento da loja (${brl0(fatLoja)}) · ${int(compras)} ${Math.round(compras) === 1 ? "venda" : "vendas"}`;
+    $("aRecConta").innerHTML = `<span>investido ${brl0(gasto)}</span><span>cada R$ 1 → R$ ${gasto > 0 ? roas.toFixed(2).replace(".", ",") : "0"}</span><span>orgânico ${brl0(Math.max(0, fatLoja - rec))}</span>`;
+    // lucro e equilíbrio
+    $("aLuc").innerHTML = `<span class="${lucroAds >= 0 ? "ok" : "no"}">${brl0(lucroAds)}</span>`;
+    $("aLucS").textContent = `${brl0(rec)} × margem ${pct(mg, 0)} − ${brl0(gasto)}`;
+    $("aBe").textContent = roasTxt(be);
+    $("aBeS").textContent = be ? `margem ${pct(mg, 0)} · hoje está em ${roasTxt(roas)}` : "sem margem calculada";
+    $("aGasto").innerHTML = brl0(gasto); $("aGastoD").innerHTML = delta(gasto, gastoA, true);
+    $("aGastoS").textContent = fatLoja > 0 ? pct(gasto / fatLoja) + " do faturamento" : "";
+    $("aCpa").textContent = compras > 0 ? brl(gasto / compras) : "—";
+    $("aCpaS").textContent = compras > 0 && loja.pagos.length ? `ticket da loja ${brl0(fatLoja / loja.pagos.length)}` : "";
+
+    // veredito em uma frase
+    const v = $("aVer");
+    if (!gasto) { v.className = "veredito"; v.innerHTML = "<b>Sem investimento neste período.</b>Escolha outro período ou confira as campanhas ativas."; }
+    else if (roas >= be * 1.3) { v.className = "veredito up"; v.innerHTML = `<b>✅ Anúncios dando lucro</b>Retorno de ${roasTxt(roas)}, acima do mínimo de ${roasTxt(be)}. Há espaço para aumentar o orçamento das campanhas marcadas como "Escalar".`; }
+    else if (roas >= be) { v.className = "veredito mid"; v.innerHTML = `<b>⚖️ No limite</b>Retorno de ${roasTxt(roas)}, pouco acima do mínimo de ${roasTxt(be)}. Mantenha e corte as campanhas marcadas como "Rever".`; }
+    else { v.className = "veredito dn"; v.innerHTML = `<b>⚠️ Anúncios abaixo do equilíbrio</b>Retorno de ${roasTxt(roas)}, abaixo do mínimo de ${roasTxt(be)} para a sua margem. Revise as campanhas marcadas como "Rever" antes de investir mais.`; }
+
+    // Meta × Google
+    const plat = ["meta", "google"].map((o) => { const l = cp.filter((c) => c.origem === o); const g = tot(l, "gasto"), r = tot(l, "receita"), c = tot(l, "compras"); return { o, g, r, c }; });
+    $("aPlat").innerHTML = `<div class="h"></div><div class="h">Investido</div><div class="h">Vendas</div><div class="h">Retorno</div>` +
+      plat.map((x) => `<div><span class="org ${x.o}">${x.o === "meta" ? "META" : "GOOGLE"}</span></div><div>${brl0(x.g)}</div><div>${brl0(x.r)}</div><div class="${x.g > 0 && x.r / x.g >= be ? "ok" : x.g > 0 ? "no" : ""}">${roasTxt(x.g > 0 ? x.r / x.g : 0)}</div>`).join("") +
+      `<div><b>Total</b></div><div><b>${brl0(gasto)}</b></div><div><b>${brl0(rec)}</b></div><div><b>${roasTxt(roas)}</b></div>`;
+
+    // funil
+    const etapas = [["Impressões", imp, ""], ["Cliques", cliques, imp > 0 ? pct(cliques / imp) + " clicam" : ""], ["Vendas", compras, cliques > 0 ? pct(compras / cliques) + " compram" : ""]];
+    const mx = Math.max(1, imp);
+    $("aFun").innerHTML = etapas.map(([n, v, t]) => `<div class="fun"><div class="nm">${n}</div><div class="bx" style="width:${Math.max(3, Math.sqrt(v / mx) * 62)}%"></div><div class="vl">${int(v)}<small>${t}</small></div></div>`).join("");
+    $("aFunS").textContent = cliques > 0 ? "CPC " + brl(gasto / cliques) : "";
+
+    // gráfico diário: vendas atribuídas × investido
     const gd = dias.length >= 7 ? dias : Array.from({ length: 14 }, (_, i) => diaMenos(13 - i));
-    const fat = {}, inv = {};
-    S.pedidos.filter(valido).forEach((p) => { const d = p._d; fat[d] = (fat[d] || 0) + num(p.total); });
-    gd.forEach((d) => (inv[d] = num(S.ads[d]?.gasto)));
-    barrasDia("aGraf", gd, fat, inv, 0, "#4f8cff");
+    const recD = {}, inv = {};
+    S.camp.forEach((c) => { recD[c.dia] = (recD[c.dia] || 0) + num(c.receita); inv[c.dia] = (inv[c.dia] || 0) + num(c.gasto); });
+    barrasDia("aGraf", gd, recD, inv, 0, "#4f8cff");
     $("aGrafS").textContent = gd.length + " dias";
+
+    // campanhas com veredito
     const g = {};
     cp.forEach((c) => { const k = c.origem + "|" + c.campanha; const x = (g[k] ||= { origem: c.origem, nome: c.campanha, gasto: 0, compras: 0, receita: 0, cliques: 0 }); x.gasto += num(c.gasto); x.compras += num(c.compras); x.receita += num(c.receita); x.cliques += num(c.cliques); });
     const lc = Object.values(g).filter((x) => x.gasto > 0 || x.compras > 0).sort((a, b) => b.gasto - a.gasto);
-    $("aCampT").textContent = lc.length ? lc.length + " ativas" : "";
-    $("aCamp").innerHTML = lc.length ? lc.map((x) => `<div class="prod"><div class="nm"><span class="org ${x.origem}">${x.origem === "meta" ? "META" : "GOOGLE"}</span>${esc(x.nome)}<small>${int(x.compras)} compras · ${int(x.cliques)} cliques${x.compras > 0 ? " · " + brl(x.gasto / x.compras) + "/compra" : ""}</small></div><div class="vv">${brl0(x.gasto)}<small class="${x.gasto > 0 && x.receita / x.gasto < 1 ? "r" : ""}">ROAS ${x.gasto > 0 ? (x.receita / x.gasto).toFixed(1).replace(".", ",") : "—"}</small></div></div>`).join("")
-      : `<div class="vazio">${conectado ? "Sem investimento neste período." : "Conecte os anúncios em Ajustes."}</div>`;
+    $("aCampT").textContent = lc.length ? lc.length + " com investimento" : "";
+    $("aCamp").innerHTML = lc.length ? lc.map((x) => {
+      const r = x.gasto > 0 ? x.receita / x.gasto : 0, [cl, tx] = veredito(r, be, x.gasto), luc = x.receita * mg - x.gasto;
+      return `<div class="prod"><div class="nm"><span class="org ${x.origem}">${x.origem === "meta" ? "META" : "GOOGLE"}</span><span class="tagv ${cl}">${tx}</span><br>${esc(x.nome)}<small>${brl0(x.receita)} em vendas · ${int(x.compras)} ${Math.round(x.compras) === 1 ? "venda" : "vendas"}${x.compras > 0 ? " · " + brl(x.gasto / x.compras) + "/venda" : ""} · lucro ${brl0(luc)}</small></div><div class="vv">${brl0(x.gasto)}<small class="${cl === "dn" ? "r" : cl === "no" ? "m" : ""}">retorno ${roasTxt(r)}</small></div></div>`;
+    }).join("") : `<div class="vazio">${conectado ? "Sem investimento neste período." : "Conecte os anúncios em Ajustes."}</div>`;
   }
 
   function desenharAjustes() {
