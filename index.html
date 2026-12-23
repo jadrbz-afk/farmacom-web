@@ -547,6 +547,7 @@ body.modo-ent .fc-troca{display:none}
       <div class="fc-k lucro" id="hoje-lucro" data-embeddable><div class="l">Lucro bruto hoje</div><div class="v" data-draw="h-lucro" data-source="hoje" data-field="lucro" data-row="0">—</div><div class="s">Margem <span data-draw="h-margem" data-source="hoje" data-field="margem" data-row="0">—</span></div></div>
       <div class="fc-k" id="hoje-pedidos" data-embeddable><div class="l">Pedidos pagos hoje</div><div class="v" data-draw="h-pagos" data-source="hoje" data-field="pagos" data-row="0">—</div><div class="s">Ticket <span data-draw="h-ticket" data-source="hoje" data-field="ticket" data-row="0">—</span> · <span data-draw="h-ret" data-source="hoje" data-field="retirada" data-row="0">—</span> retiradas</div></div>
       <div class="fc-k" id="hoje-ads" data-embeddable><div class="l">Anúncios hoje</div><div class="v" data-draw="h-ads" data-source="hoje" data-field="ads" data-row="0">—</div><div class="s"><span data-draw="h-cm" data-source="hoje" data-field="compras_meta" data-row="0">—</span> compras pelo pixel · ROAS <span data-draw="h-roas" data-source="hoje" data-field="roas_meta" data-row="0">—</span></div></div>
+      <div class="fc-k" id="hoje-sobra" data-embeddable><div class="l">Lucro − anúncios hoje</div><div class="v" data-draw="h-sobra" data-source="hoje" data-field="lucro" data-row="0">—</div><div class="s">Lucro bruto menos anúncios · antes de taxas</div></div>
       <div class="fc-k" id="hoje-posts" data-embeddable><div class="l">Posts hoje</div><div class="v" data-draw="h-posts" data-source="hoje" data-field="posts" data-row="0">—</div><div class="s"><span data-draw="h-nao" data-source="hoje" data-field="nao_pagos" data-row="0">—</span> pedidos não pagos</div></div>
     </section>
     <div class="fc-grid">
@@ -1190,6 +1191,12 @@ dash.calc('hoje', {
     'h-posts': ['posts', (v) => R.int.format(v)], 'h-nao': ['nao_pagos', (v) => R.int.format(v)],
   };
   for (const [nome, [campo, fmt]] of Object.entries(map)) dash.draw(nome, um(campo, fmt));
+  dash.draw('h-sobra', (el) => { // lucro bruto do dia menos o que foi gasto em anúncios hoje
+    const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null;
+    if (!row || row.lucro == null) { el.textContent = '—'; el.style.color = ''; return; }
+    const v = Number(row.lucro || 0) - Number(row.ads || 0);
+    el.textContent = R.brl2.format(v); el.style.color = v >= 0 ? 'var(--fc-green)' : 'var(--fc-red, #FF3B47)';
+  });
   dash.draw('h-vs', (el) => {
     const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null; const v = row ? row.vs_media : null;
     el.classList.remove('up', 'down');
