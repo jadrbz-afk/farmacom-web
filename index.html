@@ -332,6 +332,52 @@ body.modo-ent .en-ola{display:block}
 .pd-h:first-of-type{border-top:0}
 .pd-h.atual{color:var(--fc-muted);cursor:default}
 @media (max-width:620px){.pd-kp{grid-template-columns:repeat(2,1fr)}}
+/* ---- Escolha de painel + Loja física (Inova) ---- */
+#escolha{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px}
+#escolha h1{margin:14px 0 4px;font-size:26px;letter-spacing:-.5px;text-align:center}
+#escolha>p{margin:0 0 26px;color:var(--fc-muted);font-size:14.5px;text-align:center}
+.es-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;max-width:760px}
+.es-c{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:20px;padding:22px 20px;text-align:left;cursor:pointer;color:var(--fc-text);font:inherit;display:flex;flex-direction:column;gap:10px;min-height:220px;transition:transform .12s,border-color .12s}
+.es-c:hover{border-color:#3a4252;transform:translateY(-2px)}
+.es-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:30px;line-height:1}
+.es-c.ecom .es-ic{background:rgba(76,141,255,.16)}.es-c.loja .es-ic{background:rgba(52,211,153,.16)}
+.es-c b{font-size:19px;letter-spacing:-.3px}
+.es-c span{color:var(--fc-muted);font-size:13.5px;line-height:1.4}
+.es-c .es-n{margin-top:auto;font-size:13px;color:var(--fc-muted)}
+.es-c .es-n strong{display:block;font-size:22px;color:var(--fc-text);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.es-grid{grid-template-columns:1fr}.es-c{min-height:0}}
+.fc-troca{height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--fc-border);background:var(--fc-panel2);color:var(--fc-text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+body.modo-ent .fc-troca{display:none}
+.lj-per{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.lj-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lj-k{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:14px;padding:14px 16px}
+.lj-k span{font-size:12.5px;color:var(--fc-muted)}
+.lj-k b{display:block;font-size:24px;letter-spacing:-.5px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.lj-k small{font-size:12px;color:var(--fc-muted)}
+.lj-k small.up{color:var(--fc-green)}.lj-k small.dn{color:var(--fc-red)}
+.lj-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lj-bars{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:14px}
+.lj-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;position:relative;height:100%}
+.lj-bars i{display:block;background:#2a3446;border-radius:3px 3px 0 0}
+.lj-bars i.l{background:var(--fc-green);border-radius:0}
+.lj-bars div.h i{background:#3d4b64}.lj-bars div.h i.l{background:#56e0a3}
+.lj-bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:11px;padding:4px 6px;border-radius:6px;white-space:nowrap;z-index:2}
+.lj-ax{display:flex;justify-content:space-between;font-size:11px;color:var(--fc-dim);margin-top:5px}
+.lj-leg{display:flex;gap:14px;font-size:12px;color:var(--fc-muted);margin-top:8px}
+.lj-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.lj-t{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.lj-t th{font-size:11.5px;font-weight:600;color:var(--fc-dim);text-transform:uppercase;letter-spacing:.04em;text-align:right;padding:6px 6px;border-bottom:1px solid var(--fc-border)}
+.lj-t th:first-child,.lj-t td:first-child{text-align:left}
+.lj-t td{padding:8px 6px;border-bottom:1px solid var(--fc-grid);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lj-t td:first-child{max-width:0;width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lj-t .ruim{color:var(--fc-red)}.lj-t .bom{color:var(--fc-green)}
+.lj-share{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.lj-share div{font-size:13.5px}
+.lj-share p{display:flex;justify-content:space-between;margin:0 0 4px}
+.lj-share u{display:block;height:8px;border-radius:5px;background:var(--fc-panel2);overflow:hidden;text-decoration:none}
+.lj-share u i{display:block;height:100%;background:var(--fc-blue);border-radius:5px}
+.lj-av{font-size:12.5px;color:var(--fc-muted);margin-top:10px}
+@media (max-width:760px){.lj-kpis{grid-template-columns:repeat(2,1fr)}.lj-g2{grid-template-columns:1fr}}
 .hide{display:none!important}
 .fc-pane[hidden],[hidden]{display:none!important}
 </style>
@@ -346,6 +392,46 @@ body.modo-ent .en-ola{display:block}
   <div id="lerro"></div>
   <button id="entrar" type="button">Entrar</button>
 </section>
+<section id="escolha" class="hide fc">
+  <span class="fc-mark" style="width:56px;height:56px;border-radius:16px"><svg width="28" height="26" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 2.5 11.5A5.6 5.6 0 0 1 12 3.7a5.6 5.6 0 0 1 9.5 7.8Z" fill="#fff"></path></svg></span>
+  <h1 id="esOla">Qual painel você quer ver?</h1>
+  <p>Você pode trocar a qualquer momento pelo botão no topo.</p>
+  <div class="es-grid">
+    <button class="es-c ecom" type="button" data-painel="ecom"><span class="es-ic">🛒</span><b>E-commerce</b><span>Loja virtual: vendas do site, lucro, anúncios, Instagram, carrinhos, pedidos e entregas.</span><span class="es-n" id="esEcom">Hoje no site<strong>…</strong></span></button>
+    <button class="es-c loja" type="button" data-painel="loja"><span class="es-ic">🏪</span><b>Loja física (Inova)</b><span>Vendas do balcão: faturamento, lucro, produtos, formas de pagamento, vendedores e reposição.</span><span class="es-n" id="esLoja">Hoje no balcão<strong>…</strong></span></button>
+  </div>
+</section>
+<div id="lojaApp" class="hide">
+<div class="fc">
+  <header class="fc-bar">
+    <div class="fc-logo">
+      <span class="fc-mark"><svg width="16" height="15" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 2.5 11.5A5.6 5.6 0 0 1 12 3.7a5.6 5.6 0 0 1 9.5 7.8Z" fill="#fff"></path></svg></span>
+      <div class="fc-word">farmacom<span>Loja física</span></div>
+    </div>
+    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" aria-hidden="true"></span><span id="ljLive">Carregando…</span></div><button class="fc-troca" type="button" data-trocar="1">⇄ Trocar painel</button></div>
+  </header>
+  <div class="fc-wrap">
+    <div class="fc-hello"><div class="fc-eyebrow">Balcão · dados do Inova</div></div>
+    <div class="lj-per" id="ljPer"><button class="pd-chip on" data-lp="1">Hoje</button><button class="pd-chip" data-lp="7">7 dias</button><button class="pd-chip" data-lp="30">30 dias</button></div>
+    <div class="lj-kpis" id="ljKpis"></div>
+    <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias no balcão</p><div id="ljDias"></div></div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Vendas por hora</h2><p class="sub" id="ljHoraSub">No período escolhido</p><div id="ljHoras"></div></div>
+      <div class="fc-card"><h2>Formas de pagamento</h2><p class="sub">Faturamento por forma</p><div id="ljPlanos"></div></div>
+    </div>
+    <div class="fc-card"><h2>Produtos que mais faturaram</h2><p class="sub">No período escolhido</p><div id="ljProd"></div></div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Vendedores</h2><p class="sub">Vendas, ticket e desconto dado</p><div id="ljVend"></div></div>
+      <div class="fc-card"><h2>Por categoria</h2><p class="sub">Faturamento e margem</p><div id="ljGrupo"></div></div>
+    </div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Repor estoque</h2><p class="sub">Vendidos nos últimos 7 dias com estoque baixo</p><div id="ljRepor"></div></div>
+      <div class="fc-card"><h2>Vendidos abaixo do custo</h2><p class="sub">No período escolhido</p><div id="ljPrej"></div></div>
+    </div>
+    <p class="lj-av" id="ljAviso"></p>
+  </div>
+</div>
+</div>
 <div id="app" class="hide">
 
 <div class="fc">
@@ -354,7 +440,7 @@ body.modo-ent .en-ola{display:block}
       <span class="fc-mark"><svg width="16" height="15" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 2.5 11.5A5.6 5.6 0 0 1 12 3.7a5.6 5.6 0 0 1 9.5 7.8Z" fill="#fff"></path></svg></span>
       <div class="fc-word">farmacom<span>RC Farma</span></div>
     </div>
-    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" id="fcPulse" aria-hidden="true"></span><span id="fcLive">Conectando…</span></div><button class="fc-gear" id="fcMenu" aria-label="Menu" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div>
+    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" id="fcPulse" aria-hidden="true"></span><span id="fcLive">Conectando…</span></div><button class="fc-troca" type="button" data-trocar="1">⇄ Trocar</button><button class="fc-gear" id="fcMenu" aria-label="Menu" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div>
   </header>
 
   <div class="fc-wrap">
@@ -1716,6 +1802,134 @@ dash.calc('hoje', {
   document.querySelector('.fc-tab[data-tab="pedidos"]').addEventListener('click', () => { if (!PD.lista.length) carregarPedidos(true); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { document.querySelector('.pd-det')?.remove(); document.body.style.overflow = ''; } });
 
+
+  // ---- Escolha de painel ----
+  let ecomIniciado = false, lojaIniciada = false;
+  function mostrar(qual) {
+    $('escolha').classList.toggle('hide', qual !== 'escolha');
+    $('app').classList.toggle('hide', qual !== 'ecom');
+    $('lojaApp').classList.toggle('hide', qual !== 'loja');
+    window.scrollTo(0, 0);
+    if (qual === 'ecom' && !ecomIniciado) { ecomIniciado = true; iniciarEcom(); }
+    if (qual === 'loja') { if (!lojaIniciada) { lojaIniciada = true; setInterval(() => { if (!document.hidden && !$('lojaApp').classList.contains('hide')) carregarLoja(); }, 120000); } carregarLoja(); }
+    try { if (qual !== 'escolha') sessionStorage.setItem('farmacom_painel', qual); } catch (_) {}
+  }
+  async function numerosEscolha() {
+    const h = hoje();
+    const h0 = new Date(Date.parse(h + 'T00:00:00Z') + OFF).toISOString();
+    sb.from('pedidos').select('total,pago').gte('criado', h0).then(({ data }) => {
+      const pg = (data || []).filter((p) => p.pago), t = pg.reduce((a, p) => a + num(p.total), 0);
+      $('esEcom').innerHTML = 'Hoje no site<strong>' + brlL(t) + '</strong>' + pg.length + (pg.length === 1 ? ' venda paga' : ' vendas pagas');
+    });
+    sb.from('balcao_itens').select('venda,liquido,online').eq('dia', h).limit(5000).then(({ data, error }) => {
+      if (error) { $('esLoja').innerHTML = 'Hoje no balcão<strong>—</strong>'; return; }
+      const l = (data || []).filter((x) => !x.online), v = new Set(l.map((x) => x.venda)).size;
+      $('esLoja').innerHTML = 'Hoje no balcão<strong>' + brlL(l.reduce((a, x) => a + num(x.liquido), 0)) + '</strong>' + v + (v === 1 ? ' venda' : ' vendas');
+    });
+  }
+  document.addEventListener('click', (ev) => {
+    const t = ev.target.closest && ev.target.closest('[data-painel],[data-trocar]'); if (!t) return;
+    if (t.dataset.trocar) { numerosEscolha(); return mostrar('escolha'); }
+    mostrar(t.dataset.painel);
+  });
+
+  // ---- Loja física (Inova) ----
+  const brlL = (v) => 'R$ ' + num(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const brl0 = (v) => 'R$ ' + Math.round(num(v)).toLocaleString('pt-BR');
+  const pct = (v) => (num(v) * 100).toFixed(1).replace('.', ',') + '%';
+  const L = { itens: [], per: 1, carregando: false };
+  async function carregarLoja() {
+    if (L.carregando) return; L.carregando = true;
+    try {
+      const desde = diaMenos(35), todos = [];
+      for (let de = 0; de < 60000; de += 1000) {
+        const { data, error } = await sb.from('balcao_itens').select('venda,dia,em,produto,grupo,qtd,bruto,desconto,liquido,custo,plano,vendedor,estoque,cliente_id,online').gte('dia', desde).order('id').range(de, de + 999);
+        if (error) throw error;
+        todos.push(...data); if (data.length < 1000) break;
+      }
+      L.itens = todos.filter((x) => !x.online);
+      const ult = todos.reduce((m, x) => (x.em > m ? x.em : m), '');
+      $('ljLive').textContent = 'Inova · ' + (ult ? 'última venda ' + hm(ult) : 'sem vendas ainda');
+      desenharLoja();
+    } catch (e) { $('ljLive').textContent = 'Erro: ' + (e.message || e); }
+    finally { L.carregando = false; }
+  }
+  function agrupa(lista, chave) {
+    const m = new Map();
+    for (const x of lista) {
+      const k = (typeof chave === 'function' ? chave(x) : x[chave]) || '—';
+      const g = m.get(k) || { k, fat: 0, custo: 0, desc: 0, bruto: 0, qtd: 0, vendas: new Set() };
+      g.fat += num(x.liquido); g.custo += num(x.custo); g.desc += num(x.desconto); g.bruto += num(x.bruto); g.qtd += num(x.qtd); g.vendas.add(x.venda);
+      m.set(k, g);
+    }
+    return [...m.values()].sort((a, b) => b.fat - a.fat);
+  }
+  function resumoL(lista) {
+    const fat = lista.reduce((a, x) => a + num(x.liquido), 0), custo = lista.reduce((a, x) => a + num(x.custo), 0);
+    const desc = lista.reduce((a, x) => a + num(x.desconto), 0), bruto = lista.reduce((a, x) => a + num(x.bruto), 0);
+    const vendas = new Set(lista.map((x) => x.venda)), comCli = new Set(lista.filter((x) => x.cliente_id).map((x) => x.venda));
+    return { fat, custo, lucro: fat - custo, margem: fat ? (fat - custo) / fat : 0, desc, bruto, vendas: vendas.size, ticket: vendas.size ? fat / vendas.size : 0, cli: vendas.size ? comCli.size / vendas.size : 0 };
+  }
+  const varTxt = (a, b) => { if (!b) return ''; const v = a / b - 1; return '<small class="' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '▲ ' : '▼ ') + Math.abs(v * 100).toFixed(0) + '%'; };
+  function desenharLoja() {
+    const I = L.itens, h = hoje(), per = L.per;
+    const ini = per === 1 ? h : diaMenos(per - 1);
+    const sel = I.filter((x) => x.dia >= ini);
+    // comparação: mesmo período anterior (hoje: mesmo dia da semana passada até a mesma hora)
+    let ant;
+    if (per === 1) { const d7 = diaMenos(7), lim = hm(Date.now()); ant = I.filter((x) => x.dia === d7 && hm(x.em) <= lim); }
+    else { const a0 = diaMenos(per * 2 - 1); ant = I.filter((x) => x.dia >= a0 && x.dia < ini); }
+    const r = resumoL(sel), ra = resumoL(ant);
+    const lbl = per === 1 ? 'vs ' + ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][new Date(Date.now() - OFF).getUTCDay()] + ' passada até agora' : 'vs ' + per + ' dias anteriores';
+    $('ljKpis').innerHTML =
+      '<div class="lj-k"><span>Faturamento</span><b>' + brlL(r.fat) + '</b>' + (varTxt(r.fat, ra.fat) ? varTxt(r.fat, ra.fat) + ' ' + lbl + '</small>' : '<small>' + lbl + ': sem dados</small>') + '</div>' +
+      '<div class="lj-k"><span>Lucro bruto</span><b style="color:var(--fc-green)">' + brlL(r.lucro) + '</b><small>margem ' + pct(r.margem) + '</small></div>' +
+      '<div class="lj-k"><span>Vendas</span><b>' + r.vendas + '</b>' + (varTxt(r.vendas, ra.vendas) ? varTxt(r.vendas, ra.vendas) + ' ' + lbl + '</small>' : '<small>' + pct(r.cli) + ' com cliente cadastrado</small>') + '</div>' +
+      '<div class="lj-k"><span>Ticket médio</span><b>' + brlL(r.ticket) + '</b><small>descontos ' + brl0(r.desc) + ' (' + pct(r.bruto ? r.desc / r.bruto : 0) + ')</small></div>';
+    // por dia (30 dias)
+    const dias = []; for (let i = 29; i >= 0; i--) dias.push(diaMenos(i));
+    const pd = new Map(dias.map((d) => [d, { f: 0, l: 0 }]));
+    for (const x of I) { const g = pd.get(x.dia); if (g) { g.f += num(x.liquido); g.l += num(x.liquido) - num(x.custo); } }
+    const mx = Math.max(1, ...[...pd.values()].map((g) => g.f));
+    const nomeDia = (d) => ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date(d + 'T12:00:00Z').getUTCDay()];
+    $('ljDias').innerHTML = '<div class="lj-bars">' + dias.map((d) => { const g = pd.get(d); return '<div class="' + (d === h ? 'h' : '') + '" data-t="' + nomeDia(d) + ' ' + d.slice(8) + '/' + d.slice(5, 7) + ': ' + brl0(g.f) + ' · lucro ' + brl0(g.l) + '"><i style="height:' + ((g.f - Math.max(0, g.l)) / mx * 100) + '%"></i><i class="l" style="height:' + (Math.max(0, g.l) / mx * 100) + '%"></i></div>'; }).join('') + '</div>' +
+      '<div class="lj-ax"><span>' + dias[0].slice(8) + '/' + dias[0].slice(5, 7) + '</span><span>hoje</span></div><div class="lj-leg"><span><i style="background:var(--fc-green)"></i>Lucro</span><span><i style="background:#2a3446"></i>Custo dos produtos</span></div>';
+    // por hora
+    const hs = []; for (let i = 7; i <= 22; i++) hs.push(i);
+    const ph = new Map(hs.map((x) => [x, 0]));
+    for (const x of sel) { const hr = Number(hm(x.em).slice(0, 2)); if (ph.has(hr)) ph.set(hr, ph.get(hr) + num(x.liquido)); }
+    const mh = Math.max(1, ...ph.values()), agoraH = Number(hm(Date.now()).slice(0, 2));
+    $('ljHoraSub').textContent = per === 1 ? 'Hoje, por hora' : 'Soma de ' + per + ' dias, por hora';
+    $('ljHoras').innerHTML = '<div class="lj-bars" style="height:120px">' + hs.map((x) => '<div class="' + (per === 1 && x === agoraH ? 'h' : '') + '" data-t="' + x + 'h: ' + brl0(ph.get(x)) + '"><i class="l" style="height:' + (ph.get(x) / mh * 100) + '%;border-radius:3px 3px 0 0;background:var(--fc-blue)"></i></div>').join('') + '</div><div class="lj-ax"><span>7h</span><span>12h</span><span>17h</span><span>22h</span></div>';
+    // formas de pagamento
+    const pl = agrupa(sel, 'plano');
+    $('ljPlanos').innerHTML = pl.length ? '<div class="lj-share">' + pl.map((g) => '<div><p><span>' + esc(g.k) + '</span><b>' + brlL(g.fat) + ' · ' + pct(r.fat ? g.fat / r.fat : 0) + '</b></p><u><i style="width:' + (r.fat ? g.fat / r.fat * 100 : 0) + '%"></i></u></div>').join('') + '</div>' : '<p class="sub">Sem vendas no período.</p>';
+    // produtos
+    const pr = agrupa(sel, 'produto').slice(0, 12);
+    $('ljProd').innerHTML = pr.length ? '<table class="lj-t"><tr><th>Produto</th><th>Qtd</th><th>Faturou</th><th>Margem</th></tr>' + pr.map((g) => { const m = g.fat ? (g.fat - g.custo) / g.fat : 0; return '<tr><td title="' + esc(g.k) + '">' + esc(g.k) + '</td><td>' + Math.round(g.qtd) + '</td><td>' + brlL(g.fat) + '</td><td class="' + (m < 0.1 ? 'ruim' : m >= 0.35 ? 'bom' : '') + '">' + pct(m) + '</td></tr>'; }).join('') + '</table>' : '<p class="sub">Sem vendas no período.</p>';
+    // vendedores
+    const ve = agrupa(sel, 'vendedor');
+    $('ljVend').innerHTML = ve.length ? '<table class="lj-t"><tr><th>Vendedor</th><th>Vendas</th><th>Faturou</th><th>Ticket</th><th>Desc.</th></tr>' + ve.map((g) => '<tr><td>' + esc(String(g.k).split(' ').slice(0, 2).join(' ')) + '</td><td>' + g.vendas.size + '</td><td>' + brl0(g.fat) + '</td><td>' + brl0(g.vendas.size ? g.fat / g.vendas.size : 0) + '</td><td class="' + (g.bruto && g.desc / g.bruto > 0.15 ? 'ruim' : '') + '">' + pct(g.bruto ? g.desc / g.bruto : 0) + '</td></tr>').join('') + '</table>' : '<p class="sub">Sem vendas no período.</p>';
+    // grupos
+    const gr = agrupa(sel, 'grupo');
+    $('ljGrupo').innerHTML = gr.length ? '<table class="lj-t"><tr><th>Categoria</th><th>Faturou</th><th>Lucro</th><th>Margem</th></tr>' + gr.map((g) => { const m = g.fat ? (g.fat - g.custo) / g.fat : 0; return '<tr><td>' + esc(g.k) + '</td><td>' + brl0(g.fat) + '</td><td>' + brl0(g.fat - g.custo) + '</td><td class="' + (m < 0.1 ? 'ruim' : m >= 0.35 ? 'bom' : '') + '">' + pct(m) + '</td></tr>'; }).join('') + '</table>' : '<p class="sub">Sem vendas no período.</p>';
+    // repor: vendidos nos últimos 7 dias, estoque mais recente baixo
+    const d7 = diaMenos(6), ult = new Map();
+    for (const x of I.filter((x) => x.dia >= d7)) { const u = ult.get(x.produto); if (!u || x.em > u.em) ult.set(x.produto, { em: x.em, est: x.estoque, qtd: (u?.qtd || 0) + num(x.qtd) }); else u.qtd += num(x.qtd); }
+    const rep = [...ult.entries()].filter(([, u]) => u.est != null && u.est <= Math.max(1, Math.ceil(u.qtd / 3))).sort((a, b) => a[1].est - b[1].est || b[1].qtd - a[1].qtd).slice(0, 12);
+    $('ljRepor').innerHTML = rep.length ? '<table class="lj-t"><tr><th>Produto</th><th>Vendeu 7d</th><th>Estoque</th></tr>' + rep.map(([k, u]) => '<tr><td title="' + esc(k) + '">' + esc(k) + '</td><td>' + Math.round(u.qtd) + '</td><td class="' + (u.est <= 0 ? 'ruim' : '') + '">' + Math.round(u.est) + '</td></tr>').join('') + '</table>' : '<p class="sub">Nada crítico agora.</p>';
+    // abaixo do custo
+    const pj = agrupa(sel.filter((x) => num(x.custo) > 0 && num(x.liquido) < num(x.custo)), 'produto').slice(0, 10);
+    $('ljPrej').innerHTML = pj.length ? '<table class="lj-t"><tr><th>Produto</th><th>Vendeu por</th><th>Custo</th><th>Perda</th></tr>' + pj.map((g) => '<tr><td title="' + esc(g.k) + '">' + esc(g.k) + '</td><td>' + brlL(g.fat) + '</td><td>' + brlL(g.custo) + '</td><td class="ruim">' + brlL(g.fat - g.custo) + '</td></tr>').join('') + '</table>' : '<p class="sub">Nenhuma venda abaixo do custo. 👍</p>';
+    const diasCom = new Set(I.map((x) => x.dia)).size;
+    $('ljAviso').textContent = 'Pedidos do site que entram no Inova ficam de fora (já aparecem no painel E-commerce). Lucro bruto = venda − custo médio do Inova. ' + (diasCom < 25 ? 'Histórico sendo carregado aos poucos: ' + diasCom + ' de 30 dias até agora.' : '');
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-lp]'); if (!b) return;
+    document.querySelectorAll('[data-lp]').forEach((x) => x.classList.toggle('on', x === b));
+    L.per = Number(b.dataset.lp); desenharLoja();
+  });
+
   // ---- menu ----
   $('fcMenu').addEventListener('click', async () => {
     if (MODO === 'entregador') {
@@ -1760,10 +1974,16 @@ dash.calc('hoje', {
 
   // ---- login ----
   async function iniciar() {
-    $('login').classList.add('hide'); $('app').classList.remove('hide');
+    $('login').classList.add('hide');
     const { data: pf, error: epf } = await sb.from('perfis').select('papel').maybeSingle();
     MODO = !epf && pf?.papel !== 'dono' ? 'entregador' : 'dono';
-    if (MODO === 'entregador') return iniciarEntregador();
+    if (MODO === 'entregador') { $('app').classList.remove('hide'); return iniciarEntregador(); }
+    let ant = null; try { ant = sessionStorage.getItem('farmacom_painel'); } catch (_) {}
+    if (location.hash && location.hash !== '#') ant = 'ecom';
+    if (ant === 'ecom' || ant === 'loja') return mostrar(ant);
+    numerosEscolha(); mostrar('escolha');
+  }
+  async function iniciarEcom() {
     if ((location.hash || '') === '#anuncios') setTimeout(carregarMeta, 500);
     if ((location.hash || '') === '#pedidos') setTimeout(() => carregarPedidos(true), 500);
     try { await carregar(); } catch (e) { console.error(e); $('fcLive').textContent = 'Erro ao carregar: ' + (e.message || e); }
