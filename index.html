@@ -240,6 +240,11 @@ body{padding-top:env(safe-area-inset-top)}
 .en-loja button,.en-todas{border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--fc-border);background:var(--fc-panel2);color:var(--fc-text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .en-todas{background:var(--fc-blue);border-color:var(--fc-blue);color:#fff}
 @media (max-width:620px){.en-kpis{grid-template-columns:repeat(2,1fr)}.en-map{height:240px}}
+body.modo-ent .fc-hello,body.modo-ent #kpis,body.modo-ent .fc-tabs,body.modo-ent .fc-pane:not(#entregas){display:none!important}
+body.modo-ent #entregas{display:flex!important}
+.en-ola{display:none;margin:4px 2px 2px}
+body.modo-ent .en-ola{display:block}
+.en-ola h1{margin:0;font-size:24px;letter-spacing:-.5px}.en-ola p{margin:4px 0 0;color:var(--fc-muted);font-size:14px}
 .hide{display:none!important}
 .fc-pane[hidden],[hidden]{display:none!important}
 </style>
@@ -341,6 +346,7 @@ body{padding-top:env(safe-area-inset-top)}
   </section>
 
   <section class="fc-pane" id="entregas" role="tabpanel" aria-label="Entregador" hidden>
+    <div class="en-ola"><h1 id="enOlaT">Entregas</h1><p>As entregas aparecem aqui sozinhas assim que o pedido é pago.</p></div>
     <div class="en-kpis" id="enKpis"></div>
     <div class="fc-card" style="padding:14px">
       <div class="en-map" id="enMapa"><div class="vz">Carregando mapa…</div></div>
@@ -1038,6 +1044,7 @@ dash.calc('hoje', {
   if (!window.supabase || !C.url || !C.anon) { document.body.innerHTML = '<p style="padding:30px;color:#FF3B47;font-family:sans-serif">App sem configuração do servidor.</p>'; return; }
   const sb = window.supabase.createClient(C.url, C.anon, { auth: { persistSession: true, autoRefreshToken: true } });
   const S = { est: null, carrinhos: [], pedidos: [] };
+  let MODO = 'dono'; // 'dono' vê tudo · 'entregador' só as entregas
 
   async function tudo(q, passo) { // pagina consultas grandes
     const out = []; for (let i = 0; i < 20; i++) { const { data, error } = await q().range(i * passo, i * passo + passo - 1); if (error) throw error; out.push(...(data || [])); if (!data || data.length < passo) break; } return out;
@@ -1188,8 +1195,9 @@ dash.calc('hoje', {
     const ids = E.lista.map((e) => e.pedido_id);
     E.itens = new Map();
     if (ids.length) {
-      const { data } = await sb.from('itens').select('pedido_id,nome,qtd').in('pedido_id', ids);
-      for (const i of data || []) { const k = String(i.pedido_id); if (!E.itens.has(k)) E.itens.set(k, []); E.itens.get(k).push(i); }
+      const { data } = await sb.rpc('itens_entregas');
+      const quero = new Set(ids.map(String));
+      for (const i of (data || []).filter((x) => quero.has(String(x.pedido_id)))) { const k = String(i.pedido_id); if (!E.itens.has(k)) E.itens.set(k, []); E.itens.get(k).push(i); }
     }
     desenharEntregas();
     completarRotas();
@@ -1401,6 +1409,18 @@ dash.calc('hoje', {
 
   // ---- menu ----
   $('fcMenu').addEventListener('click', async () => {
+    if (MODO === 'entregador') {
+      const m = document.createElement('div'); m.className = 'fc-menu';
+      m.innerHTML = '<div class="box"><h3>Entregas · RC Farma</h3><p id="mConta"></p><button data-a="atualizar">Atualizar agora</button><button data-a="sair" style="color:#FF3B47">Sair da conta</button><button data-a="fechar">Fechar</button></div>';
+      document.body.append(m);
+      sb.auth.getUser().then(({ data }) => { const el = m.querySelector('#mConta'); if (el) el.textContent = data?.user?.email ? 'Conectado como ' + data.user.email : ''; });
+      m.addEventListener('click', async (ev) => {
+        const a = ev.target.dataset.a; if (ev.target === m || a === 'fechar') return m.remove();
+        if (a === 'atualizar') { m.remove(); carregarEntregas(); }
+        if (a === 'sair') { await sb.auth.signOut(); location.reload(); }
+      });
+      return;
+    }
     const e = S.est || {}, h = (t) => (t ? hm(t) : '—');
     const st = await avisos(false);
     const m = document.createElement('div'); m.className = 'fc-menu';
@@ -1432,10 +1452,25 @@ dash.calc('hoje', {
   // ---- login ----
   async function iniciar() {
     $('login').classList.add('hide'); $('app').classList.remove('hide');
+    const { data: pf, error: epf } = await sb.from('perfis').select('papel').maybeSingle();
+    MODO = !epf && pf?.papel !== 'dono' ? 'entregador' : 'dono';
+    if (MODO === 'entregador') return iniciarEntregador();
     try { await carregar(); } catch (e) { console.error(e); $('fcLive').textContent = 'Erro ao carregar: ' + (e.message || e); }
     aoVivo(); setTimeout(() => avisos(false), 2000);
     setInterval(() => { if (!document.hidden) carregar(); }, 120000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - (S.carregadoEm || 0) > 45000) carregar(); });
+  }
+  function iniciarEntregador() {
+    document.body.classList.add('modo-ent');
+    const w = document.querySelector('.fc-word span'); if (w) w.textContent = 'Entregas';
+    document.querySelectorAll('.fc-pane').forEach((p) => { p.hidden = p.id !== 'entregas'; });
+    const h = new Date(Date.now() - OFF).getUTCHours();
+    $('enOlaT').textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + '! Suas entregas';
+    const vivo = () => { $('fcLive').textContent = 'Entregas ao vivo · ' + hm(Date.now()); };
+    carregarEntregas().then(vivo).catch((e) => { $('fcLive').textContent = 'Erro: ' + (e.message || e); });
+    let te; sb.channel('entregas-ent').on('postgres_changes', { event: '*', schema: 'public', table: 'entregas' }, () => { clearTimeout(te); te = setTimeout(() => carregarEntregas().then(vivo).catch(() => {}), 800); }).subscribe();
+    setInterval(() => { if (!document.hidden) carregarEntregas().then(vivo).catch(() => {}); }, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) carregarEntregas().then(vivo).catch(() => {}); });
   }
   $('entrar').onclick = async () => {
     $('lerro').textContent = '';
