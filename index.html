@@ -200,6 +200,12 @@ body{padding-top:env(safe-area-inset-top)}
 .en-map .vz{position:absolute;inset:0;display:grid;place-items:center;color:var(--fc-muted);font-size:13px;text-align:center;padding:20px}
 .en-map .rt{position:absolute;left:10px;bottom:10px;background:rgba(10,12,17,.85);border:1px solid var(--fc-border);border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.35;max-width:70%}
 .en-map .rt b{font-size:16px}
+.en-map .rt .vivo{display:inline-flex;align-items:center;gap:5px;color:#5AA9FF;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.en-map .rt .vivo i{width:7px;height:7px;border-radius:50%;background:#3D8BFF;box-shadow:0 0 0 0 rgba(61,139,255,.7);animation:enPulso 1.6s infinite}
+@keyframes enPulso{0%{box-shadow:0 0 0 0 rgba(61,139,255,.7)}70%{box-shadow:0 0 0 8px rgba(61,139,255,0)}100%{box-shadow:0 0 0 0 rgba(61,139,255,0)}}
+.en-rast{margin-top:10px;font-size:12.5px;color:var(--fc-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.en-rast b{color:#5AA9FF}
+.en-rast.off b{color:#FFC83D}
 .en-sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fc-dim);margin:6px 2px -4px;display:flex;justify-content:space-between}
 .en-list{display:flex;flex-direction:column;gap:12px}
 .en-c{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
@@ -570,6 +576,7 @@ body.modo-ent .fc-troca{display:none}
     <div class="fc-card" style="padding:14px">
       <div class="en-map" id="enMapa"><div class="vz">Carregando mapa…</div></div>
       <div class="en-loja" style="margin-top:12px"><span id="enLoja">Saída: RC Farma</span><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="en-todas" id="enTodas" target="_blank" rel="noopener" hidden>Rota com todas</a><button type="button" id="enAqui">Estou na loja: usar minha localização</button></span></div>
+      <div class="en-rast" id="enRast" hidden></div>
     </div>
     <div class="en-sec"><span>Para sair</span><span id="enQ1"></span></div>
     <div class="en-list" id="enPend"></div>
@@ -1408,7 +1415,7 @@ dash.calc('hoje', {
   }
 
   // ---- Entregador ----
-  const E = { lista: [], itens: new Map(), loja: null, sel: null, conf: null };
+  const E = { lista: [], itens: new Map(), loja: null, sel: null, conf: null, num1: new Map() };
   const brl = (v) => 'R$ ' + num(v).toFixed(2).replace('.', ',');
   const kmTxt = (m) => (m >= 1000 ? (m / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(m) + ' m');
   const minDe = (e) => (e.duracao_s ? Math.max(3, Math.ceil((e.duracao_s + 120) / 60)) : null); // trajeto + ~2 min p/ estacionar e entregar
@@ -1435,8 +1442,10 @@ dash.calc('hoje', {
       for (const e of E.lista) if (Array.isArray(e.itens_txt)) E.itens.set(String(e.pedido_id), e.itens_txt); // vendas do balcão (Inova)
       for (const i of (data || []).filter((x) => quero.has(String(x.pedido_id)) && !balcao.has(String(x.pedido_id)))) { const k = String(i.pedido_id); if (!E.itens.has(k)) E.itens.set(k, []); E.itens.get(k).push(i); }
     }
+    await carregarMotos();
     desenharEntregas();
     completarRotas();
+    controlarRastreio();
   }
 
   // se o servidor não conseguiu achar o endereço/rota, o próprio app completa e salva
@@ -1500,6 +1509,10 @@ dash.calc('hoje', {
     if (ok) {
       const dur = e.saiu_em ? Math.round((Date.parse(e.entregue_em) - Date.parse(e.saiu_em)) / 60000) : null;
       eta = '<div class="en-eta"><div><b>' + hm(e.entregue_em) + '</b><span>Entregue às</span></div><div><b>' + (dur != null ? dur + ' min' : '—') + '</b><span>Na rua</span></div></div>';
+    } else if (ac && rotaVivaDe(e)) {
+      const v = rotaVivaDe(e), falta = Math.max(1, Math.ceil((v.duracao + 60) / 60)), chega = Date.now() + falta * 60000;
+      const tot = v.distancia + 1, base = e.distancia_m || tot, prog = Math.min(96, Math.max(4, (1 - tot / Math.max(base, tot)) * 100));
+      eta = '<div class="en-eta"><div><b>~' + hm(chega) + '</b><span>Chega (ao vivo)</span></div><div><b>' + falta + ' min</b><span>Faltam · ' + kmTxt(v.distancia) + '</span></div></div><div class="en-prog"><i style="width:' + prog + '%"></i></div>';
     } else if (ac) {
       const chega = Date.parse(e.saiu_em) + (m || 15) * 60000, falta = Math.round((chega - Date.now()) / 60000);
       const prog = Math.min(100, Math.max(4, (Date.now() - Date.parse(e.saiu_em)) / (chega - Date.parse(e.saiu_em)) * 100));
@@ -1551,6 +1564,8 @@ dash.calc('hoje', {
       todas.href = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + lj.lat + ',' + lj.lng + '&destination=' + fim.lat + ',' + fim.lng + (seq.length ? '&waypoints=' + seq.map((e) => e.lat + ',' + e.lng).join('%7C') : '');
       todas.textContent = 'Rota com as ' + comPonto.length + ' entregas'; todas.hidden = false;
     } else todas.hidden = true;
+    E.num1 = num1;
+    desenharRast();
     if (!pane.hidden) desenharMapa(num1);
   }
 
@@ -1563,10 +1578,15 @@ dash.calc('hoje', {
     for (const e of ativos) pts.push(e);
     const rota = sel && sel.status !== 'entregue' && Array.isArray(sel.rota) ? sel.rota : [];
     for (const [la, ln] of rota) pts.push({ lat: la, lng: ln });
+    const motos = motosVivas(), moto = sel && sel.status === 'a_caminho' ? motoDe(sel) : null;
+    for (const m of motos) pts.push(m);
+    const viva = moto && RT.rotas.get(sel.pedido_id); // rota que falta, do entregador até o cliente
+    const resta = viva && viva.de === moto.user_id ? viva.coords : [];
+    if (moto) pedirRotaViva(sel, moto);
     if (!pts.length) { el.innerHTML = '<div class="vz">O mapa aparece quando a loja e os pedidos tiverem endereço no mapa.</div>'; return; }
     const P = (lat, lng, z) => { const s = 256 * 2 ** z, si = Math.sin(lat * Math.PI / 180); return [(lng + 180) / 360 * s, (0.5 - Math.log((1 + si) / (1 - si)) / (4 * Math.PI)) * s]; };
     // foca na rota escolhida (ou em tudo)
-    const foco = rota.length ? [lj, sel, ...rota.map(([la, ln]) => ({ lat: la, lng: ln }))].filter((x) => x && x.lat) : pts;
+    const foco = moto ? [moto, sel, ...resta.map(([la, ln]) => ({ lat: la, lng: ln }))].filter((x) => x && x.lat) : rota.length ? [lj, sel, ...rota.map(([la, ln]) => ({ lat: la, lng: ln }))].filter((x) => x && x.lat) : pts;
     let z = 17;
     for (; z > 10; z--) {
       const xy = foco.map((q) => P(q.lat, q.lng, z)); const xs = xy.map((v) => v[0]), ys = xy.map((v) => v[1]);
@@ -1584,7 +1604,12 @@ dash.calc('hoje', {
       }
     const at = (q) => { const v = P(q.lat, q.lng, z); return [v[0] - ox, v[1] - oy]; };
     let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
-    if (rota.length > 1) {
+    const linha = (cs) => cs.map(([la, ln], i) => { const v = at({ lat: la, lng: ln }); return (i ? 'L' : 'M') + v[0].toFixed(1) + ' ' + v[1].toFixed(1); }).join('');
+    if (resta.length > 1) { // planejada em cinza, o que falta em vermelho
+      if (rota.length > 1) svg += '<path d="' + linha(rota) + '" fill="none" stroke="#8B93A7" stroke-opacity=".45" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>';
+      const d = linha(resta);
+      svg += '<path d="' + d + '" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="#FF3B47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    } else if (rota.length > 1) {
       const d = rota.map(([la, ln], i) => { const v = at({ lat: la, lng: ln }); return (i ? 'L' : 'M') + v[0].toFixed(1) + ' ' + v[1].toFixed(1); }).join('');
       svg += '<path d="' + d + '" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="#FF3B47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
     }
@@ -1593,11 +1618,22 @@ dash.calc('hoje', {
       svg += '<g><circle cx="' + x + '" cy="' + y + '" r="' + (r + 3) + '" fill="#0A0C11" fill-opacity=".8"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + cor + '" stroke="#fff" stroke-width="' + (s ? 2.5 : 1.5) + '"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="' + (s ? 13 : 11) + '" font-weight="700" fill="' + (e.status === 'a_caminho' ? '#231a00' : '#fff') + '" font-family="system-ui,sans-serif">' + (num1.get(e.pedido_id) || '') + '</text></g>';
     }
     if (lj) { const [x, y] = at(lj); svg += '<g><rect x="' + (x - 17) + '" y="' + (y - 13) + '" width="34" height="26" rx="8" fill="#2BD37E" stroke="#fff" stroke-width="2"/><text x="' + x + '" y="' + (y + 4.5) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#06281b" font-family="system-ui,sans-serif">RC</text></g>'; }
+    for (const m of motos) { // entregador: ponto azul com a direção
+      const [x, y] = at(m), seta = m.rumo != null && num(m.velocidade) > 1 ? '<path d="M0 -21 L6 -12 L-6 -12 Z" fill="#3D8BFF" stroke="#fff" stroke-width="1.2" transform="translate(' + x + ' ' + y + ') rotate(' + Math.round(m.rumo) + ')"/>' : '';
+      svg += '<g>' + seta + '<circle cx="' + x + '" cy="' + y + '" r="19" fill="#3D8BFF" fill-opacity=".18"/><circle cx="' + x + '" cy="' + y + '" r="10" fill="#3D8BFF" stroke="#fff" stroke-width="2.5"/></g>';
+    }
     svg += '</svg>';
     let info = '';
     if (sel && sel.status !== 'entregue') {
       const m = minDe(sel);
-      info = '<div class="rt"><b>' + (m ? m + ' min' : 'Calculando…') + '</b>' + (sel.distancia_m ? ' · ' + kmTxt(sel.distancia_m) : '') + '<br><span style="color:#8B93A7">RC Farma → ' + esc(sel.nome) + (sel.bairro ? ', ' + esc(sel.bairro) : '') + '</span></div>';
+      if (moto && viva && viva.de === moto.user_id) {
+        const mv = Math.max(1, Math.ceil((viva.duracao + 60) / 60));
+        info = '<div class="rt"><span class="vivo"><i></i>Ao vivo · ' + atualTxt(moto.atualizado) + '</span><br><b>' + mv + ' min</b> · ' + kmTxt(viva.distancia) + ' até o cliente<br><span style="color:#8B93A7">Entregador → ' + esc(sel.nome) + (sel.bairro ? ', ' + esc(sel.bairro) : '') + '</span></div>';
+      } else if (moto) {
+        info = '<div class="rt"><span class="vivo"><i></i>Ao vivo · ' + atualTxt(moto.atualizado) + '</span><br><b>Calculando…</b><br><span style="color:#8B93A7">Entregador → ' + esc(sel.nome) + '</span></div>';
+      } else {
+        info = '<div class="rt"><b>' + (m ? m + ' min' : 'Calculando…') + '</b>' + (sel.distancia_m ? ' · ' + kmTxt(sel.distancia_m) : '') + '<br><span style="color:#8B93A7">RC Farma → ' + esc(sel.nome) + (sel.bairro ? ', ' + esc(sel.bairro) : '') + '</span></div>';
+      }
     }
     el.innerHTML = h + svg + info + '<span class="at">© OpenStreetMap</span>';
   }
@@ -1606,6 +1642,7 @@ dash.calc('hoje', {
     Object.assign(e, campos); desenharEntregas();
     const { error } = await sb.from('entregas').update(campos).eq('pedido_id', e.pedido_id);
     if (error) { alertaEn('Não salvou: ' + error.message); carregarEntregas(); }
+    else controlarRastreio();
   }
   function alertaEn(t) { const x = $('enLoja'); if (x) x.innerHTML = '<b style="color:#FF3B47">' + esc(t) + '</b>'; }
 
@@ -1643,6 +1680,123 @@ dash.calc('hoje', {
   let enRz; window.addEventListener('resize', () => { clearTimeout(enRz); enRz = setTimeout(() => { if (!$('entregas').hidden) desenharEntregas(); }, 250); });
   setInterval(() => { if (!document.hidden && !$('entregas').hidden && !E.conf) desenharEntregas(); }, 30000); // atualiza tempos e previsões
 
+
+  // ---- Rastreio ao vivo do entregador ----
+  // O celular do entregador envia a posição só enquanto há entrega "a caminho"; o dono vê o ponto andando no mapa.
+  const RT = { motos: [], rotas: new Map(), pedindo: new Set(), watcher: null, webWatch: null, ligado: false, ultimo: null, uid: null, estado: '', ligando: false };
+  const plug = (n) => { try { const K = window.Capacitor; if (!K) return null; return (K.Plugins && K.Plugins[n]) || (K.registerPlugin ? K.registerPlugin(n) : null); } catch (_) { return null; } };
+  const distM = (a, b) => Math.hypot(a.lat - b.lat, (a.lng - b.lng) * Math.cos(a.lat * Math.PI / 180)) * 111320;
+  const atualTxt = (t) => { const s = Math.max(0, Math.round((Date.now() - Date.parse(t)) / 1000)); return s < 15 ? 'agora' : s < 60 ? 'há ' + s + ' s' : 'há ' + Math.round(s / 60) + ' min'; };
+  function motosVivas() { return RT.motos.filter((m) => Date.now() - Date.parse(m.atualizado) < 15 * 60000); }
+  function motoDe(e) { const v = motosVivas(); return v.find((m) => (m.pedidos || []).map(String).includes(String(e.pedido_id))) || (v.length === 1 ? v[0] : null); }
+  function rotaVivaDe(e) { const m = motoDe(e), r = RT.rotas.get(e.pedido_id); return m && r && r.de === m.user_id ? r : null; }
+
+  async function carregarMotos() {
+    try { const { data } = await sb.from('rastreio').select('*'); RT.motos = data || []; } catch (_) {}
+  }
+  // rota do ponto atual do entregador até o cliente (recalcula quando ele anda ~60 m ou a cada 1 min)
+  async function pedirRotaViva(e, m) {
+    if (!e.lat || RT.pedindo.has(e.pedido_id)) return;
+    const r = RT.rotas.get(e.pedido_id);
+    if (r && r.de === m.user_id && distM(r.origem, m) < 60 && Date.now() - r.em < 60000) return;
+    if (r && r.de === m.user_id && distM(r.origem, m) < 15) return; // parado: não precisa recalcular
+    RT.pedindo.add(e.pedido_id);
+    try {
+      const x = (await (await fetch('https://router.project-osrm.org/route/v1/driving/' + m.lng + ',' + m.lat + ';' + e.lng + ',' + e.lat + '?overview=simplified&geometries=geojson')).json()).routes?.[0];
+      if (x) {
+        RT.rotas.set(e.pedido_id, { de: m.user_id, origem: { lat: m.lat, lng: m.lng }, em: Date.now(), distancia: Math.round(x.distance), duracao: Math.round(x.duration), coords: x.geometry.coordinates.map(([ln, la]) => [la, ln]) });
+        redesenharVivo();
+      }
+    } catch (_) {} finally { RT.pedindo.delete(e.pedido_id); }
+  }
+  let rvT = null, rvUlt = 0;
+  function redesenharVivo() { // só o mapa e os cartões "a caminho", sem atrapalhar quem está mexendo na lista
+    clearTimeout(rvT);
+    const f = () => { rvUlt = Date.now(); if ($('entregas').hidden || E.conf) return; if (document.querySelector('#entregas details[open]')) desenharMapa(E.num1); else desenharEntregas(); };
+    const falta = 1500 - (Date.now() - rvUlt); if (falta <= 0) f(); else rvT = setTimeout(f, falta);
+  }
+  function ouvirMotos() {
+    sb.channel('rastreio').on('postgres_changes', { event: '*', schema: 'public', table: 'rastreio' }, (p) => {
+      const n = p.new && p.new.user_id ? p.new : null, o = p.old || {};
+      RT.motos = RT.motos.filter((m) => m.user_id !== (n ? n.user_id : o.user_id));
+      if (n && p.eventType !== 'DELETE') RT.motos.push(n);
+      redesenharVivo();
+    }).subscribe();
+  }
+
+  // lado do entregador: liga quando há entrega a caminho, desliga quando não há mais
+  function controlarRastreio() {
+    if (MODO === 'dono') return;
+    const temRua = E.lista.some((e) => e.status === 'a_caminho');
+    if (temRua && !RT.ligado) ligarRastreio(); else if (!temRua && RT.ligado) desligarRastreio();
+  }
+  function desenharRast() {
+    const el = $('enRast'); if (!el) return;
+    if (MODO === 'dono') {
+      const v = motosVivas();
+      el.hidden = !v.length; el.className = 'en-rast';
+      if (v.length) el.innerHTML = '<span class="vivo" style="display:inline-flex;align-items:center;gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:#3D8BFF;display:inline-block"></i></span><span><b>Entregador ao vivo</b> no mapa · última posição ' + atualTxt(v.sort((a, b) => Date.parse(b.atualizado) - Date.parse(a.atualizado))[0].atualizado) + '</span>';
+      return;
+    }
+    el.hidden = !RT.ligado && !RT.estado; el.className = 'en-rast' + (RT.estado ? ' off' : '');
+    el.innerHTML = RT.estado ? '<b>⚠ ' + esc(RT.estado) + '</b>' + (RT.podeAjustes ? ' <button type="button" id="rtAjustes">Abrir ajustes</button>' : '')
+      : '<b>📍 Localização ao vivo ligada</b><span>A loja acompanha você no mapa até confirmar a entrega' + (RT.ultimo ? ' · enviada ' + atualTxt(RT.ultimo) : '') + '.</span>';
+  }
+  document.addEventListener('click', (ev) => { if (ev.target.id === 'rtAjustes') { const B = plug('BackgroundGeolocation'); if (B && B.openSettings) B.openSettings(); } });
+
+  async function ligarRastreio() {
+    if (RT.ligando) return; RT.ligando = true;
+    try {
+      const { data } = await sb.auth.getSession(); RT.uid = data.session?.user?.id; if (!RT.uid) return;
+      const B = NATIVO ? plug('BackgroundGeolocation') : null;
+      if (B && B.addWatcher) {
+        try { const P = plug('PushNotifications'); if (P && P.requestPermissions) await P.requestPermissions(); } catch (_) {} // Android 13+: aviso fixo de "localização em uso"
+        RT.watcher = await B.addWatcher({ backgroundTitle: 'Farmacom · entrega em andamento', backgroundMessage: 'A loja acompanha sua posição até você confirmar a entrega.', requestPermissions: true, stale: false, distanceFilter: 10 }, (loc, err) => {
+          if (err) { if (err.code === 'NOT_AUTHORIZED') { RT.estado = 'Permita a localização para a loja acompanhar a entrega.'; RT.podeAjustes = true; desenharRast(); } return; }
+          if (loc) enviarPosicao({ lat: loc.latitude, lng: loc.longitude, precisao: loc.accuracy, velocidade: loc.speed, rumo: loc.bearing });
+        });
+      } else if (navigator.geolocation) {
+        RT.webWatch = navigator.geolocation.watchPosition((p) => enviarPosicao({ lat: p.coords.latitude, lng: p.coords.longitude, precisao: p.coords.accuracy, velocidade: p.coords.speed, rumo: p.coords.heading }),
+          (err) => { RT.estado = err.code === 1 ? 'Permita a localização para a loja acompanhar a entrega.' : 'Não deu para pegar a localização.'; RT.podeAjustes = false; desenharRast(); },
+          { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+        if (!NATIVO) RT.avisoWeb = true;
+      } else { RT.estado = 'Este aparelho não informa a localização.'; desenharRast(); return; }
+      RT.ligado = true; desenharRast();
+    } catch (e) { RT.estado = 'Não deu para ligar a localização: ' + (e.message || e); desenharRast(); }
+    finally { RT.ligando = false; }
+  }
+  async function desligarRastreio() {
+    RT.ligado = false; RT.estado = '';
+    try { const B = plug('BackgroundGeolocation'); if (RT.watcher != null && B) await B.removeWatcher({ id: RT.watcher }); } catch (_) {}
+    if (RT.webWatch != null) navigator.geolocation.clearWatch(RT.webWatch);
+    RT.watcher = null; RT.webWatch = null; RT.ultimoPt = null;
+    if (RT.uid) { try { await sb.from('rastreio').delete().eq('user_id', RT.uid); } catch (_) {} }
+    RT.motos = []; desenharRast(); redesenharVivo();
+  }
+  let rtEnviando = false;
+  async function enviarPosicao(p) {
+    if (!RT.ligado || !RT.uid || p.lat == null) return;
+    const agora = Date.now(), ant = RT.ultimoPt;
+    if (ant && agora - ant.t < 8000 && distM(ant, p) < 40) return; // no máximo a cada 8 s, salvo se andou bastante
+    if (rtEnviando) return; rtEnviando = true;
+    const linha = { user_id: RT.uid, lat: Math.round(p.lat * 1e6) / 1e6, lng: Math.round(p.lng * 1e6) / 1e6, precisao: p.precisao != null ? Math.round(p.precisao) : null,
+      velocidade: p.velocidade != null && isFinite(p.velocidade) ? Math.round(p.velocidade * 10) / 10 : null, rumo: p.rumo != null && isFinite(p.rumo) ? Math.round(p.rumo) : null,
+      pedidos: E.lista.filter((e) => e.status === 'a_caminho').map((e) => e.pedido_id), atualizado: new Date().toISOString() };
+    try {
+      const H = NATIVO ? plug('CapacitorHttp') : null;
+      if (H && H.request) { // HTTP nativo: continua funcionando com a tela apagada ou com o Waze aberto
+        const { data } = await sb.auth.getSession(); const tk = data.session?.access_token; if (!tk) return;
+        const r = await H.request({ method: 'POST', url: C.url + '/rest/v1/rastreio?on_conflict=user_id', headers: { apikey: C.anon, Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }, data: linha });
+        if (r && r.status >= 300) throw new Error('HTTP ' + r.status);
+      } else {
+        const { error } = await sb.from('rastreio').upsert(linha); if (error) throw error;
+      }
+      RT.ultimoPt = { lat: linha.lat, lng: linha.lng, t: agora }; RT.ultimo = linha.atualizado; RT.estado = '';
+      RT.motos = [linha]; // o próprio entregador também se vê no mapa
+      desenharRast(); redesenharVivo();
+    } catch (e) { console.log('rastreio', e); } finally { rtEnviando = false; }
+  }
+  setInterval(() => { if (!$('entregas').hidden && !document.hidden) desenharRast(); }, 15000);
 
   // ---- Gerenciar Meta (estilo UTMify) ----
   const MG = { dados: null, carregando: false };
@@ -2230,6 +2384,7 @@ dash.calc('hoje', {
   // ---- tempo real ----
   function aoVivo() {
     let t; sb.channel('pedidos').on('postgres_changes', { event: '*', schema: 'public', table: 'pedidos' }, () => { clearTimeout(t); t = setTimeout(carregar, 1500); }).subscribe();
+    ouvirMotos();
     let te; sb.channel('entregas').on('postgres_changes', { event: '*', schema: 'public', table: 'entregas' }, () => { clearTimeout(te); te = setTimeout(() => carregarEntregas().catch(() => {}), 800); }).subscribe();
   }
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const p = document.querySelector('.fc-pane:not([hidden])'); dash.redesenhar(p || document); }, 250); });
