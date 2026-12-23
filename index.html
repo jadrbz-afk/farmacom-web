@@ -1300,7 +1300,9 @@ dash.calc('hoje', {
     if (ids.length) {
       const { data } = await sb.rpc('itens_entregas');
       const quero = new Set(ids.map(String));
-      for (const i of (data || []).filter((x) => quero.has(String(x.pedido_id)))) { const k = String(i.pedido_id); if (!E.itens.has(k)) E.itens.set(k, []); E.itens.get(k).push(i); }
+      const balcao = new Set(E.lista.filter((e) => Array.isArray(e.itens_txt)).map((e) => String(e.pedido_id)));
+      for (const e of E.lista) if (Array.isArray(e.itens_txt)) E.itens.set(String(e.pedido_id), e.itens_txt); // vendas do balcão (Inova)
+      for (const i of (data || []).filter((x) => quero.has(String(x.pedido_id)) && !balcao.has(String(x.pedido_id)))) { const k = String(i.pedido_id); if (!E.itens.has(k)) E.itens.set(k, []); E.itens.get(k).push(i); }
     }
     desenharEntregas();
     completarRotas();
@@ -1387,7 +1389,7 @@ dash.calc('hoje', {
     const pill = ok ? '<span class="en-pill e">Entregue</span>' : ac ? '<span class="en-pill a">A caminho</span>' : '<span class="en-pill p">Para sair</span>';
     const aprox = e.lat && e.precisao && e.precisao !== 'endereco' ? ' · ponto no mapa aproximado (' + e.precisao + ')' : '';
     return '<div class="en-c' + (ac ? ' ac' : '') + (ok ? ' feito' : '') + (E.sel === e.pedido_id ? ' sel' : '') + '" data-id="' + e.pedido_id + '">' +
-      '<div class="en-top"><span class="en-n">' + n + '</span><div class="en-who"><b>' + esc(e.nome) + '</b> <span style="color:var(--fc-muted)">· nº ' + e.numero + '</span><small>Pedido às ' + hm(e.criado) + aprox + '</small></div>' + pill + '</div>' +
+      '<div class="en-top"><span class="en-n">' + n + '</span><div class="en-who"><b>' + esc(e.nome) + '</b> <span style="color:var(--fc-muted)">· nº ' + e.numero + '</span>' + (e.origem === 'balcao' ? ' <span class="pd-p en">Balcão</span>' : ' <span class="pd-p ca">Site</span>') + '<small>Pedido às ' + hm(e.criado) + aprox + '</small></div>' + pill + '</div>' +
       '<div class="en-end">' + esc(e.endereco || 'Endereço não informado') + '<small>' + esc([e.complemento, e.bairro].filter(Boolean).join(' · ')) + '</small></div>' +
       (e.obs ? '<div class="en-obs">Obs.: ' + esc(e.obs) + '</div>' : '') + eta + pag + itens + acoes + '</div>';
   }
