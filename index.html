@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>window.FC_IMPOSTO = (function () { try { var v = parseFloat(localStorage.getItem('farmacom_imposto')); return isFinite(v) && v >= 0 && v < 0.5 ? v : 0.07; } catch (_) { return 0.07; } })();
+window.FC_IMPTXT = function () { return 'Simples ' + (Math.round(window.FC_IMPOSTO * 1000) / 10).toString().replace('.', ',') + '%'; };</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A0C11">
@@ -355,7 +357,7 @@ body.modo-ent .en-ola{display:block}
 .fc-troca{height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--fc-border);background:var(--fc-panel2);color:var(--fc-text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 body.modo-ent .fc-troca{display:none}
 .lj-per{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
-.lj-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.lj-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .lj-k{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:14px;padding:14px 16px}
 .lj-k span{font-size:12.5px;color:var(--fc-muted)}
 .lj-k b{display:block;font-size:24px;letter-spacing:-.5px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
@@ -383,7 +385,7 @@ body.modo-ent .fc-troca{display:none}
 .lj-share u{display:block;height:8px;border-radius:5px;background:var(--fc-panel2);overflow:hidden;text-decoration:none}
 .lj-share u i{display:block;height:100%;background:var(--fc-blue);border-radius:5px}
 .lj-av{font-size:12.5px;color:var(--fc-muted);margin-top:10px}
-@media (max-width:760px){.lj-kpis{grid-template-columns:repeat(2,1fr)}.lj-g2{grid-template-columns:1fr}}
+@media (max-width:760px){.lj-kpis{grid-template-columns:repeat(2,1fr)}.lj-kpis>.lj-k:last-child:nth-child(odd){grid-column:1/-1}.lj-g2{grid-template-columns:1fr}}
 .lj-heat{display:grid;grid-template-columns:30px repeat(16,minmax(0,1fr));gap:2px;width:100%;overflow:hidden;margin-top:12px;font-size:10.5px;color:var(--fc-dim)}
 .lj-heat i{display:block;height:16px;border-radius:3px;background:var(--fc-green)}
 .lj-heat span{overflow:hidden;white-space:nowrap}
@@ -510,7 +512,7 @@ body.modo-ent .fc-troca{display:none}
     <div class="fc-k" id="kpi-receita" data-embeddable><div class="l">Receita <span class="fc-delta" data-draw="d-receita" data-source="semana" data-field="receita_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-receita" data-source="kpi" data-field="receita" data-row="0" data-fetchpriority="high"></div><div class="s">Ticket <span data-draw="k-ticket" data-source="kpi" data-field="ticket" data-row="0">—</span></div><div class="fc-spark" data-draw="sp-receita" data-source="dias"></div></div>
     <div class="fc-k" id="kpi-pedidos" data-embeddable><div class="l">Pedidos pagos <span class="fc-delta" data-draw="d-pagos" data-source="semana" data-field="pagos_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-pagos" data-source="kpi" data-field="pagos" data-row="0"></div><div class="s"><span data-draw="k-ret" data-source="kpi" data-field="retirada_pct" data-row="0">—</span> retirados na loja</div><div class="fc-spark" data-draw="sp-pagos" data-source="dias"></div></div>
     <div class="fc-k" id="kpi-invest" data-embeddable><div class="l">Anúncios <span class="fc-delta" data-draw="d-invest" data-source="semana" data-field="invest_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-invest" data-source="kpi" data-field="invest_total" data-row="0"></div><div class="s">ROAS Meta <span data-draw="k-roas" data-source="kpi" data-field="roas_meta" data-row="0">—</span></div><div class="fc-spark" data-draw="sp-invest" data-source="dias"></div></div>
-    <div class="fc-k" id="kpi-sobra" data-embeddable><div class="l">Lucro − anúncios</div><div class="v dash-skeleton" data-draw="k-sobra" data-source="kpi" data-field="lucro_pos_ads" data-row="0"></div><div class="s">Antes de taxas e despesas</div></div>
+    <div class="fc-k" id="kpi-sobra" data-embeddable><div class="l">Lucro − anúncios − imposto</div><div class="v dash-skeleton" data-draw="k-sobra" data-source="kpi" data-field="lucro_pos_ads" data-row="0"></div><div class="s" data-draw="k-sobra-s">Antes de taxas e despesas</div></div>
     <div class="fc-k" id="kpi-posts" data-embeddable><div class="l">Posts · 30 dias</div><div class="v dash-skeleton" data-draw="k-posts" data-source="conteudo" data-field="posts" data-row="0"></div><div class="s">+<span data-draw="k-seg" data-source="conteudo" data-field="seguidores" data-row="0">—</span> seguidores</div></div>
   </section>
 
@@ -547,7 +549,7 @@ body.modo-ent .fc-troca{display:none}
       <div class="fc-k lucro" id="hoje-lucro" data-embeddable><div class="l">Lucro bruto hoje</div><div class="v" data-draw="h-lucro" data-source="hoje" data-field="lucro" data-row="0">—</div><div class="s">Margem <span data-draw="h-margem" data-source="hoje" data-field="margem" data-row="0">—</span></div></div>
       <div class="fc-k" id="hoje-pedidos" data-embeddable><div class="l">Pedidos pagos hoje</div><div class="v" data-draw="h-pagos" data-source="hoje" data-field="pagos" data-row="0">—</div><div class="s">Ticket <span data-draw="h-ticket" data-source="hoje" data-field="ticket" data-row="0">—</span> · <span data-draw="h-ret" data-source="hoje" data-field="retirada" data-row="0">—</span> retiradas</div></div>
       <div class="fc-k" id="hoje-ads" data-embeddable><div class="l">Anúncios hoje</div><div class="v" data-draw="h-ads" data-source="hoje" data-field="ads" data-row="0">—</div><div class="s"><span data-draw="h-cm" data-source="hoje" data-field="compras_meta" data-row="0">—</span> compras pelo pixel · ROAS <span data-draw="h-roas" data-source="hoje" data-field="roas_meta" data-row="0">—</span></div></div>
-      <div class="fc-k" id="hoje-sobra" data-embeddable><div class="l">Lucro − anúncios hoje</div><div class="v" data-draw="h-sobra" data-source="hoje" data-field="lucro" data-row="0">—</div><div class="s">Lucro bruto menos anúncios · antes de taxas</div></div>
+      <div class="fc-k" id="hoje-sobra" data-embeddable><div class="l">Lucro − anúncios − imposto hoje</div><div class="v" data-draw="h-sobra" data-source="hoje" data-field="lucro" data-row="0">—</div><div class="s" data-draw="h-sobra-s">Lucro bruto menos anúncios e imposto</div></div>
       <div class="fc-k" id="hoje-posts" data-embeddable><div class="l">Posts hoje</div><div class="v" data-draw="h-posts" data-source="hoje" data-field="posts" data-row="0">—</div><div class="s"><span data-draw="h-nao" data-source="hoje" data-field="nao_pagos" data-row="0">—</span> pedidos não pagos</div></div>
     </section>
     <div class="fc-grid">
@@ -945,13 +947,21 @@ dash.calc('semana', {
     'k-receita': ['kpi', 'receita', (v) => R.brl.format(v)], 'k-ticket': ['kpi', 'ticket', (v) => R.brl2.format(v)],
     'k-pagos': ['kpi', 'pagos', (v) => R.int.format(v)], 'k-ret': ['kpi', 'retirada_pct', (v) => R.pct.format(v)],
     'k-invest': ['kpi', 'invest_total', (v) => R.brl.format(v)], 'k-roas': ['kpi', 'roas_meta', R.x],
-    'k-sobra': ['kpi', 'lucro_pos_ads', (v) => R.brl.format(v)],
     'k-taxa': ['kpi', 'taxa_entrega', (v) => R.brl.format(v)], 'k-perd': ['kpi', 'nao_pagos', (v) => R.int.format(v)], 'k-semc': ['kpi', 'receita_sem_custo', (v) => R.brl.format(v)],
     'k-posts': ['conteudo', 'posts', (v) => R.int.format(v)], 'k-seg': ['conteudo', 'seguidores', (v) => R.int.format(v)],
     'c-reels': ['conteudo', 'reels', (v) => R.int.format(v)], 'c-feed': ['conteudo', 'feed', (v) => R.int.format(v)], 'c-views': ['conteudo', 'views', (v) => R.int.format(v)],
     'c-reach': ['conteudo', 'alcance', (v) => R.int.format(v)], 'c-likes': ['conteudo', 'curtidas', (v) => R.int.format(v)], 'c-gap': ['conteudo', 'dias_sem_post', (v) => R.int.format(v)],
   };
   for (const [nome, [id, campo, fmt]] of Object.entries(map)) dash.draw(nome, um(id, campo, fmt));
+  // lucro − anúncios − imposto médio do Simples Nacional (sobre a receita)
+  const kRow = () => { const d = dash.data('kpi'); return d.status === 'ok' && Array.isArray(d.data) ? d.data[0] : null; };
+  dash.draw('k-sobra', (el) => {
+    const r = kRow(); el.classList.remove('dash-skeleton');
+    if (!r) { el.textContent = '—'; return; }
+    const v = Number(r.lucro_pos_ads || 0) - Number(r.receita || 0) * window.FC_IMPOSTO;
+    el.textContent = R.brl.format(v); el.style.color = v >= 0 ? '' : '#FF3B47';
+  });
+  dash.draw('k-sobra-s', (el) => { const r = kRow(); el.textContent = r ? window.FC_IMPTXT() + ': ' + R.brl.format(Number(r.receita || 0) * window.FC_IMPOSTO) + ' · antes de taxas' : 'Antes de taxas e despesas'; });
 })();
 </script>
 
@@ -1194,8 +1204,12 @@ dash.calc('hoje', {
   dash.draw('h-sobra', (el) => { // lucro bruto do dia menos o que foi gasto em anúncios hoje
     const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null;
     if (!row || row.lucro == null) { el.textContent = '—'; el.style.color = ''; return; }
-    const v = Number(row.lucro || 0) - Number(row.ads || 0);
+    const v = Number(row.lucro || 0) - Number(row.ads || 0) - Number(row.receita || 0) * window.FC_IMPOSTO;
     el.textContent = R.brl2.format(v); el.style.color = v >= 0 ? 'var(--fc-green)' : 'var(--fc-red, #FF3B47)';
+  });
+  dash.draw('h-sobra-s', (el) => {
+    const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null;
+    el.textContent = row ? window.FC_IMPTXT() + ': ' + R.brl2.format(Number(row.receita || 0) * window.FC_IMPOSTO) + ' · antes de taxas' : 'Lucro bruto menos anúncios e imposto';
   });
   dash.draw('h-vs', (el) => {
     const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null; const v = row ? row.vs_media : null;
@@ -1865,7 +1879,7 @@ dash.calc('hoje', {
     for (const c of MG.dados?.campanhas || []) { if (tipo === 'campaign' && c.id === id) return c; for (const a of c.adsets?.data || []) if (a.id === id) return a; }
     return null;
   }
-  function confirmar({ titulo, texto, grande, input, aviso, botao, aoConfirmar }) {
+  function confirmar({ titulo, texto, grande, input, aviso, botao, aoConfirmar, enviando }) {
     const m = document.createElement('div'); m.className = 'mg-conf';
     m.innerHTML = '<div class="box"><h3>' + esc(titulo) + '</h3><p>' + texto + '</p>' + (grande ? '<div class="big">' + grande + '</div>' : '') +
       (input ? '<input id="mgIn" inputmode="decimal" placeholder="Ex.: 75,00" value="' + input + '">' : '') + (aviso ? '<p class="av">' + aviso + '</p>' : '') +
@@ -1874,7 +1888,7 @@ dash.calc('hoje', {
     m.addEventListener('click', async (ev) => {
       const c = ev.target.dataset.c; if (ev.target === m || c === 'x') return m.remove();
       if (c !== 'ok') return;
-      ev.target.disabled = true; ev.target.textContent = 'Enviando ao Meta…';
+      ev.target.disabled = true; ev.target.textContent = enviando || 'Enviando ao Meta…';
       try { await aoConfirmar(m.querySelector('#mgIn')?.value); m.remove(); carregarMeta(); }
       catch (e) { m.querySelector('#mgMsg').innerHTML = '<span style="color:#FF3B47">' + esc(e.message) + '</span>'; ev.target.disabled = false; ev.target.textContent = botao; }
     });
@@ -2113,7 +2127,7 @@ dash.calc('hoje', {
   function desenharCanais(P) {
     const sel = (L.todos || []).filter((x) => x.dia >= P.ini && x.dia <= P.fim), r = resumoL(sel);
     const gs = ['balcao', 'entrega', 'site'].map((k) => ({ k, ...resumoL(sel.filter((x) => x.canal === k)) }));
-    $('ljCanSub').textContent = 'Total de todas as vendas no Inova: ' + brlL(r.fat) + ' · ' + r.vendas + (r.vendas === 1 ? ' venda' : ' vendas') + ' · lucro ' + brl0(r.lucro);
+    $('ljCanSub').textContent = 'Total de todas as vendas no Inova: ' + brlL(r.fat) + ' · ' + r.vendas + (r.vendas === 1 ? ' venda' : ' vendas') + ' · lucro ' + brl0(r.lucro) + ' · ' + window.FC_IMPTXT() + ' ' + brl0(r.fat * window.FC_IMPOSTO);
     $('ljCan').innerHTML = '<div class="lj-share">' + gs.map((g) => '<div><p><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:' + CORC[g.k] + '"></i>' + CANAIS[g.k] + '</span><b>' + brlL(g.fat) + ' · ' + pct(r.fat ? g.fat / r.fat : 0) + '</b></p><u><i style="width:' + (r.fat ? g.fat / r.fat * 100 : 0) + '%;background:' + CORC[g.k] + '"></i></u><p class="sub" style="margin:3px 0 0">' + g.vendas + (g.vendas === 1 ? ' venda' : ' vendas') + ' · ticket ' + brlL(g.ticket) + ' · margem ' + pct(g.margem) + '</p></div>').join('') + '</div>';
     document.querySelectorAll('#ljCanF [data-lc]').forEach((b) => b.classList.toggle('on', b.dataset.lc === L.canal));
   }
@@ -2139,6 +2153,7 @@ dash.calc('hoje', {
     $('ljKpis').innerHTML =
       '<div class="lj-k"><span>Faturamento</span><b>' + brlL(r.fat) + '</b>' + (varTxt(r.fat, ra.fat) ? varTxt(r.fat, ra.fat) + ' ' + lbl + '</small>' : '<small>' + lbl + ': histórico carregando</small>') + '</div>' +
       '<div class="lj-k"><span>Lucro bruto</span><b style="color:var(--fc-green)">' + brlL(r.lucro) + '</b><small>margem ' + pct(r.margem) + '</small></div>' +
+      '<div class="lj-k"><span>Lucro − imposto</span><b style="color:' + (r.lucro - r.fat * window.FC_IMPOSTO >= 0 ? 'var(--fc-green)' : '#FF3B47') + '">' + brlL(r.lucro - r.fat * window.FC_IMPOSTO) + '</b><small>' + window.FC_IMPTXT() + ': ' + brl0(r.fat * window.FC_IMPOSTO) + ' · antes de taxas e despesas</small></div>' +
       '<div class="lj-k"><span>Vendas</span><b>' + r.vendas + '</b>' + (varTxt(r.vendas, ra.vendas) ? varTxt(r.vendas, ra.vendas) + ' ' + lbl + '</small>' : '<small>' + pct(r.cli) + ' com cliente cadastrado</small>') + '</div>' +
       '<div class="lj-k"><span>Ticket médio</span><b>' + brlL(r.ticket) + '</b><small>abaixo do preço cheio (PMC): ' + brl0(r.desc) + ' · ' + pct(r.bruto ? r.desc / r.bruto : 0) + '</small></div>';
     // por dia (30 dias)
@@ -2396,7 +2411,7 @@ dash.calc('hoje', {
       '<div class="st">Avisos neste aparelho <b class="' + (st === 'ligado' ? 'ok' : 'wa') + '">' + st + '</b></div>' +
       (st === 'desligado' ? '<button class="prim" data-a="push">Ativar avisos de venda</button>' : '') +
       (IOS && !STANDALONE ? '<p style="margin-top:12px">No iPhone: Compartilhar → Adicionar à Tela de Início, depois abra pelo ícone para ativar os avisos.</p>' : '') +
-      '<button data-a="som">' + (SOM.ligado ? '🔔 Som de venda no navegador: ligado' : '🔕 Som de venda no navegador: desligado') + '</button><button data-a="testar">▶ Testar o som de venda</button>' +
+      '<button data-a="som">' + (SOM.ligado ? '🔔 Som de venda no navegador: ligado' : '🔕 Som de venda no navegador: desligado') + '</button><button data-a="testar">▶ Testar o som de venda</button><button data-a="imposto">🧾 Imposto médio (Simples): ' + window.FC_IMPTXT().replace('Simples ', '') + '</button>' +
       '<button data-a="atualizar">Atualizar agora</button><button data-a="sair" style="color:#FF3B47">Sair da conta</button><button data-a="fechar">Fechar</button></div>';
     document.body.append(m);
     sb.auth.getUser().then(({ data }) => { const el = m.querySelector('#mConta'); if (el) el.textContent = data?.user?.email ? 'Conectado como ' + data.user.email : ''; });
@@ -2405,6 +2420,18 @@ dash.calc('hoje', {
       if (a === 'push') { const r = await avisos(true); ev.target.textContent = r === 'ligado' ? 'Avisos ativados ✓' : 'Avisos: ' + r; }
       if (a === 'som') { SOM.ligado = !SOM.ligado; try { localStorage.setItem('farmacom_som', SOM.ligado ? 'on' : 'off'); } catch (_) {} ev.target.textContent = SOM.ligado ? '🔔 Som de venda no navegador: ligado' : '🔕 Som de venda no navegador: desligado'; if (SOM.ligado) kaching(); }
       if (a === 'testar') kaching();
+      if (a === 'imposto') {
+        const at = (Math.round(window.FC_IMPOSTO * 1000) / 10).toString().replace('.', ',');
+        confirmar({ titulo: 'Imposto médio do Simples Nacional', texto: 'Percentual descontado da receita no lucro (pergunte ao seu contador a alíquota efetiva do último DAS).', input: at, botao: 'Salvar', enviando: 'Salvando…',
+          aoConfirmar: async (v) => {
+            const x = parseFloat(String(v || '').replace('%', '').replace(',', '.'));
+            if (!isFinite(x) || x < 0 || x >= 50) throw new Error('Digite um percentual entre 0 e 50, ex.: 7');
+            const f = Math.round(x * 100) / 10000;
+            try { localStorage.setItem('farmacom_imposto', String(f)); } catch (_) {}
+            const { error } = await sb.from('config').update({ valor: { simples: f } }).eq('chave', 'imposto'); if (error) throw new Error('Não salvou: ' + error.message);
+            location.reload();
+          } });
+      }
       if (a === 'atualizar') { m.remove(); carregar(); }
       if (a === 'sair') { await sb.auth.signOut(); location.reload(); }
     });
@@ -2425,6 +2452,10 @@ dash.calc('hoje', {
     MODO = !epf && pf?.papel !== 'dono' ? 'entregador' : 'dono';
     if (MODO === 'entregador') { $('app').classList.remove('hide'); return iniciarEntregador(); }
     iniciarSomVendas().catch((e) => console.error('som', e));
+    sb.from('config').select('valor').eq('chave', 'imposto').maybeSingle().then(({ data }) => {
+      const f = Number(data?.valor?.simples);
+      if (isFinite(f) && f >= 0 && f < 0.5 && Math.abs(f - window.FC_IMPOSTO) > 1e-6) { window.FC_IMPOSTO = f; try { localStorage.setItem('farmacom_imposto', String(f)); } catch (_) {} location.reload(); }
+    }).catch(() => {});
     let ant = null; try { ant = sessionStorage.getItem('farmacom_painel'); } catch (_) {}
     if (location.hash && location.hash !== '#') ant = 'ecom';
     if (ant === 'ecom' || ant === 'loja') return mostrar(ant);
