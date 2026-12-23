@@ -378,6 +378,20 @@ body.modo-ent .fc-troca{display:none}
 .lj-share u i{display:block;height:100%;background:var(--fc-blue);border-radius:5px}
 .lj-av{font-size:12.5px;color:var(--fc-muted);margin-top:10px}
 @media (max-width:760px){.lj-kpis{grid-template-columns:repeat(2,1fr)}.lj-g2{grid-template-columns:1fr}}
+.lj-heat{display:grid;grid-template-columns:30px repeat(16,minmax(0,1fr));gap:2px;width:100%;overflow:hidden;margin-top:12px;font-size:10.5px;color:var(--fc-dim)}
+.lj-heat i{display:block;height:16px;border-radius:3px;background:var(--fc-green)}
+.lj-heat span{overflow:hidden;white-space:nowrap}
+.lj-t td.wrap{white-space:normal;max-width:none;width:auto;line-height:1.35}
+.lj-heat span{display:flex;align-items:center;justify-content:center}
+.lj-heat span.d{justify-content:flex-start}
+.lj-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.lj-mini div{background:var(--fc-panel2);border-radius:10px;padding:10px 11px}
+.lj-mini b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.lj-mini span{font-size:11.5px;color:var(--fc-muted)}
+.lj-mini .ruim b{color:var(--fc-red)}.lj-mini .bom b{color:var(--fc-green)}
+.lj-sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fc-dim);margin:14px 2px -2px}
+.lj-tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;margin-left:6px;background:rgba(255,59,71,.15);color:#ff6b74;vertical-align:1px}
+.lj-tag.y{background:rgba(255,200,61,.15);color:var(--fc-yel)}.lj-tag.b{background:rgba(94,155,255,.15);color:#7fb0ff}
+@media (max-width:760px){.lj-mini{grid-template-columns:repeat(2,1fr)}}
 .hide{display:none!important}
 .fc-pane[hidden],[hidden]{display:none!important}
 </style>
@@ -414,7 +428,14 @@ body.modo-ent .fc-troca{display:none}
     <div class="fc-hello"><div class="fc-eyebrow">Balcão · dados do Inova</div></div>
     <div class="lj-per" id="ljPer"><button class="pd-chip on" data-lp="1">Hoje</button><button class="pd-chip" data-lp="7">7 dias</button><button class="pd-chip" data-lp="30">30 dias</button></div>
     <div class="lj-kpis" id="ljKpis"></div>
+    <div class="fc-card"><h2>Este mês</h2><p class="sub" id="ljMesSub">Faturamento, projeção e comparação com o mês passado</p><div id="ljMes"></div></div>
     <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias no balcão</p><div id="ljDias"></div></div>
+    <div class="lj-sec">Clientes e cesta</div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Clientes</h2><p class="sub">No período escolhido · cadastro no Inova</p><div id="ljCli"></div></div>
+      <div class="fc-card"><h2>Comprados juntos</h2><p class="sub">Pares que mais saem na mesma venda (30 dias): ideias de combo e de exposição</p><div id="ljPares"></div></div>
+    </div>
+    <div class="fc-card"><h2>Quando a loja vende</h2><p class="sub">Faturamento médio por dia da semana e hora (últimos 30 dias): use para escala de equipe e horário de promoção</p><div id="ljHeat"></div></div>
     <div class="lj-g2">
       <div class="fc-card"><h2>Vendas por hora</h2><p class="sub" id="ljHoraSub">No período escolhido</p><div id="ljHoras"></div></div>
       <div class="fc-card"><h2>Formas de pagamento</h2><p class="sub">Faturamento por forma</p><div id="ljPlanos"></div></div>
@@ -423,6 +444,25 @@ body.modo-ent .fc-troca{display:none}
     <div class="lj-g2">
       <div class="fc-card"><h2>Vendedores</h2><p class="sub">Vendas, ticket e desconto dado</p><div id="ljVend"></div></div>
       <div class="fc-card"><h2>Por categoria</h2><p class="sub">Faturamento e margem</p><div id="ljGrupo"></div></div>
+    </div>
+    <div class="lj-sec">Mix e preço</div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Curva ABC</h2><p class="sub">Quantos produtos fazem o faturamento (30 dias)</p><div id="ljAbc"></div></div>
+      <div class="fc-card"><h2>Ofertas x preço normal</h2><p class="sub">Peso e margem das vendas em oferta</p><div id="ljOferta"></div></div>
+    </div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Fabricantes</h2><p class="sub">Faturamento e margem no período: base para negociar com fornecedor</p><div id="ljFab"></div></div>
+      <div class="fc-card"><h2>Onde vai o desconto</h2><p class="sub">Produtos com mais desconto dado no período</p><div id="ljDesc"></div></div>
+    </div>
+    <div class="lj-sec">Estoque</div>
+    <div class="fc-card"><h2>Estoque da loja</h2><p class="sub" id="ljEstSub">Catálogo do Inova</p><div id="ljEst"></div></div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Rupturas</h2><p class="sub">Vendeu nos últimos 30 dias e está sem estoque: venda perdida</p><div id="ljRup"></div></div>
+      <div class="fc-card"><h2>Cobertura dos mais vendidos</h2><p class="sub">Quantos dias o estoque aguenta no ritmo dos últimos 30 dias</p><div id="ljCob"></div></div>
+    </div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Estoque parado</h2><p class="sub">Com estoque e sem venda há mais de 90 dias: dinheiro parado na prateleira</p><div id="ljPar"></div></div>
+      <div class="fc-card"><h2>Estoque por seção</h2><p class="sub">Capital investido (a preço de custo)</p><div id="ljSecao"></div></div>
     </div>
     <div class="lj-g2">
       <div class="fc-card"><h2>Repor estoque</h2><p class="sub">Vendidos nos últimos 7 dias com estoque baixo</p><div id="ljRepor"></div></div>
@@ -1841,13 +1881,14 @@ dash.calc('hoje', {
   async function carregarLoja() {
     if (L.carregando) return; L.carregando = true;
     try {
-      const desde = diaMenos(35), todos = [];
+      const desde = diaMenos(62), todos = [];
       for (let de = 0; de < 60000; de += 1000) {
-        const { data, error } = await sb.from('balcao_itens').select('venda,dia,em,produto,grupo,qtd,bruto,desconto,liquido,custo,plano,vendedor,estoque,cliente_id,online').gte('dia', desde).order('id').range(de, de + 999);
+        const { data, error } = await sb.from('balcao_itens').select('venda,dia,em,produto,grupo,fabricante,tipo,qtd,bruto,desconto,liquido,custo,plano,vendedor,estoque,cliente_id,online').gte('dia', desde).order('id').range(de, de + 999);
         if (error) throw error;
         todos.push(...data); if (data.length < 1000) break;
       }
       L.itens = todos.filter((x) => !x.online);
+      if (!L.estoqueEm || Date.now() - L.estoqueEm > 10 * 60e3) { L.estoque = await carregarEstoque(); L.estoqueEm = Date.now(); }
       const ult = todos.reduce((m, x) => (x.em > m ? x.em : m), '');
       $('ljLive').textContent = 'Inova · ' + (ult ? 'última venda ' + hm(ult) : 'sem vendas ainda');
       desenharLoja();
@@ -1921,6 +1962,7 @@ dash.calc('hoje', {
     // abaixo do custo
     const pj = agrupa(sel.filter((x) => num(x.custo) > 0 && num(x.liquido) < num(x.custo)), 'produto').slice(0, 10);
     $('ljPrej').innerHTML = pj.length ? '<table class="lj-t"><tr><th>Produto</th><th>Vendeu por</th><th>Custo</th><th>Perda</th></tr>' + pj.map((g) => '<tr><td title="' + esc(g.k) + '">' + esc(g.k) + '</td><td>' + brlL(g.fat) + '</td><td>' + brlL(g.custo) + '</td><td class="ruim">' + brlL(g.fat - g.custo) + '</td></tr>').join('') + '</table>' : '<p class="sub">Nenhuma venda abaixo do custo. 👍</p>';
+    try { desenharLojaExtra(); } catch (e) { console.error('extra', e); }
     const diasCom = new Set(I.map((x) => x.dia)).size;
     $('ljAviso').textContent = 'Pedidos do site que entram no Inova ficam de fora (já aparecem no painel E-commerce). Lucro bruto = venda − custo médio do Inova. ' + (diasCom < 25 ? 'Histórico sendo carregado aos poucos: ' + diasCom + ' de 30 dias até agora.' : '');
   }
@@ -1929,6 +1971,106 @@ dash.calc('hoje', {
     document.querySelectorAll('[data-lp]').forEach((x) => x.classList.toggle('on', x === b));
     L.per = Number(b.dataset.lp); desenharLoja();
   });
+
+
+  // ---- Loja física: blocos extras ----
+  async function carregarEstoque() {
+    const out = [];
+    for (let de = 0; de < 40000; de += 1000) {
+      const { data, error } = await sb.from('estoque_produtos').select('codigo,nome,grupo,secao,fabricante,receita,tipo_receita,estoque,preco,custo,ultima_venda').order('codigo').range(de, de + 999);
+      if (error) return out; out.push(...data); if (data.length < 1000) break;
+    }
+    return out;
+  }
+  function desenharLojaExtra() {
+    const I = L.itens, h = hoje(), per = L.per;
+    const ini = per === 1 ? h : diaMenos(per - 1);
+    const sel = I.filter((x) => x.dia >= ini), d30 = I.filter((x) => x.dia >= diaMenos(29));
+    // mês
+    const mes = h.slice(0, 7), diaN = Number(h.slice(8)), dt = new Date(h + 'T12:00:00Z');
+    const diasMes = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)).getUTCDate();
+    const antMes = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+    const cm = resumoL(I.filter((x) => x.dia.startsWith(mes)));
+    const am = resumoL(I.filter((x) => x.dia.startsWith(antMes) && Number(x.dia.slice(8)) <= diaN));
+    const temAnt = I.some((x) => x.dia.startsWith(antMes) && Number(x.dia.slice(8)) <= 3);
+    const proj = diaN ? cm.fat / diaN * diasMes : 0;
+    $('ljMes').innerHTML = '<div class="lj-mini"><div><b>' + brl0(cm.fat) + '</b><span>Faturado no mês (' + diaN + ' dias)</span></div><div class="bom"><b>' + brl0(proj) + '</b><span>Projeção do mês no ritmo atual</span></div>' +
+      '<div><b>' + brl0(cm.lucro) + '</b><span>Lucro bruto no mês · ' + pct(cm.margem) + '</span></div>' +
+      '<div><b>' + brl0(diaN ? cm.fat / diaN : 0) + '</b><span>Média por dia</span></div>' +
+      '<div class="' + (temAnt && am.fat ? (cm.fat >= am.fat ? 'bom' : 'ruim') : '') + '"><b>' + (temAnt && am.fat ? (cm.fat >= am.fat ? '+' : '') + ((cm.fat / am.fat - 1) * 100).toFixed(0) + '%' : '—') + '</b><span>vs mesmo período do mês passado' + (temAnt ? ' (' + brl0(am.fat) + ')' : ' (histórico carregando)') + '</span></div>' +
+      '<div><b>' + cm.vendas + '</b><span>Vendas no mês · ticket ' + brl0(cm.ticket) + '</span></div></div>';
+    // clientes e cesta
+    const vendas = new Map();
+    for (const x of sel) { const v = vendas.get(x.venda) || { cli: x.cliente_id, fat: 0, itens: 0 }; v.fat += num(x.liquido); v.itens += 1; vendas.set(x.venda, v); }
+    const vs = [...vendas.values()], com = vs.filter((v) => v.cli), sem = vs.filter((v) => !v.cli);
+    const porCli = new Map(); for (const v of com) porCli.set(v.cli, (porCli.get(v.cli) || 0) + 1);
+    const recorr = [...porCli.values()].filter((n) => n >= 2).length;
+    const med = (a) => (a.length ? a.reduce((s, v) => s + v.fat, 0) / a.length : 0);
+    $('ljCli').innerHTML = vs.length ? '<div class="lj-mini"><div><b>' + pct(com.length / vs.length) + '</b><span>Vendas com cliente cadastrado</span></div><div><b>' + porCli.size + '</b><span>Clientes diferentes</span></div><div class="bom"><b>' + recorr + '</b><span>Compraram 2+ vezes no período</span></div>' +
+      '<div><b>' + brl0(med(com)) + '</b><span>Ticket com cadastro</span></div><div><b>' + brl0(med(sem)) + '</b><span>Ticket sem cadastro</span></div><div><b>' + (vs.reduce((a, v) => a + v.itens, 0) / vs.length).toFixed(1).replace('.', ',') + '</b><span>Itens por venda · ' + pct(vs.filter((v) => v.itens === 1).length / vs.length) + ' só 1 item</span></div></div>' +
+      (com.length && med(com) > med(sem) * 1.1 ? '<p class="lj-av">Quem é cadastrado gasta ' + ((med(com) / Math.max(1, med(sem)) - 1) * 100).toFixed(0) + '% mais por compra: vale pedir o CPF/cadastro em toda venda.</p>' : '') : '<p class="sub">Sem vendas no período.</p>';
+    // comprados juntos (30 dias)
+    const cesta = new Map(); for (const x of d30) { if (!cesta.has(x.venda)) cesta.set(x.venda, new Set()); cesta.get(x.venda).add(x.produto); }
+    const pares = new Map();
+    for (const c of cesta.values()) { const a = [...c].filter(Boolean).sort(); if (a.length < 2 || a.length > 12) continue; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { const k = a[i] + '§' + a[j]; pares.set(k, (pares.get(k) || 0) + 1); } }
+    const tp = [...pares.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const curto = (t) => esc(String(t).split(' ').slice(0, 4).join(' '));
+    $('ljPares').innerHTML = tp.length ? '<table class="lj-t"><tr><th>Produtos</th><th>Vendas juntos</th></tr>' + tp.map(([k, n]) => { const [a, b] = k.split('§'); return '<tr><td class="wrap">' + curto(a) + '<br><span style="color:var(--fc-dim)">+ </span>' + curto(b) + '</td><td>' + n + '</td></tr>'; }).join('') + '</table>' : '<p class="sub">Ainda poucos dados (o histórico está carregando).</p>';
+    // mapa de calor
+    const hs = []; for (let i = 7; i <= 22; i++) hs.push(i);
+    const nd = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], soma = {}, diasW = {};
+    for (const x of d30) { const w = new Date(x.dia + 'T12:00:00Z').getUTCDay(), hr = Number(hm(x.em).slice(0, 2)); soma[w + '-' + hr] = (soma[w + '-' + hr] || 0) + num(x.liquido); (diasW[w] = diasW[w] || new Set()).add(x.dia); }
+    const media = (w, hr) => (soma[w + '-' + hr] || 0) / Math.max(1, diasW[w]?.size || 1);
+    let mx = 1; for (let w = 0; w < 7; w++) for (const hr of hs) mx = Math.max(mx, media(w, hr));
+    let hh = '<span></span>' + hs.map((x) => '<span>' + (x % 3 === 1 ? x + 'h' : '') + '</span>').join('');
+    for (const w of [1, 2, 3, 4, 5, 6, 0]) hh += '<span class="d">' + nd[w] + '</span>' + hs.map((hr) => { const m = media(w, hr); return '<i title="' + nd[w] + ' ' + hr + 'h: média ' + brl0(m) + '" style="opacity:' + (m ? (0.08 + 0.92 * m / mx).toFixed(2) : 0.04) + '"></i>'; }).join('');
+    let pico = null; for (let w = 0; w < 7; w++) for (const hr of hs) { const m = media(w, hr); if (!pico || m > pico.m) pico = { w, hr, m }; }
+    $('ljHeat').innerHTML = '<div class="lj-heat">' + hh + '</div>' + (pico && pico.m ? '<p class="lj-av">Pico: ' + nd[pico.w] + ' às ' + pico.hr + 'h (média ' + brl0(pico.m) + '). Quanto mais escuro, menos movimento.</p>' : '');
+    // curva ABC (30 dias)
+    const pr30 = agrupa(d30, 'produto'), tot30 = pr30.reduce((a, g) => a + g.fat, 0);
+    let acc = 0, nA = 0, nB = 0; for (const g of pr30) { acc += g.fat; if (acc <= tot30 * 0.8 || nA === 0) nA++; else if (acc <= tot30 * 0.95) nB++; }
+    $('ljAbc').innerHTML = pr30.length ? '<div class="lj-mini"><div class="bom"><b>' + nA + '</b><span>Produtos A: 80% do faturamento</span></div><div><b>' + nB + '</b><span>Produtos B: próximos 15%</span></div><div><b>' + (pr30.length - nA - nB) + '</b><span>Produtos C: últimos 5%</span></div></div><p class="lj-av">Os ' + nA + ' produtos A nunca podem faltar: confira a cobertura deles abaixo.</p>' : '<p class="sub">Sem dados.</p>';
+    // ofertas
+    const tp2 = agrupa(sel, 'tipo'), fs = r0(sel);
+    $('ljOferta').innerHTML = tp2.length ? '<table class="lj-t"><tr><th>Tipo</th><th>Faturou</th><th>Peso</th><th>Margem</th></tr>' + tp2.map((g) => { const m = g.fat ? (g.fat - g.custo) / g.fat : 0; return '<tr><td>' + (g.k === 'OFERTA' ? 'Em oferta' : g.k === 'REGULAR' ? 'Preço normal' : esc(g.k)) + '</td><td>' + brl0(g.fat) + '</td><td>' + pct(fs ? g.fat / fs : 0) + '</td><td class="' + (m < 0.15 ? 'ruim' : m >= 0.35 ? 'bom' : '') + '">' + pct(m) + '</td></tr>'; }).join('') + '</table>' : '<p class="sub">Sem vendas no período.</p>';
+    // fabricantes
+    const fb = agrupa(sel, 'fabricante').slice(0, 10);
+    $('ljFab').innerHTML = fb.length ? '<table class="lj-t"><tr><th>Fabricante</th><th>Faturou</th><th>Margem</th></tr>' + fb.map((g) => { const m = g.fat ? (g.fat - g.custo) / g.fat : 0; return '<tr><td title="' + esc(g.k) + '">' + esc(g.k) + '</td><td>' + brl0(g.fat) + '</td><td class="' + (m < 0.15 ? 'ruim' : m >= 0.35 ? 'bom' : '') + '">' + pct(m) + '</td></tr>'; }).join('') + '</table>' : '<p class="sub">Sem vendas no período.</p>';
+    // desconto por produto
+    const dp = agrupa(sel.filter((x) => num(x.desconto) > 0), 'produto').sort((a, b) => b.desc - a.desc).slice(0, 8);
+    $('ljDesc').innerHTML = dp.length ? '<table class="lj-t"><tr><th>Produto</th><th>Desconto</th><th>% do preço</th></tr>' + dp.map((g) => '<tr><td title="' + esc(g.k) + '">' + esc(g.k) + '</td><td>' + brlL(g.desc) + '</td><td class="' + (g.bruto && g.desc / g.bruto > 0.2 ? 'ruim' : '') + '">' + pct(g.bruto ? g.desc / g.bruto : 0) + '</td></tr>').join('') + '</table>' : '<p class="sub">Nenhum desconto no período.</p>';
+    desenharEstoque(d30);
+  }
+  const r0 = (l) => l.reduce((a, x) => a + num(x.liquido), 0);
+  function desenharEstoque(d30) {
+    const E2 = L.estoque || [];
+    if (!E2.length) { $('ljEstSub').textContent = 'O catálogo do Inova está sendo carregado (leva algumas horas na primeira vez).'; ['ljEst', 'ljRup', 'ljCob', 'ljPar', 'ljSecao'].forEach((id) => { $(id).innerHTML = '<p class="sub">Aguardando a primeira carga do catálogo…</p>'; }); return; }
+    const com = E2.filter((p) => num(p.estoque) > 0), neg = E2.filter((p) => num(p.estoque) < 0);
+    const vCusto = com.reduce((a, p) => a + num(p.estoque) * num(p.custo), 0), vVenda = com.reduce((a, p) => a + num(p.estoque) * num(p.preco), 0);
+    const ctrl = com.filter((p) => p.tipo_receita).length;
+    $('ljEstSub').textContent = 'Catálogo do Inova · ' + E2.length.toLocaleString('pt-BR') + ' produtos acompanhados';
+    $('ljEst').innerHTML = '<div class="lj-mini"><div><b>' + brl0(vCusto) + '</b><span>Em estoque (preço de custo)</span></div><div class="bom"><b>' + brl0(vVenda) + '</b><span>Valor de venda do estoque</span></div><div><b>' + com.length.toLocaleString('pt-BR') + '</b><span>Produtos com estoque</span></div>' +
+      '<div><b>' + pct(vVenda ? 1 - vCusto / vVenda : 0) + '</b><span>Margem do estoque</span></div><div class="' + (neg.length ? 'ruim' : '') + '"><b>' + neg.length + '</b><span>Com estoque negativo (acertar no Inova)</span></div><div><b>' + ctrl + '</b><span>Controlados/antimicrobianos com estoque</span></div></div>';
+    // vendas 30 dias por produto
+    const v30 = new Map(); for (const x of d30) { const g = v30.get(x.produto) || { qtd: 0, fat: 0 }; g.qtd += num(x.qtd); g.fat += num(x.liquido); v30.set(x.produto, g); }
+    const porNome = new Map(E2.map((p) => [p.nome, p]));
+    // rupturas
+    const rup = [...v30.entries()].map(([k, g]) => ({ k, g, p: porNome.get(k) })).filter((r) => r.p && num(r.p.estoque) <= 0).sort((a, b) => b.g.fat - a.g.fat).slice(0, 12);
+    $('ljRup').innerHTML = rup.length ? '<table class="lj-t"><tr><th>Produto</th><th>Vendeu 30d</th><th>Perde/mês</th></tr>' + rup.map((r) => '<tr><td title="' + esc(r.k) + '">' + esc(r.k) + (r.p.tipo_receita ? '<span class="lj-tag y">receita</span>' : '') + '</td><td>' + Math.round(r.g.qtd) + '</td><td class="ruim">~' + brl0(r.g.fat) + '</td></tr>').join('') + '</table>' : '<p class="sub">Nenhum produto vendido no mês está zerado. 👍</p>';
+    // cobertura
+    const cob = [...v30.entries()].map(([k, g]) => ({ k, g, p: porNome.get(k) })).filter((r) => r.p && num(r.p.estoque) > 0).sort((a, b) => b.g.fat - a.g.fat).slice(0, 15)
+      .map((r) => ({ ...r, dias: r.g.qtd ? num(r.p.estoque) / (r.g.qtd / 30) : 999 })).sort((a, b) => a.dias - b.dias);
+    $('ljCob').innerHTML = cob.length ? '<table class="lj-t"><tr><th>Produto</th><th>Estoque</th><th>Dura</th></tr>' + cob.map((r) => '<tr><td title="' + esc(r.k) + '">' + esc(r.k) + '</td><td>' + Math.round(num(r.p.estoque)) + '</td><td class="' + (r.dias < 7 ? 'ruim' : r.dias > 90 ? '' : 'bom') + '">' + (r.dias >= 999 ? '—' : Math.round(r.dias) + ' dias') + '</td></tr>').join('') + '</table>' : '<p class="sub">Sem dados.</p>';
+    // parados
+    const lim = Date.now() - 90 * 864e5;
+    const par = com.filter((p) => !p.ultima_venda || Date.parse(p.ultima_venda) < lim).map((p) => ({ p, cap: num(p.estoque) * num(p.custo) })).sort((a, b) => b.cap - a.cap);
+    const capPar = par.reduce((a, x) => a + x.cap, 0);
+    $('ljPar').innerHTML = par.length ? '<p style="margin:4px 0 0;font-size:14px"><b>' + brl0(capPar) + '</b> parados em ' + par.length + ' produtos (' + pct(vCusto ? capPar / vCusto : 0) + ' do estoque).</p><table class="lj-t"><tr><th>Produto</th><th>Qtd</th><th>Parado</th><th>Últ. venda</th></tr>' + par.slice(0, 10).map((x) => '<tr><td title="' + esc(x.p.nome) + '">' + esc(x.p.nome) + '</td><td>' + Math.round(num(x.p.estoque)) + '</td><td>' + brl0(x.cap) + '</td><td>' + (x.p.ultima_venda ? x.p.ultima_venda.slice(8, 10) + '/' + x.p.ultima_venda.slice(5, 7) + '/' + x.p.ultima_venda.slice(2, 4) : 'nunca') + '</td></tr>').join('') + '</table><p class="lj-av">Ideia: liquidar em oferta, kit ou devolver ao fornecedor.</p>' : '<p class="sub">Nada parado há mais de 90 dias. 👍</p>';
+    // por seção
+    const sec = new Map(); for (const p of com) { const k = p.secao || p.grupo || 'Sem seção'; sec.set(k, (sec.get(k) || 0) + num(p.estoque) * num(p.custo)); }
+    const ss = [...sec.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    $('ljSecao').innerHTML = '<div class="lj-share">' + ss.map(([k, v]) => '<div><p><span>' + esc(k) + '</span><b>' + brl0(v) + ' · ' + pct(vCusto ? v / vCusto : 0) + '</b></p><u><i style="width:' + (vCusto ? v / vCusto * 100 : 0) + '%;background:var(--fc-yel)"></i></u></div>').join('') + '</div>';
+  }
 
   // ---- menu ----
   $('fcMenu').addEventListener('click', async () => {
