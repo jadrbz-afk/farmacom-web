@@ -392,6 +392,9 @@ body.modo-ent .fc-troca{display:none}
 .lj-tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;margin-left:6px;background:rgba(255,59,71,.15);color:#ff6b74;vertical-align:1px}
 .lj-tag.y{background:rgba(255,200,61,.15);color:var(--fc-yel)}.lj-tag.b{background:rgba(94,155,255,.15);color:#7fb0ff}
 @media (max-width:760px){.lj-mini{grid-template-columns:repeat(2,1fr)}}
+.lj-datas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.lj-datas label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fc-muted)}
+.lj-datas input{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;color-scheme:dark}
 .hide{display:none!important}
 .fc-pane[hidden],[hidden]{display:none!important}
 </style>
@@ -426,7 +429,9 @@ body.modo-ent .fc-troca{display:none}
   </header>
   <div class="fc-wrap">
     <div class="fc-hello"><div class="fc-eyebrow">Balcão · dados do Inova</div></div>
-    <div class="lj-per" id="ljPer"><button class="pd-chip on" data-lp="1">Hoje</button><button class="pd-chip" data-lp="7">7 dias</button><button class="pd-chip" data-lp="30">30 dias</button></div>
+    <div class="lj-per" id="ljPer"><button class="pd-chip on" data-lp="hoje">Hoje</button><button class="pd-chip" data-lp="7">7 dias</button><button class="pd-chip" data-lp="30">30 dias</button><button class="pd-chip" data-lp="mes">Mês atual</button><button class="pd-chip" data-lp="mesant">Mês passado</button><button class="pd-chip" data-lp="custom">📅 Escolher datas</button></div>
+    <div class="lj-datas hide" id="ljDatas"><label>De <input type="date" id="ljDe"></label><label>Até <input type="date" id="ljAte"></label><button class="pd-chip on" type="button" id="ljAplicar">Aplicar</button></div>
+    <div class="fc-eyebrow" id="ljPerTxt" style="margin-top:2px"></div>
     <div class="lj-kpis" id="ljKpis"></div>
     <div class="fc-card"><h2>Este mês</h2><p class="sub" id="ljMesSub">Faturamento, projeção e comparação com o mês passado</p><div id="ljMes"></div></div>
     <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias no balcão</p><div id="ljDias"></div></div>
@@ -442,7 +447,7 @@ body.modo-ent .fc-troca{display:none}
     </div>
     <div class="fc-card"><h2>Produtos que mais faturaram</h2><p class="sub">No período escolhido</p><div id="ljProd"></div></div>
     <div class="lj-g2">
-      <div class="fc-card"><h2>Vendedores</h2><p class="sub">Vendas, ticket e desconto dado</p><div id="ljVend"></div></div>
+      <div class="fc-card"><h2>Vendedores</h2><p class="sub">Vendas, ticket e quanto vendeu abaixo do preço cheio (Desc.*)</p><div id="ljVend"></div></div>
       <div class="fc-card"><h2>Por categoria</h2><p class="sub">Faturamento e margem</p><div id="ljGrupo"></div></div>
     </div>
     <div class="lj-sec">Mix e preço</div>
@@ -452,7 +457,7 @@ body.modo-ent .fc-troca{display:none}
     </div>
     <div class="lj-g2">
       <div class="fc-card"><h2>Fabricantes</h2><p class="sub">Faturamento e margem no período: base para negociar com fornecedor</p><div id="ljFab"></div></div>
-      <div class="fc-card"><h2>Onde vai o desconto</h2><p class="sub">Produtos com mais desconto dado no período</p><div id="ljDesc"></div></div>
+      <div class="fc-card"><h2>Onde vai o desconto</h2><p class="sub">Produtos vendidos mais abaixo do preço cheio (PMC) no período</p><div id="ljDesc"></div></div>
     </div>
     <div class="lj-sec">Estoque</div>
     <div class="fc-card"><h2>Estoque da loja</h2><p class="sub" id="ljEstSub">Catálogo do Inova</p><div id="ljEst"></div></div>
@@ -1877,11 +1882,33 @@ dash.calc('hoje', {
   const brlL = (v) => 'R$ ' + num(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const brl0 = (v) => 'R$ ' + Math.round(num(v)).toLocaleString('pt-BR');
   const pct = (v) => (num(v) * 100).toFixed(1).replace('.', ',') + '%';
-  const L = { itens: [], per: 1, carregando: false };
+  const L = { itens: [], modo: 'hoje', de: null, ate: null, desde: null, carregando: false };
+  const nomeMes = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const ddmm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
+  const somaDia = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const nDias = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5) + 1;
+  // período escolhido + período de comparação
+  function periodoL() {
+    const h = hoje(), m = L.modo;
+    if (m === 'hoje') return { ini: h, fim: h, txt: 'Hoje', hoje: true };
+    if (m === '7' || m === '30') { const n = Number(m), ini = diaMenos(n - 1); return { ini, fim: h, txt: 'Últimos ' + n + ' dias · ' + ddmm(ini) + ' a ' + ddmm(h), cIni: diaMenos(n * 2 - 1), cFim: diaMenos(n), cTxt: n + ' dias anteriores' }; }
+    if (m === 'mes' || m === 'mesant') {
+      const dt = new Date(h + 'T12:00:00Z'), y = dt.getUTCFullYear(), mo = dt.getUTCMonth() - (m === 'mesant' ? 1 : 0);
+      const ini = new Date(Date.UTC(y, mo, 1, 12)).toISOString().slice(0, 10), ult = new Date(Date.UTC(y, mo + 1, 0, 12)).toISOString().slice(0, 10);
+      const fim = m === 'mes' ? h : ult, n = nDias(ini, fim);
+      const cIni = new Date(Date.UTC(y, mo - 1, 1, 12)).toISOString().slice(0, 10);
+      const cUlt = new Date(Date.UTC(y, mo, 0, 12)).toISOString().slice(0, 10);
+      const cFim = somaDia(cIni, n - 1) > cUlt ? cUlt : somaDia(cIni, n - 1);
+      const nm = nomeMes[new Date(ini + 'T12:00:00Z').getUTCMonth()];
+      return { ini, fim, txt: (m === 'mes' ? 'Mês atual · ' : 'Mês passado · ') + nm + ' (' + ddmm(ini) + ' a ' + ddmm(fim) + ')', cIni, cFim, cTxt: 'mesmos dias de ' + nomeMes[new Date(cIni + 'T12:00:00Z').getUTCMonth()] };
+    }
+    const ini = L.de || h, fim = L.ate || h, n = nDias(ini, fim);
+    return { ini, fim, txt: 'Período escolhido · ' + ddmm(ini) + ' a ' + ddmm(fim) + ' (' + n + (n === 1 ? ' dia)' : ' dias)'), cIni: somaDia(ini, -n), cFim: somaDia(ini, -1), cTxt: n + (n === 1 ? ' dia anterior' : ' dias anteriores') };
+  }
   async function carregarLoja() {
     if (L.carregando) return; L.carregando = true;
     try {
-      const desde = diaMenos(62), todos = [];
+      const desde = L.desde || diaMenos(62), todos = [];
       for (let de = 0; de < 60000; de += 1000) {
         const { data, error } = await sb.from('balcao_itens').select('venda,dia,em,produto,grupo,fabricante,tipo,qtd,bruto,desconto,liquido,custo,plano,vendedor,estoque,cliente_id,online').gte('dia', desde).order('id').range(de, de + 999);
         if (error) throw error;
@@ -1913,20 +1940,22 @@ dash.calc('hoje', {
   }
   const varTxt = (a, b) => { if (!b) return ''; const v = a / b - 1; return '<small class="' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '▲ ' : '▼ ') + Math.abs(v * 100).toFixed(0) + '%'; };
   function desenharLoja() {
-    const I = L.itens, h = hoje(), per = L.per;
-    const ini = per === 1 ? h : diaMenos(per - 1);
-    const sel = I.filter((x) => x.dia >= ini);
-    // comparação: mesmo período anterior (hoje: mesmo dia da semana passada até a mesma hora)
+    const I = L.itens, h = hoje(), P = periodoL(), ini = P.ini, fim = P.fim, ndias = nDias(ini, fim);
+    const sel = I.filter((x) => x.dia >= ini && x.dia <= fim);
+    $('ljPerTxt').textContent = P.txt;
+    // comparação: hoje = mesmo dia da semana passada até a mesma hora; demais = período anterior de mesmo tamanho
     let ant;
-    if (per === 1) { const d7 = diaMenos(7), lim = hm(Date.now()); ant = I.filter((x) => x.dia === d7 && hm(x.em) <= lim); }
-    else { const a0 = diaMenos(per * 2 - 1); ant = I.filter((x) => x.dia >= a0 && x.dia < ini); }
+    if (P.hoje) { const d7 = diaMenos(7), lim = hm(Date.now()); ant = I.filter((x) => x.dia === d7 && hm(x.em) <= lim); }
+    else ant = I.filter((x) => x.dia >= P.cIni && x.dia <= P.cFim);
+    const primeiroDia = I.reduce((m, x) => (x.dia < m ? x.dia : m), h);
+    if (!P.hoje && primeiroDia > somaDia(P.cIni, 1)) ant = []; // comparação ainda sem histórico completo
     const r = resumoL(sel), ra = resumoL(ant);
-    const lbl = per === 1 ? 'vs ' + ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][new Date(Date.now() - OFF).getUTCDay()] + ' passada até agora' : 'vs ' + per + ' dias anteriores';
+    const lbl = P.hoje ? 'vs ' + ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][new Date(Date.now() - OFF).getUTCDay()] + ' passada até agora' : 'vs ' + P.cTxt;
     $('ljKpis').innerHTML =
-      '<div class="lj-k"><span>Faturamento</span><b>' + brlL(r.fat) + '</b>' + (varTxt(r.fat, ra.fat) ? varTxt(r.fat, ra.fat) + ' ' + lbl + '</small>' : '<small>' + lbl + ': sem dados</small>') + '</div>' +
+      '<div class="lj-k"><span>Faturamento</span><b>' + brlL(r.fat) + '</b>' + (varTxt(r.fat, ra.fat) ? varTxt(r.fat, ra.fat) + ' ' + lbl + '</small>' : '<small>' + lbl + ': histórico carregando</small>') + '</div>' +
       '<div class="lj-k"><span>Lucro bruto</span><b style="color:var(--fc-green)">' + brlL(r.lucro) + '</b><small>margem ' + pct(r.margem) + '</small></div>' +
       '<div class="lj-k"><span>Vendas</span><b>' + r.vendas + '</b>' + (varTxt(r.vendas, ra.vendas) ? varTxt(r.vendas, ra.vendas) + ' ' + lbl + '</small>' : '<small>' + pct(r.cli) + ' com cliente cadastrado</small>') + '</div>' +
-      '<div class="lj-k"><span>Ticket médio</span><b>' + brlL(r.ticket) + '</b><small>descontos ' + brl0(r.desc) + ' (' + pct(r.bruto ? r.desc / r.bruto : 0) + ')</small></div>';
+      '<div class="lj-k"><span>Ticket médio</span><b>' + brlL(r.ticket) + '</b><small>abaixo do preço cheio (PMC): ' + brl0(r.desc) + ' · ' + pct(r.bruto ? r.desc / r.bruto : 0) + '</small></div>';
     // por dia (30 dias)
     const dias = []; for (let i = 29; i >= 0; i--) dias.push(diaMenos(i));
     const pd = new Map(dias.map((d) => [d, { f: 0, l: 0 }]));
@@ -1939,9 +1968,11 @@ dash.calc('hoje', {
     const hs = []; for (let i = 7; i <= 22; i++) hs.push(i);
     const ph = new Map(hs.map((x) => [x, 0]));
     for (const x of sel) { const hr = Number(hm(x.em).slice(0, 2)); if (ph.has(hr)) ph.set(hr, ph.get(hr) + num(x.liquido)); }
-    const mh = Math.max(1, ...ph.values()), agoraH = Number(hm(Date.now()).slice(0, 2));
-    $('ljHoraSub').textContent = per === 1 ? 'Hoje, por hora' : 'Soma de ' + per + ' dias, por hora';
-    $('ljHoras').innerHTML = '<div class="lj-bars" style="height:120px">' + hs.map((x) => '<div class="' + (per === 1 && x === agoraH ? 'h' : '') + '" data-t="' + x + 'h: ' + brl0(ph.get(x)) + '"><i class="l" style="height:' + (ph.get(x) / mh * 100) + '%;border-radius:3px 3px 0 0;background:var(--fc-blue)"></i></div>').join('') + '</div><div class="lj-ax"><span>7h</span><span>12h</span><span>17h</span><span>22h</span></div>';
+    let agoraH = Number(hm(Date.now()).slice(0, 2));
+    $('ljHoraSub').textContent = P.hoje ? 'Hoje, por hora' : 'Média por dia em ' + ndias + (ndias === 1 ? ' dia' : ' dias') + ', por hora';
+    if (!P.hoje) for (const k of ph.keys()) ph.set(k, ph.get(k) / ndias);
+    const mh = Math.max(1, ...ph.values());
+    $('ljHoras').innerHTML = '<div class="lj-bars" style="height:120px">' + hs.map((x) => '<div class="' + (P.hoje && x === agoraH ? 'h' : '') + '" data-t="' + x + 'h: ' + brl0(ph.get(x)) + '"><i class="l" style="height:' + (ph.get(x) / mh * 100) + '%;border-radius:3px 3px 0 0;background:var(--fc-blue)"></i></div>').join('') + '</div><div class="lj-ax"><span>7h</span><span>12h</span><span>17h</span><span>22h</span></div>';
     // formas de pagamento
     const pl = agrupa(sel, 'plano');
     $('ljPlanos').innerHTML = pl.length ? '<div class="lj-share">' + pl.map((g) => '<div><p><span>' + esc(g.k) + '</span><b>' + brlL(g.fat) + ' · ' + pct(r.fat ? g.fat / r.fat : 0) + '</b></p><u><i style="width:' + (r.fat ? g.fat / r.fat * 100 : 0) + '%"></i></u></div>').join('') + '</div>' : '<p class="sub">Sem vendas no período.</p>';
@@ -1950,7 +1981,7 @@ dash.calc('hoje', {
     $('ljProd').innerHTML = pr.length ? '<table class="lj-t"><tr><th>Produto</th><th>Qtd</th><th>Faturou</th><th>Margem</th></tr>' + pr.map((g) => { const m = g.fat ? (g.fat - g.custo) / g.fat : 0; return '<tr><td title="' + esc(g.k) + '">' + esc(g.k) + '</td><td>' + Math.round(g.qtd) + '</td><td>' + brlL(g.fat) + '</td><td class="' + (m < 0.1 ? 'ruim' : m >= 0.35 ? 'bom' : '') + '">' + pct(m) + '</td></tr>'; }).join('') + '</table>' : '<p class="sub">Sem vendas no período.</p>';
     // vendedores
     const ve = agrupa(sel, 'vendedor');
-    $('ljVend').innerHTML = ve.length ? '<table class="lj-t"><tr><th>Vendedor</th><th>Vendas</th><th>Faturou</th><th>Ticket</th><th>Desc.</th></tr>' + ve.map((g) => '<tr><td>' + esc(String(g.k).split(' ').slice(0, 2).join(' ')) + '</td><td>' + g.vendas.size + '</td><td>' + brl0(g.fat) + '</td><td>' + brl0(g.vendas.size ? g.fat / g.vendas.size : 0) + '</td><td class="' + (g.bruto && g.desc / g.bruto > 0.15 ? 'ruim' : '') + '">' + pct(g.bruto ? g.desc / g.bruto : 0) + '</td></tr>').join('') + '</table>' : '<p class="sub">Sem vendas no período.</p>';
+    $('ljVend').innerHTML = ve.length ? '<table class="lj-t"><tr><th>Vendedor</th><th>Vendas</th><th>Faturou</th><th>Ticket</th><th title="Abaixo do preço cheio (PMC)">Desc.*</th></tr>' + ve.map((g) => '<tr><td>' + esc(String(g.k).split(' ').slice(0, 2).join(' ')) + '</td><td>' + g.vendas.size + '</td><td>' + brl0(g.fat) + '</td><td>' + brl0(g.vendas.size ? g.fat / g.vendas.size : 0) + '</td><td class="' + (g.bruto && g.desc / g.bruto > 0.15 ? 'ruim' : '') + '">' + pct(g.bruto ? g.desc / g.bruto : 0) + '</td></tr>').join('') + '</table>' : '<p class="sub">Sem vendas no período.</p>';
     // grupos
     const gr = agrupa(sel, 'grupo');
     $('ljGrupo').innerHTML = gr.length ? '<table class="lj-t"><tr><th>Categoria</th><th>Faturou</th><th>Lucro</th><th>Margem</th></tr>' + gr.map((g) => { const m = g.fat ? (g.fat - g.custo) / g.fat : 0; return '<tr><td>' + esc(g.k) + '</td><td>' + brl0(g.fat) + '</td><td>' + brl0(g.fat - g.custo) + '</td><td class="' + (m < 0.1 ? 'ruim' : m >= 0.35 ? 'bom' : '') + '">' + pct(m) + '</td></tr>'; }).join('') + '</table>' : '<p class="sub">Sem vendas no período.</p>';
@@ -1969,9 +2000,29 @@ dash.calc('hoje', {
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest && ev.target.closest('[data-lp]'); if (!b) return;
     document.querySelectorAll('[data-lp]').forEach((x) => x.classList.toggle('on', x === b));
-    L.per = Number(b.dataset.lp); desenharLoja();
+    const m = b.dataset.lp;
+    $('ljDatas').classList.toggle('hide', m !== 'custom');
+    if (m === 'custom') { if (!$('ljDe').value) { $('ljDe').value = diaMenos(13); $('ljAte').value = hoje(); } $('ljDe').max = $('ljAte').max = hoje(); return; }
+    L.modo = m; garantirDados(periodoL());
   });
 
+
+
+  // busca mais histórico se o período escolhido for antes do que já está carregado
+  function garantirDados(P) {
+    const precisa = P.cIni && P.cIni < P.ini ? P.cIni : P.ini;
+    const atual = L.desde || diaMenos(62);
+    if (precisa < atual) { L.desde = precisa < diaMenos(400) ? diaMenos(400) : precisa; $('ljPerTxt').textContent = 'Buscando vendas desde ' + ddmm(L.desde) + '…'; carregarLoja(); }
+    else desenharLoja();
+  }
+  document.addEventListener('click', (ev) => {
+    if (!(ev.target.closest && ev.target.closest('#ljAplicar'))) return;
+    let de = $('ljDe').value, ate = $('ljAte').value;
+    if (!de || !ate) return;
+    if (de > ate) [de, ate] = [ate, de];
+    if (ate > hoje()) ate = hoje();
+    L.modo = 'custom'; L.de = de; L.ate = ate; garantirDados(periodoL());
+  });
 
   // ---- Loja física: blocos extras ----
   async function carregarEstoque() {
@@ -1983,9 +2034,8 @@ dash.calc('hoje', {
     return out;
   }
   function desenharLojaExtra() {
-    const I = L.itens, h = hoje(), per = L.per;
-    const ini = per === 1 ? h : diaMenos(per - 1);
-    const sel = I.filter((x) => x.dia >= ini), d30 = I.filter((x) => x.dia >= diaMenos(29));
+    const I = L.itens, h = hoje(), P = periodoL();
+    const sel = I.filter((x) => x.dia >= P.ini && x.dia <= P.fim), d30 = I.filter((x) => x.dia >= diaMenos(29));
     // mês
     const mes = h.slice(0, 7), diaN = Number(h.slice(8)), dt = new Date(h + 'T12:00:00Z');
     const diasMes = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)).getUTCDate();
