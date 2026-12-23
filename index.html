@@ -425,7 +425,7 @@ body.modo-ent .fc-troca{display:none}
       <span class="fc-mark"><svg width="16" height="15" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 2.5 11.5A5.6 5.6 0 0 1 12 3.7a5.6 5.6 0 0 1 9.5 7.8Z" fill="#fff"></path></svg></span>
       <div class="fc-word">farmacom<span>Loja física</span></div>
     </div>
-    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" aria-hidden="true"></span><span id="ljLive">Carregando…</span></div><button class="fc-troca" type="button" data-trocar="1">⇄ Trocar painel</button></div>
+    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" aria-hidden="true"></span><span id="ljLive">Carregando…</span></div><button class="fc-troca" type="button" data-som="1" id="ljSom" title="Som de venda do site">🔔</button><button class="fc-troca" type="button" data-trocar="1">⇄ Trocar painel</button></div>
   </header>
   <div class="fc-wrap">
     <div class="fc-hello"><div class="fc-eyebrow">Balcão · dados do Inova</div></div>
@@ -1873,6 +1873,8 @@ dash.calc('hoje', {
     });
   }
   document.addEventListener('click', (ev) => {
+    const sb2 = ev.target.closest && ev.target.closest('[data-som]');
+    if (sb2) { SOM.ligado = !SOM.ligado; try { localStorage.setItem('farmacom_som', SOM.ligado ? 'on' : 'off'); } catch (_) {} sb2.textContent = SOM.ligado ? '🔔' : '🔕'; if (SOM.ligado) kaching(); return; }
     const t = ev.target.closest && ev.target.closest('[data-painel],[data-trocar]'); if (!t) return;
     if (t.dataset.trocar) { numerosEscolha(); return mostrar('escolha'); }
     mostrar(t.dataset.painel);
@@ -2122,6 +2124,56 @@ dash.calc('hoje', {
     $('ljSecao').innerHTML = '<div class="lj-share">' + ss.map(([k, v]) => '<div><p><span>' + esc(k) + '</span><b>' + brl0(v) + ' · ' + pct(vCusto ? v / vCusto : 0) + '</b></p><u><i style="width:' + (vCusto ? v / vCusto * 100 : 0) + '%;background:var(--fc-yel)"></i></u></div>').join('') + '</div>';
   }
 
+
+  // ---- Som de venda no navegador ("ka-ching") ----
+  const SOM = { ctx: null, ligado: true, pagos: new Set(), ativo: false };
+  try { SOM.ligado = localStorage.getItem('farmacom_som') !== 'off'; } catch (_) {}
+  function audio() {
+    if (!SOM.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; SOM.ctx = new AC(); }
+    if (SOM.ctx.state === 'suspended') SOM.ctx.resume();
+    return SOM.ctx;
+  }
+  // o navegador só libera som depois de um toque/clique na página
+  ['pointerdown', 'keydown', 'touchstart'].forEach((t) => document.addEventListener(t, () => { if (SOM.ligado) audio(); }, { passive: true }));
+  function kaching() {
+    const c = audio(); if (!c) return;
+    const t = c.currentTime + 0.02, saida = c.createGain(); saida.gain.value = 0.55; saida.connect(c.destination);
+    // "ka": estalo da gaveta (ruído curto filtrado)
+    const n = Math.floor(c.sampleRate * 0.06), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    const ruido = c.createBufferSource(); ruido.buffer = buf;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 0.9;
+    const gr = c.createGain(); gr.gain.value = 0.9; ruido.connect(bp).connect(gr).connect(saida); ruido.start(t);
+    // "ching": sino metálico (parciais com decaimento)
+    const t2 = t + 0.09;
+    [[1567.98, 0.32, 1.3], [2093, 0.26, 1.1], [2637, 0.2, 0.9], [3136, 0.14, 0.7], [4186, 0.08, 0.5], [5274, 0.05, 0.35]].forEach(([f, a, dur], i) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = f * (1 + (i % 2 ? 0.003 : -0.002));
+      g.gain.setValueAtTime(0.0001, t2); g.gain.exponentialRampToValueAtTime(a, t2 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t2 + dur);
+      o.connect(g).connect(saida); o.start(t2); o.stop(t2 + dur + 0.05);
+    });
+    // segundo toque mais fraco (moedas)
+    const t3 = t2 + 0.16;
+    [[2349.3, 0.12, 0.6], [3520, 0.07, 0.45]].forEach(([f, a, dur]) => {
+      const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t3); g.gain.exponentialRampToValueAtTime(a, t3 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t3 + dur);
+      o.connect(g).connect(saida); o.start(t3); o.stop(t3 + dur + 0.05);
+    });
+  }
+  async function iniciarSomVendas() {
+    if (SOM.ativo || MODO !== 'dono') return; SOM.ativo = true;
+    const bs = $('ljSom'); if (bs) bs.textContent = SOM.ligado ? '🔔' : '🔕';
+    const h0 = new Date(Date.parse(hoje() + 'T00:00:00Z') + OFF - 864e5).toISOString();
+    const { data } = await sb.from('pedidos').select('id').eq('pago', true).gte('criado', h0);
+    for (const p of data || []) SOM.pagos.add(String(p.id));
+    sb.channel('som-vendas').on('postgres_changes', { event: '*', schema: 'public', table: 'pedidos' }, (ev) => {
+      const n = ev.new || {}; if (!n.id || !n.pago) return;
+      const k = String(n.id); if (SOM.pagos.has(k)) return;
+      SOM.pagos.add(k);
+      if (SOM.ligado && Date.now() - Date.parse(n.criado || 0) < 6 * 3600e3) kaching();
+    }).subscribe();
+  }
+
   // ---- menu ----
   $('fcMenu').addEventListener('click', async () => {
     if (MODO === 'entregador') {
@@ -2146,12 +2198,15 @@ dash.calc('hoje', {
       '<div class="st">Avisos neste aparelho <b class="' + (st === 'ligado' ? 'ok' : 'wa') + '">' + st + '</b></div>' +
       (st === 'desligado' ? '<button class="prim" data-a="push">Ativar avisos de venda</button>' : '') +
       (IOS && !STANDALONE ? '<p style="margin-top:12px">No iPhone: Compartilhar → Adicionar à Tela de Início, depois abra pelo ícone para ativar os avisos.</p>' : '') +
+      '<button data-a="som">' + (SOM.ligado ? '🔔 Som de venda no navegador: ligado' : '🔕 Som de venda no navegador: desligado') + '</button><button data-a="testar">▶ Testar o som de venda</button>' +
       '<button data-a="atualizar">Atualizar agora</button><button data-a="sair" style="color:#FF3B47">Sair da conta</button><button data-a="fechar">Fechar</button></div>';
     document.body.append(m);
     sb.auth.getUser().then(({ data }) => { const el = m.querySelector('#mConta'); if (el) el.textContent = data?.user?.email ? 'Conectado como ' + data.user.email : ''; });
     m.addEventListener('click', async (ev) => {
       const a = ev.target.dataset.a; if (ev.target === m || a === 'fechar') return m.remove();
       if (a === 'push') { const r = await avisos(true); ev.target.textContent = r === 'ligado' ? 'Avisos ativados ✓' : 'Avisos: ' + r; }
+      if (a === 'som') { SOM.ligado = !SOM.ligado; try { localStorage.setItem('farmacom_som', SOM.ligado ? 'on' : 'off'); } catch (_) {} ev.target.textContent = SOM.ligado ? '🔔 Som de venda no navegador: ligado' : '🔕 Som de venda no navegador: desligado'; if (SOM.ligado) kaching(); }
+      if (a === 'testar') kaching();
       if (a === 'atualizar') { m.remove(); carregar(); }
       if (a === 'sair') { await sb.auth.signOut(); location.reload(); }
     });
@@ -2170,6 +2225,7 @@ dash.calc('hoje', {
     const { data: pf, error: epf } = await sb.from('perfis').select('papel').maybeSingle();
     MODO = !epf && pf?.papel !== 'dono' ? 'entregador' : 'dono';
     if (MODO === 'entregador') { $('app').classList.remove('hide'); return iniciarEntregador(); }
+    iniciarSomVendas().catch((e) => console.error('som', e));
     let ant = null; try { ant = sessionStorage.getItem('farmacom_painel'); } catch (_) {}
     if (location.hash && location.hash !== '#') ant = 'ecom';
     if (ant === 'ecom' || ant === 'loja') return mostrar(ant);
