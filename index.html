@@ -421,7 +421,7 @@ body.modo-ent .fc-troca{display:none}
   <p>Você pode trocar a qualquer momento pelo botão no topo.</p>
   <div class="es-grid">
     <button class="es-c ecom" type="button" data-painel="ecom"><span class="es-ic">🛒</span><b>E-commerce</b><span>Loja virtual: vendas do site, lucro, anúncios, Instagram, carrinhos, pedidos e entregas.</span><span class="es-n" id="esEcom">Hoje no site<strong>…</strong></span></button>
-    <button class="es-c loja" type="button" data-painel="loja"><span class="es-ic">🏪</span><b>Loja física (Inova)</b><span>Vendas do balcão: faturamento, lucro, produtos, formas de pagamento, vendedores e reposição.</span><span class="es-n" id="esLoja">Hoje no balcão<strong>…</strong></span></button>
+    <button class="es-c loja" type="button" data-painel="loja"><span class="es-ic">🏪</span><b>Inova · total da loja</b><span>Todas as vendas: balcão, entregas e site. Faturamento, lucro, produtos, formas de pagamento, vendedores e reposição.</span><span class="es-n" id="esLoja">Hoje, todas as vendas<strong>…</strong></span></button>
   </div>
 </section>
 <div id="lojaApp" class="hide">
@@ -434,13 +434,15 @@ body.modo-ent .fc-troca{display:none}
     <div class="fc-right"><div class="fc-live"><span class="fc-pulse" aria-hidden="true"></span><span id="ljLive">Carregando…</span></div><button class="fc-troca" type="button" data-som="1" id="ljSom" title="Som de venda do site">🔔</button><button class="fc-troca" type="button" data-trocar="1">⇄ Trocar painel</button></div>
   </header>
   <div class="fc-wrap">
-    <div class="fc-hello"><div class="fc-eyebrow">Balcão · dados do Inova</div></div>
+    <div class="fc-hello"><div class="fc-eyebrow" id="ljEye">Todas as vendas · balcão, entregas e site (dados do Inova)</div></div>
     <div class="lj-per" id="ljPer"><button class="pd-chip on" data-lp="hoje">Hoje</button><button class="pd-chip" data-lp="7">7 dias</button><button class="pd-chip" data-lp="30">30 dias</button><button class="pd-chip" data-lp="mes">Mês atual</button><button class="pd-chip" data-lp="mesant">Mês passado</button><button class="pd-chip" data-lp="custom">📅 Escolher datas</button></div>
     <div class="lj-datas hide" id="ljDatas"><label>De <input type="date" id="ljDe"></label><label>Até <input type="date" id="ljAte"></label><button class="pd-chip on" type="button" id="ljAplicar">Aplicar</button></div>
     <div class="fc-eyebrow" id="ljPerTxt" style="margin-top:2px"></div>
+    <div class="lj-per" id="ljCanF" style="margin-top:6px"><button class="pd-chip on" data-lc="todos">Todos os canais</button><button class="pd-chip" data-lc="balcao">Balcão</button><button class="pd-chip" data-lc="entrega">Entregas do balcão</button><button class="pd-chip" data-lc="site">Site</button></div>
     <div class="lj-kpis" id="ljKpis"></div>
+    <div class="fc-card"><h2>Vendas por canal</h2><p class="sub" id="ljCanSub">No período escolhido</p><div id="ljCan"></div></div>
     <div class="fc-card"><h2>Este mês</h2><p class="sub" id="ljMesSub">Faturamento, projeção e comparação com o mês passado</p><div id="ljMes"></div></div>
-    <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias no balcão</p><div id="ljDias"></div></div>
+    <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias</p><div id="ljDias"></div></div>
     <div class="lj-sec">Clientes e cesta</div>
     <div class="lj-g2">
       <div class="fc-card"><h2>Clientes</h2><p class="sub">No período escolhido · cadastro no Inova</p><div id="ljCli"></div></div>
@@ -2021,9 +2023,9 @@ dash.calc('hoje', {
       $('esEcom').innerHTML = 'Hoje no site<strong>' + brlL(t) + '</strong>' + pg.length + (pg.length === 1 ? ' venda paga' : ' vendas pagas');
     });
     sb.from('balcao_itens').select('venda,liquido,online').eq('dia', h).limit(5000).then(({ data, error }) => {
-      if (error) { $('esLoja').innerHTML = 'Hoje no balcão<strong>—</strong>'; return; }
-      const l = (data || []).filter((x) => !x.online), v = new Set(l.map((x) => x.venda)).size;
-      $('esLoja').innerHTML = 'Hoje no balcão<strong>' + brlL(l.reduce((a, x) => a + num(x.liquido), 0)) + '</strong>' + v + (v === 1 ? ' venda' : ' vendas');
+      if (error) { $('esLoja').innerHTML = 'Hoje, todas as vendas<strong>—</strong>'; return; }
+      const l = data || [], v = new Set(l.map((x) => x.venda)).size, vs = new Set(l.filter((x) => x.online).map((x) => x.venda)).size;
+      $('esLoja').innerHTML = 'Hoje, todas as vendas<strong>' + brlL(l.reduce((a, x) => a + num(x.liquido), 0)) + '</strong>' + v + (v === 1 ? ' venda' : ' vendas') + (vs ? ' · ' + vs + ' do site' : '');
     });
   }
   document.addEventListener('click', (ev) => {
@@ -2038,7 +2040,7 @@ dash.calc('hoje', {
   const brlL = (v) => 'R$ ' + num(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const brl0 = (v) => 'R$ ' + Math.round(num(v)).toLocaleString('pt-BR');
   const pct = (v) => (num(v) * 100).toFixed(1).replace('.', ',') + '%';
-  const L = { itens: [], modo: 'hoje', de: null, ate: null, desde: null, carregando: false };
+  const L = { canal: 'todos', todos: [], itens: [], modo: 'hoje', de: null, ate: null, desde: null, carregando: false };
   const nomeMes = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const ddmm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
   const somaDia = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -2070,7 +2072,11 @@ dash.calc('hoje', {
         if (error) throw error;
         todos.push(...data); if (data.length < 1000) break;
       }
-      L.itens = todos.filter((x) => !x.online);
+      // canal de cada venda: site (pedido online lançado no Inova), entrega do balcão (tem TAXA DE ENTREGA) ou balcão
+      const comTaxa = new Set(todos.filter((x) => !x.online && /TAXA\s*(DE\s*)?ENTREGA/i.test(String(x.produto || ''))).map((x) => x.venda));
+      for (const x of todos) x.canal = x.online ? 'site' : comTaxa.has(x.venda) ? 'entrega' : 'balcao';
+      L.todos = todos;
+      L.itens = L.canal === 'todos' ? todos : todos.filter((x) => x.canal === L.canal);
       if (!L.estoqueEm || Date.now() - L.estoqueEm > 10 * 60e3) { L.estoque = await carregarEstoque(); L.estoqueEm = Date.now(); }
       const ult = todos.reduce((m, x) => (x.em > m ? x.em : m), '');
       $('ljLive').textContent = 'Inova · ' + (ult ? 'última venda ' + hm(ult) : 'sem vendas ainda');
@@ -2095,8 +2101,24 @@ dash.calc('hoje', {
     return { fat, custo, lucro: fat - custo, margem: fat ? (fat - custo) / fat : 0, desc, bruto, vendas: vendas.size, ticket: vendas.size ? fat / vendas.size : 0, cli: vendas.size ? comCli.size / vendas.size : 0 };
   }
   const varTxt = (a, b) => { if (!b) return ''; const v = a / b - 1; return '<small class="' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '▲ ' : '▼ ') + Math.abs(v * 100).toFixed(0) + '%'; };
+  const CANAIS = { balcao: 'Balcão', entrega: 'Entrega do balcão', site: 'Site (Nuvemshop)' };
+  const CORC = { balcao: 'var(--fc-blue)', entrega: '#FFC83D', site: 'var(--fc-green)' };
+  function desenharCanais(P) {
+    const sel = (L.todos || []).filter((x) => x.dia >= P.ini && x.dia <= P.fim), r = resumoL(sel);
+    const gs = ['balcao', 'entrega', 'site'].map((k) => ({ k, ...resumoL(sel.filter((x) => x.canal === k)) }));
+    $('ljCanSub').textContent = 'Total de todas as vendas no Inova: ' + brlL(r.fat) + ' · ' + r.vendas + (r.vendas === 1 ? ' venda' : ' vendas') + ' · lucro ' + brl0(r.lucro);
+    $('ljCan').innerHTML = '<div class="lj-share">' + gs.map((g) => '<div><p><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:' + CORC[g.k] + '"></i>' + CANAIS[g.k] + '</span><b>' + brlL(g.fat) + ' · ' + pct(r.fat ? g.fat / r.fat : 0) + '</b></p><u><i style="width:' + (r.fat ? g.fat / r.fat * 100 : 0) + '%;background:' + CORC[g.k] + '"></i></u><p class="sub" style="margin:3px 0 0">' + g.vendas + (g.vendas === 1 ? ' venda' : ' vendas') + ' · ticket ' + brlL(g.ticket) + ' · margem ' + pct(g.margem) + '</p></div>').join('') + '</div>';
+    document.querySelectorAll('#ljCanF [data-lc]').forEach((b) => b.classList.toggle('on', b.dataset.lc === L.canal));
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-lc]'); if (!b) return;
+    L.canal = b.dataset.lc; L.itens = L.canal === 'todos' ? L.todos : L.todos.filter((x) => x.canal === L.canal);
+    $('ljEye').textContent = L.canal === 'todos' ? 'Todas as vendas · balcão, entregas e site (dados do Inova)' : 'Só ' + CANAIS[L.canal].toLowerCase() + ' · dados do Inova';
+    desenharLoja();
+  });
   function desenharLoja() {
     const I = L.itens, h = hoje(), P = periodoL(), ini = P.ini, fim = P.fim, ndias = nDias(ini, fim);
+    desenharCanais(P);
     const sel = I.filter((x) => x.dia >= ini && x.dia <= fim);
     $('ljPerTxt').textContent = P.txt;
     // comparação: hoje = mesmo dia da semana passada até a mesma hora; demais = período anterior de mesmo tamanho
