@@ -245,6 +245,42 @@ body.modo-ent #entregas{display:flex!important}
 .en-ola{display:none;margin:4px 2px 2px}
 body.modo-ent .en-ola{display:block}
 .en-ola h1{margin:0;font-size:24px;letter-spacing:-.5px}.en-ola p{margin:4px 0 0;color:var(--fc-muted);font-size:14px}
+/* ---- Gerenciar Meta ---- */
+.mg-lista{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.mg-c{background:var(--fc-panel2);border:1px solid var(--fc-border);border-radius:12px;padding:13px 14px}
+.mg-c.off{opacity:.72}
+.mg-top{display:flex;align-items:flex-start;gap:10px}
+.mg-nome{flex:1;min-width:0;font-weight:600;font-size:14px;line-height:1.3;word-break:break-word}
+.mg-nome small{display:block;font-weight:400;color:var(--fc-muted);font-size:12px;margin-top:2px}
+.mg-sw{position:relative;width:46px;height:26px;border-radius:13px;background:#2a303d;border:0;cursor:pointer;flex:none;transition:background .15s}
+.mg-sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.mg-sw.on{background:var(--fc-green)}.mg-sw.on i{left:23px}
+.mg-num{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.mg-num div{background:var(--fc-panel);border-radius:8px;padding:7px 8px}
+.mg-num b{display:block;font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums}.mg-num span{font-size:10.5px;color:var(--fc-muted)}
+.mg-num .bom b{color:var(--fc-green)}.mg-num .ruim b{color:var(--fc-red)}
+.mg-orc{display:flex;align-items:center;gap:6px;margin-top:10px}
+.mg-orc.bud{display:grid;grid-template-columns:1fr auto auto auto}
+.mg-orc .v{font-weight:700;font-size:15px;margin-right:auto;font-variant-numeric:tabular-nums}
+.mg-orc .v small{font-weight:400;color:var(--fc-muted);font-size:12px}
+.mg-b{border-radius:9px;padding:8px 10px;white-space:nowrap;font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--fc-border);background:var(--fc-panel);color:var(--fc-text);cursor:pointer;min-height:36px}
+.mg-b.up{color:var(--fc-green)}.mg-b.dn{color:var(--fc-red)}
+.mg-sub{margin-top:8px;padding-top:8px;border-top:1px dashed var(--fc-border)}
+.mg-sub .mg-orc{margin-top:6px}
+.mg-sub .nm{font-size:12.5px;color:var(--fc-muted);display:flex;align-items:center;gap:8px}
+.mg-log{margin-top:14px;font-size:12.5px;color:var(--fc-muted)}
+.mg-log li{padding:6px 0;border-bottom:1px solid var(--fc-grid);list-style:none}
+.mg-log ul{margin:6px 0 0;padding:0}
+.mg-log .er{color:var(--fc-red)}
+.mg-conf{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.mg-conf .box{background:#11141B;border:1px solid #212734;border-radius:18px 18px 0 0;width:100%;max-width:520px;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);color:#E8EBF2}
+.mg-conf h3{margin:0 0 6px;font-size:17px}.mg-conf p{margin:0 0 10px;color:#8B93A7;font-size:13.5px;line-height:1.45}
+.mg-conf .big{font-size:22px;font-weight:700;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+.mg-conf input{width:100%;box-sizing:border-box;background:#0A0C11;border:1px solid #212734;color:#E8EBF2;border-radius:12px;padding:13px;font-size:18px;margin-bottom:8px}
+.mg-conf .av{color:var(--fc-yel);font-size:12.5px}
+.mg-conf button{width:100%;margin-top:9px;padding:14px;border-radius:12px;border:1px solid #212734;background:none;color:#E8EBF2;font:inherit;font-weight:700;cursor:pointer}
+.mg-conf button.ok{background:var(--fc-green);border-color:var(--fc-green);color:#06281b}
+.mg-msg{margin-top:10px;font-size:13px}
 .hide{display:none!important}
 .fc-pane[hidden],[hidden]{display:none!important}
 </style>
@@ -403,6 +439,11 @@ body.modo-ent .en-ola{display:block}
   </section>
 
   <section class="fc-pane" id="anuncios" role="tabpanel" aria-label="Anúncios" hidden>
+    <div class="fc-card" id="card-gerenciar">
+      <h2><span class="fc-ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span>Gerenciar no Meta</h2>
+      <p class="sub">Pause, ative, mude o orçamento ou duplique. Muda na hora no Gerenciador de Anúncios.</p>
+      <div id="mgCorpo"><p class="sub">Carregando campanhas…</p></div>
+    </div>
     <div class="fc-card" id="card-campanhas" data-embeddable>
       <h2><span class="fc-ic b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Meta Ads por campanha</h2>
       <p class="sub">Últimos 30 dias, campanhas com investimento</p>
@@ -1407,6 +1448,120 @@ dash.calc('hoje', {
   let enRz; window.addEventListener('resize', () => { clearTimeout(enRz); enRz = setTimeout(() => { if (!$('entregas').hidden) desenharEntregas(); }, 250); });
   setInterval(() => { if (!document.hidden && !$('entregas').hidden && !E.conf) desenharEntregas(); }, 30000); // atualiza tempos e previsões
 
+
+  // ---- Gerenciar Meta (estilo UTMify) ----
+  const MG = { dados: null, carregando: false };
+  const r$ = (c) => 'R$ ' + (num(c) / 100).toFixed(2).replace('.', ',');
+  const r$v = (v) => 'R$ ' + (num(v) >= 100 ? Math.round(num(v)) : num(v).toFixed(2).replace('.', ','));
+  async function chamarMeta(corpo) {
+    const { data, error } = await sb.functions.invoke('meta', { body: corpo });
+    if (error) { let m = error.message; try { const j = await error.context.json(); m = j.erro || m; } catch (_) {} throw new Error(m); }
+    if (!data?.ok) { const e = new Error(data?.erro || 'Erro'); e.semToken = data?.sem_token; throw e; }
+    return data;
+  }
+  async function carregarMeta() {
+    if (MODO !== 'dono' || MG.carregando) return; MG.carregando = true;
+    const el = $('mgCorpo');
+    try { MG.dados = await chamarMeta({ acao: 'listar' }); desenharMeta(); }
+    catch (e) {
+      el.innerHTML = e.semToken
+        ? '<div class="en-vazio" style="text-align:left">Falta conectar o Meta. Siga o passo a passo que o Claude te mandou e cole o token em <b>Supabase → Edge Functions → Secrets → META_TOKEN</b>. Depois toque em Atualizar.</div><button class="mg-b" style="margin-top:10px" data-mg="recarregar">Atualizar</button>'
+        : '<div class="en-vazio" style="text-align:left;color:#FF3B47">Não consegui falar com o Meta: ' + esc(e.message) + '</div><button class="mg-b" style="margin-top:10px" data-mg="recarregar">Tentar de novo</button>';
+    } finally { MG.carregando = false; }
+  }
+  function numeros(c) {
+    const h = c.hoje || {}, s7 = c.sete || {};
+    const roas = s7.gasto ? s7.receita / s7.gasto : 0;
+    const cls = !s7.gasto ? '' : roas >= 4.2 ? 'bom' : roas < 2.5 ? 'ruim' : '';
+    return '<div class="mg-num"><div><b>' + r$v(h.gasto || 0) + '</b><span>Gasto hoje</span></div><div><b>' + (h.compras || 0) + (h.conversas ? ' · ' + h.conversas + '💬' : '') + '</b><span>Vendas hoje</span></div>' +
+      '<div class="' + cls + '"><b>' + (s7.gasto ? roas.toFixed(1).replace('.', ',') + '×' : '—') + '</b><span>ROAS 7 dias</span></div><div><b>' + r$v(s7.gasto || 0) + '</b><span>Gasto 7 dias</span></div></div>';
+  }
+  function linhaOrc(tipo, o) {
+    if (!o.daily_budget) return '';
+    return '<div class="mg-orc bud"><span class="v">' + r$(o.daily_budget) + ' <small>/dia</small></span>' +
+      '<button class="mg-b dn" data-mg="orc" data-t="' + tipo + '" data-id="' + o.id + '" data-f="0.8">−20%</button>' +
+      '<button class="mg-b up" data-mg="orc" data-t="' + tipo + '" data-id="' + o.id + '" data-f="1.2">+20%</button>' +
+      '<button class="mg-b" data-mg="orc" data-t="' + tipo + '" data-id="' + o.id + '" data-f="x">Valor</button></div>';
+  }
+  function desenharMeta() {
+    const d = MG.dados; if (!d) return;
+    const ativo = (x) => x.status === 'ACTIVE';
+    const cs = [...d.campanhas].sort((a, b) => (ativo(b) - ativo(a)) || ((b.sete?.gasto || 0) - (a.sete?.gasto || 0)));
+    const html = cs.map((c) => {
+      const abo = !c.daily_budget && !c.lifetime_budget;
+      const sets = (c.adsets?.data || []);
+      const sub = abo && sets.length ? '<div class="mg-sub">' + sets.map((a) => '<div style="margin-top:6px"><div class="nm"><button class="mg-sw' + (ativo(a) ? ' on' : '') + '" style="transform:scale(.8)" data-mg="sw" data-t="adset" data-id="' + a.id + '" aria-label="Ligar ou pausar conjunto"><i></i></button>' + esc(a.name) + '</div>' + linhaOrc('adset', a) + '</div>').join('') + '</div>' : '';
+      const orc = c.daily_budget ? linhaOrc('campaign', c) : c.lifetime_budget ? '<div class="mg-orc"><span class="v">' + r$(c.lifetime_budget) + ' <small>total (vitalício)</small></span></div>' : '';
+      return '<div class="mg-c' + (ativo(c) ? '' : ' off') + '"><div class="mg-top"><div class="mg-nome">' + esc(c.name) + '<small>' + (ativo(c) ? 'Ativa' : 'Pausada') + (c.effective_status && c.effective_status !== c.status ? ' · ' + esc(c.effective_status.toLowerCase().replace(/_/g, ' ')) : '') + '</small></div>' +
+        '<button class="mg-sw' + (ativo(c) ? ' on' : '') + '" data-mg="sw" data-t="campaign" data-id="' + c.id + '" aria-label="Ligar ou pausar campanha"><i></i></button></div>' +
+        numeros(c) + orc + sub +
+        '<div class="mg-orc"><button class="mg-b" data-mg="dup" data-t="campaign" data-id="' + c.id + '" style="width:100%">Duplicar campanha</button></div></div>';
+    }).join('') || '<div class="en-vazio">Nenhuma campanha ativa ou pausada.</div>';
+    const log = (d.log || []).length ? '<div class="mg-log"><b style="color:var(--fc-text)">Últimas mudanças pelo app</b><ul>' + d.log.map((l) => {
+      const o = l.acao === 'orcamento' ? r$(l.antes?.daily_budget) + ' → ' + r$(l.depois?.daily_budget) : l.acao;
+      return '<li class="' + (l.ok ? '' : 'er') + '">' + R.ddmm(dia(l.em)) + ' ' + hm(l.em) + ' · ' + esc(l.nome || '') + ' · ' + esc(o) + (l.ok ? '' : ' · erro: ' + esc(l.erro || '')) + '</li>';
+    }).join('') + '</ul></div>' : '';
+    $('mgCorpo').innerHTML = '<div class="mg-lista">' + html + '</div><div class="mg-orc"><button class="mg-b" data-mg="recarregar">Atualizar</button><span class="sub" style="margin:0">ROAS verde = acima do ponto de equilíbrio (~4,2×)</span></div>' + log;
+  }
+  function acharObj(tipo, id) {
+    for (const c of MG.dados?.campanhas || []) { if (tipo === 'campaign' && c.id === id) return c; for (const a of c.adsets?.data || []) if (a.id === id) return a; }
+    return null;
+  }
+  function confirmar({ titulo, texto, grande, input, aviso, botao, aoConfirmar }) {
+    const m = document.createElement('div'); m.className = 'mg-conf';
+    m.innerHTML = '<div class="box"><h3>' + esc(titulo) + '</h3><p>' + texto + '</p>' + (grande ? '<div class="big">' + grande + '</div>' : '') +
+      (input ? '<input id="mgIn" inputmode="decimal" placeholder="Ex.: 75,00" value="' + input + '">' : '') + (aviso ? '<p class="av">' + aviso + '</p>' : '') +
+      '<p class="mg-msg" id="mgMsg"></p><button class="ok" data-c="ok">' + esc(botao) + '</button><button data-c="x">Cancelar</button></div>';
+    document.body.append(m);
+    m.addEventListener('click', async (ev) => {
+      const c = ev.target.dataset.c; if (ev.target === m || c === 'x') return m.remove();
+      if (c !== 'ok') return;
+      ev.target.disabled = true; ev.target.textContent = 'Enviando ao Meta…';
+      try { await aoConfirmar(m.querySelector('#mgIn')?.value); m.remove(); carregarMeta(); }
+      catch (e) { m.querySelector('#mgMsg').innerHTML = '<span style="color:#FF3B47">' + esc(e.message) + '</span>'; ev.target.disabled = false; ev.target.textContent = botao; }
+    });
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-mg]'); if (!b || MODO !== 'dono') return;
+    const a = b.dataset.mg, tipo = b.dataset.t, id = b.dataset.id, o = id ? acharObj(tipo, id) : null;
+    const quem = tipo === 'adset' ? 'conjunto' : 'campanha';
+    if (a === 'recarregar') { $('mgCorpo').innerHTML = '<p class="sub">Carregando campanhas…</p>'; return carregarMeta(); }
+    if (!o) return;
+    if (a === 'sw') {
+      const ligar = o.status !== 'ACTIVE';
+      confirmar({ titulo: (ligar ? 'Ativar ' : 'Pausar ') + quem + '?', texto: esc(o.name), botao: ligar ? 'Ativar agora' : 'Pausar agora',
+        aviso: ligar ? 'Ao ativar, ela volta a gastar o orçamento no Meta.' : '',
+        aoConfirmar: () => chamarMeta({ acao: 'status', tipo, id, status: ligar ? 'ACTIVE' : 'PAUSED' }) });
+    }
+    if (a === 'orc') {
+      const atual = num(o.daily_budget);
+      const f = b.dataset.f;
+      if (f === 'x') {
+        confirmar({ titulo: 'Novo orçamento diário', texto: esc(o.name) + '<br>Hoje: ' + r$(atual) + ' por dia', input: (atual / 100).toFixed(2).replace('.', ','), botao: 'Salvar no Meta',
+          aviso: 'Aumentos acima de 20% de uma vez podem fazer o Meta voltar à fase de aprendizado.',
+          aoConfirmar: (v) => { const c = Math.round(parseFloat(String(v || '').replace(/\./g, '').replace(',', '.')) * 100); if (!c) throw new Error('Digite um valor, ex.: 75,00'); return chamarMeta({ acao: 'orcamento', tipo, id, centavos: c }); } });
+      } else {
+        const novo = Math.max(600, Math.round(atual * Number(f) / 100) * 100);
+        confirmar({ titulo: (Number(f) > 1 ? 'Aumentar' : 'Reduzir') + ' orçamento', texto: esc(o.name), grande: r$(atual) + ' → ' + r$(novo) + ' <small style="font-size:13px;color:#8B93A7">/dia</small>', botao: 'Confirmar',
+          aviso: Number(f) > 1 ? 'Dica: subir de 20 em 20% a cada 2–3 dias evita reiniciar o aprendizado.' : '',
+          aoConfirmar: () => chamarMeta({ acao: 'orcamento', tipo, id, centavos: novo }) });
+      }
+    }
+    if (a === 'dup') {
+      const m = document.createElement('div'); m.className = 'mg-conf';
+      m.innerHTML = '<div class="box"><h3>Duplicar campanha</h3><p>' + esc(o.name) + '<br>Cria uma cópia com os mesmos conjuntos e anúncios.</p><p class="mg-msg" id="mgMsg"></p><button class="ok" data-c="p">Duplicar pausada (recomendado)</button><button data-c="a">Duplicar e já ativar</button><button data-c="x">Cancelar</button></div>';
+      document.body.append(m);
+      m.addEventListener('click', async (ev) => {
+        const c = ev.target.dataset.c; if (ev.target === m || c === 'x') return m.remove();
+        if (c !== 'p' && c !== 'a') return;
+        m.querySelectorAll('button').forEach((x) => { x.disabled = true; }); ev.target.textContent = 'Duplicando no Meta…';
+        try { await chamarMeta({ acao: 'duplicar', tipo: 'campaign', id, ativar: c === 'a' }); m.remove(); carregarMeta(); }
+        catch (e) { m.querySelector('#mgMsg').innerHTML = '<span style="color:#FF3B47">' + esc(e.message) + '</span>'; m.querySelectorAll('button').forEach((x) => { x.disabled = false; }); }
+      });
+    }
+  });
+  document.querySelector('.fc-tab[data-tab="anuncios"]').addEventListener('click', () => { if (!MG.dados) carregarMeta(); });
+
   // ---- menu ----
   $('fcMenu').addEventListener('click', async () => {
     if (MODO === 'entregador') {
@@ -1455,6 +1610,7 @@ dash.calc('hoje', {
     const { data: pf, error: epf } = await sb.from('perfis').select('papel').maybeSingle();
     MODO = !epf && pf?.papel !== 'dono' ? 'entregador' : 'dono';
     if (MODO === 'entregador') return iniciarEntregador();
+    if ((location.hash || '') === '#anuncios') setTimeout(carregarMeta, 500);
     try { await carregar(); } catch (e) { console.error(e); $('fcLive').textContent = 'Erro ao carregar: ' + (e.message || e); }
     aoVivo(); setTimeout(() => avisos(false), 2000);
     setInterval(() => { if (!document.hidden) carregar(); }, 120000);
