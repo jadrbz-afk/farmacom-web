@@ -1339,7 +1339,9 @@ dash.calc('hoje', {
       if (valido(p)) { o.pagos++; o.receita += num(p.total); o[p.entrega === 'retirada' ? 'retirada' : 'entrega']++; o.taxa_entrega += num(p.frete); o.receita_produtos += num(p.produtos); o.custo += num(p.custo); o.receita_sem_custo += num(p.sem_custo); }
       vd.set(d, o);
     }
-    if (!vd.has(hoje())) vd.set(hoje(), { data: hoje(), pedidos: 0, pagos: 0, receita: 0, retirada: 0, entrega: 0, taxa_entrega: 0, receita_produtos: 0, custo: 0, receita_sem_custo: 0 });
+    // dias sem nenhum pedido também contam (senão a média diária fica inflada)
+    const dias0 = [...vd.keys()].sort(); const vazio = (d) => ({ data: d, pedidos: 0, pagos: 0, receita: 0, retirada: 0, entrega: 0, taxa_entrega: 0, receita_produtos: 0, custo: 0, receita_sem_custo: 0 });
+    for (let t = Date.parse((dias0[0] || hoje()) + 'T00:00:00Z'); t <= Date.parse(hoje() + 'T00:00:00Z'); t += 864e5) { const d = new Date(t).toISOString().slice(0, 10); if (!vd.has(d)) vd.set(d, vazio(d)); }
     const vendas = [...vd.values()].sort((a, b) => (a.data < b.data ? -1 : 1));
     // anúncios
     const meta = camp.filter((c) => c.origem === 'meta').map((c) => ({ date: c.dia, campaign: c.campanha, campaign_status: c.status || '', spend: num(c.gasto), actions_link_click: num(c.cliques), actions_offsite_conversion_fb_pixel_purchase: num(c.compras), action_values_offsite_conversion_fb_pixel_purchase: num(c.receita), actions_onsite_conversion_messaging_conversation_started_7d: num(c.conversas) }));
