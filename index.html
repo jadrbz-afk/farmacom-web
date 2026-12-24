@@ -1773,7 +1773,7 @@ dash.calc('hoje', {
   const normCid = (c) => { const x = semAcento(c).toLowerCase(); return /aragar/.test(x) ? 'Aragarças' : /pontal/.test(x) ? 'Pontal do Araguaia' : /barra do gar|^bdg$|^barra$/.test(x) || !x ? 'Barra do Garças' : 'outra'; };
   const normBai = (b) => semAcento(b).toLowerCase().replace(/[^a-z0-9 ]/g, ' ')
     .replace(/\b(jd|jdm|jard)\b/g, 'jardim').replace(/\bvl\b/g, 'vila').replace(/\b(pq|prq)\b/g, 'parque').replace(/\b(res|resid)\b/g, 'residencial')
-    .replace(/\b(st|set)\b/g, 'setor').replace(/\b(cj|conj)\b/g, 'conjunto').replace(/\b(lot|lt)\b/g, 'loteamento').replace(/\bbairro\b/g, '').replace(/\s+/g, ' ').trim();
+    .replace(/\b(st|set)\b/g, 'setor').replace(/\b(cj|conj)\b/g, 'conjunto').replace(/\b(lot|lt)\b/g, 'loteamento').replace(/\bbairro\b/g, '').replace(/\s+/g, ' ').trim().replace(/\s?\b(do garcas|bdg|bg)$/, '').replace(/^(jardim|residencial|loteamento) /, '').replace(/\s+/g, ' ').trim();
   const titulo = (s) => String(s || '').toLowerCase().replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Dos|Das|E)\b/g, (m) => m.toLowerCase());
   const kmEntre = (a, b) => Math.hypot(a.lat - b.lat, (a.lng - b.lng) * Math.cos(a.lat * Math.PI / 180)) * 111.32;
   const pctB = (v) => (v * 100).toFixed(v < 0.1 ? 1 : 0).replace('.', ',') + '%';
