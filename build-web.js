@@ -2,7 +2,7 @@
 const fs = require("fs");
 fs.rmSync("site", { recursive: true, force: true });
 fs.mkdirSync("site");
-for (const f of ["index.html", "manifest.webmanifest", "firebase-messaging-sw.js", "icon.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "d3.min.js"])
+for (const f of ["index.html", "manifest.webmanifest", "firebase-messaging-sw.js", "icon.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "icon-maskable-512.png", "d3.min.js"])
   fs.copyFileSync(f, "site/" + f);
 fs.copyFileSync("node_modules/@supabase/supabase-js/dist/umd/supabase.js", "site/supabase.js");
 // aceita o trecho do Firebase do jeito que o console mostra (const firebaseConfig = {...})
