@@ -370,21 +370,32 @@ body.modo-ent .en-ola{display:block}
 .pd-h.atual{color:var(--fc-muted);cursor:default}
 @media (max-width:620px){.pd-kp{grid-template-columns:repeat(2,1fr)}}
 /* ---- Escolha de painel + Loja física (Inova) ---- */
-#escolha{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px}
-#escolha h1{margin:14px 0 4px;font-size:26px;letter-spacing:-.5px;text-align:center}
-#escolha>p{margin:0 0 26px;color:var(--fc-muted);font-size:14.5px;text-align:center}
-.es-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;max-width:760px}
-.es-c{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:20px;padding:22px 20px;text-align:left;cursor:pointer;color:var(--fc-text);font:inherit;display:flex;flex-direction:column;gap:10px;min-height:220px;transition:transform .12s,border-color .12s}
-.es-c:hover{border-color:#3a4252;transform:translateY(-2px)}
-.es-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:30px;line-height:1}
-.es-c.ecom .es-ic{background:rgba(76,141,255,.16)}.es-c.loja .es-ic{background:rgba(52,211,153,.16)}
-.es-c b{font-size:19px;letter-spacing:-.3px}
-.es-c span{color:var(--fc-muted);font-size:13.5px;line-height:1.4}
-.es-c .es-n{margin-top:auto;font-size:13px;color:var(--fc-muted)}
-.es-c .es-n strong{display:block;font-size:22px;color:var(--fc-text);font-variant-numeric:tabular-nums}
-.es-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px}
-.es-c.bair .es-ic{background:rgba(255,200,61,.16)}
+#escolha{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;background:#07080B}
+#escolha::before{content:"";position:absolute;top:-340px;left:50%;width:1100px;height:760px;margin-left:-550px;background:radial-gradient(closest-side,rgba(255,0,0,.26),transparent);pointer-events:none}
+#escolha::after{content:"";position:absolute;bottom:-260px;left:-200px;width:700px;height:700px;background:radial-gradient(closest-side,rgba(255,229,0,.09),transparent);pointer-events:none}
+#escolha>*{position:relative;z-index:1}
+#escolha .fc-mark{box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 10px 30px -6px rgba(255,0,0,.7)}
+#escolha h1{text-wrap:balance;margin:30px 0 8px;font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-1.8px;text-align:center;color:#fff}
+#escolha>p{margin:0 0 40px;color:#8E94A1;font-size:15px;text-align:center}
+.es-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:1080px}
+.es-c{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;min-height:290px;padding:26px;border-radius:28px;text-align:left;cursor:pointer;color:#E9EBF0;font:inherit;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 30px 60px -30px rgba(0,0,0,.8);transition:transform .25s,border-color .25s,box-shadow .25s}
+.es-c::before{content:"";position:absolute;top:-120px;right:-120px;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,var(--es-cor),transparent);opacity:.22;transition:opacity .25s;pointer-events:none}
+.es-c:hover,.es-c:focus-visible{transform:translateY(-4px);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 40px 70px -30px rgba(0,0,0,.9)}
+.es-c:hover::before{opacity:.4}
+.es-c:focus-visible{outline:2px solid var(--es-cor);outline-offset:3px}
+.es-c.ecom{--es-cor:#4C8DFF}.es-c.loja{--es-cor:#34D399}.es-c.bair{--es-cor:#FFE500}
+.es-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.es-ic,.es-go{position:relative;display:grid;place-items:center;border-radius:999px;color:var(--es-cor);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -8px 16px rgba(255,255,255,.04),0 10px 24px -12px rgba(0,0,0,.8);overflow:hidden}
+.es-ic{width:54px;height:54px}.es-go{width:40px;height:40px;color:#fff;transition:transform .25s,background .25s}
+.es-ic::after,.es-go::after{content:"";position:absolute;left:12%;right:12%;top:1px;height:50%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);opacity:.55}
+.es-c:hover .es-go{transform:translateX(3px);background:linear-gradient(180deg,rgba(255,92,92,.92),rgba(214,0,0,.78));border-color:rgba(255,170,170,.55)}
+.es-c b{font-size:22px;font-weight:600;letter-spacing:-.5px;color:#fff}
+.es-c .es-d{color:#9CA2AE;font-size:14px;line-height:1.5}
+.es-c .es-n{margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#7D838F;line-height:1.5}
+.es-c .es-n strong{display:block;margin:2px 0;font-size:30px;font-weight:600;letter-spacing:-1px;color:#fff;font-variant-numeric:tabular-nums}
 @media (max-width:900px){.es-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.es-grid{grid-template-columns:minmax(0,1fr)}.es-c{min-height:0}#escolha h1{font-size:32px;letter-spacing:-1px}}
+@media (prefers-reduced-motion:reduce){.es-c,.es-go{transition:none}}
 .br-map{position:relative;touch-action:pan-y;height:520px;border-radius:14px;overflow:hidden;background:#0d1117;border:1px solid var(--fc-border);margin-top:12px;cursor:crosshair}
 .br-map .tl{position:absolute;width:256px;height:256px;filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.85) saturate(.4);user-select:none;pointer-events:none}
 .br-map svg{position:absolute;inset:0;width:100%;height:100%}
@@ -480,11 +491,11 @@ body.modo-ent .fc-troca{display:none}
   <span class="fc-mark" style="width:56px;height:56px;border-radius:16px"><svg width="32" height="25.3" viewBox="0 0 282 223" aria-hidden="true"><polygon points="0,40 70,0 132,36 132,87 70,52 47,65 47,127 132,175 132,223 0,147" fill="#fff"/><polygon points="150,37 211,0 282,42 282,149 150,223 150,173 236,125 236,67 211,53 150,87" fill="#FFE500"/></svg></span>
   <div class="wm" style="font-size:30px;margin:-6px 0 6px">farma<b>com</b></div>
   <h1 id="esOla">Qual painel você quer ver?</h1>
-  <p>Você pode trocar a qualquer momento pelo botão no topo.</p>
+  <p>Troque quando quiser pelo botão no topo.</p>
   <div class="es-grid">
-    <button class="es-c ecom" type="button" data-painel="ecom"><span class="es-ic">🛒</span><b>E-commerce</b><span>Loja virtual: vendas do site, lucro, anúncios, Instagram, carrinhos, pedidos e entregas.</span><span class="es-n" id="esEcom">Hoje no site<strong>…</strong></span></button>
-    <button class="es-c loja" type="button" data-painel="loja"><span class="es-ic">🏪</span><b>Inova · total da loja</b><span>Todas as vendas: balcão, entregas e site. Faturamento, lucro, produtos, formas de pagamento, vendedores e reposição.</span><span class="es-n" id="esLoja">Hoje, todas as vendas<strong>…</strong></span></button>
-    <button class="es-c bair" type="button" data-painel="bairros"><span class="es-ic">🗺️</span><b>Bairros</b><span>Mapa de calor das vendas por bairro, tamanho do público (IBGE), alcance e onde trabalhar.</span><span class="es-n">Site + balcão<strong>Ver mapa</strong>Censo 2022</span></button>
+    <button class="es-c ecom" type="button" data-painel="ecom"><span class="es-top"><span class="es-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-2 9H8L6 3H3M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/></svg></span><span class="es-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><b>E-commerce</b><span class="es-d">Site, anúncios, Instagram, carrinhos, pedidos e entregas.</span><span class="es-n" id="esEcom">Hoje no site<strong>…</strong></span></button>
+    <button class="es-c loja" type="button" data-painel="loja"><span class="es-top"><span class="es-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></span><span class="es-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><b>Loja inteira</b><span class="es-d">Balcão, entregas e site somados. Lucro, produtos, pagamentos e reposição.</span><span class="es-n" id="esLoja">Hoje, todas as vendas<strong>…</strong></span></button>
+    <button class="es-c bair" type="button" data-painel="bairros"><span class="es-top"><span class="es-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span><span class="es-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><b>Bairros</b><span class="es-d">Mapa de calor, público do IBGE e onde a farmácia pode crescer.</span><span class="es-n">Site + balcão<strong>Ver mapa</strong>Censo 2022</span></button>
   </div>
 </section>
 <div id="lojaApp" class="hide">
