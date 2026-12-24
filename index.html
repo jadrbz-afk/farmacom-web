@@ -1800,19 +1800,81 @@ dash.calc('hoje', {
       for (let i = 0; i < 60; i++) { const { data, error } = await sb.from('balcao_itens').select('venda,cliente_id,liquido').eq('online', false).gte('dia', desde).range(i * 1000, i * 1000 + 999); if (error) throw error; it.push(...(data || [])); if (!data || data.length < 1000) break; }
       const vend = new Map(); for (const x of it) { const v = vend.get(x.venda) || { cli: x.cliente_id, total: 0 }; v.total += num(x.liquido); if (x.cliente_id) v.cli = x.cliente_id; vend.set(x.venda, v); }
       B.balcao = [...vend.values()];
+      await carregarRefB();
       montarBairros();
       desenharBairros();
-      geocodarBairros(); // em segundo plano
+      if (B.semCasar.length) geocodarBairros(); // só o que o IBGE não resolveu
       $('brLive').textContent = 'Atualizado ' + hm(Date.now());
     } catch (e) { $('brLive').textContent = 'Erro'; $('brAviso').textContent = 'Não carregou: ' + (e.message || e); }
     finally { B.carregando = false; }
   }
 
+  // referência do IBGE (CNEFE 2022): bairro de cada endereço, centro de cada bairro, ruas e áreas do Censo
+  async function carregarRefB() {
+    if (B.ref) return;
+    const [br, sbr, ru] = await Promise.all([
+      tudo(() => sb.from('bairros_ref').select('municipio,nome,lat,lng,enderecos'), 1000),
+      tudo(() => sb.from('setor_bairro').select('cd,bairro,enderecos'), 1000),
+      tudo(() => sb.from('ruas_ref').select('municipio,rua,bairro,lat,lng,enderecos'), 1000),
+    ]);
+    const ref = new Map(); // chave normalizada → bairro (junta "JD NOVA BARRA" e "JARDIM NOVA BARRA")
+    const chaveDe = new Map(); // municipio|NOME → chave
+    for (const r of br) {
+      const k = r.municipio + '|' + normBai(r.nome); chaveDe.set(r.municipio + '|' + r.nome, k);
+      const o = ref.get(k) || { k, cidade: r.municipio, variantes: [], enderecos: 0, la: 0, lo: 0 };
+      o.variantes.push([r.nome, r.enderecos]); o.enderecos += r.enderecos; o.la += r.lat * r.enderecos; o.lo += r.lng * r.enderecos; ref.set(k, o);
+    }
+    for (const o of ref.values()) { o.lat = o.la / o.enderecos; o.lng = o.lo / o.enderecos; o.nome = titulo(o.variantes.sort((a, b) => b[1] - a[1])[0][0]); }
+    // área do Censo → parte de cada bairro (pelos endereços)
+    const porSetor = new Map();
+    for (const r of sbr) { const mun = r.cd.startsWith('5101803') ? 'Barra do Garças' : r.cd.startsWith('5106653') ? 'Pontal do Araguaia' : 'Aragarças'; const k = chaveDe.get(mun + '|' + r.bairro); if (!k) continue; const a = porSetor.get(r.cd) || []; a.push([k, r.enderecos]); porSetor.set(r.cd, a); }
+    // rua → bairros
+    const ruas = new Map();
+    for (const r of ru) { const k = chaveDe.get(r.municipio + '|' + r.bairro); if (!k) continue; const kk = r.municipio + '|' + r.rua; const a = ruas.get(kk) || []; a.push([k, r.enderecos]); ruas.set(kk, a); }
+    B.ref = ref; B.porSetor = porSetor; B.ruasRef = ruas;
+    B.ruasPorCidade = new Map(); for (const kk of ruas.keys()) { const [m, rua] = kk.split('|'); if (!B.ruasPorCidade.has(m)) B.ruasPorCidade.set(m, []); B.ruasPorCidade.get(m).push(rua); }
+  }
+  const SA = (s) => semAcento(s).toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const semTipo = (s) => SA(s).replace(/^(RUA|R|AVENIDA|AV|AVE|TRAVESSA|TV|TRAV|ALAMEDA|AL|ESTRADA|EST|RODOVIA|ROD|PRACA|PC|VIELA|BECO|QUADRA|QD)\s+/, '');
+  const bigr = (s) => { const x = ' ' + s + ' ', o = new Map(); for (let i = 0; i < x.length - 1; i++) { const g = x.slice(i, i + 2); o.set(g, (o.get(g) || 0) + 1); } return o; };
+  const dice = (a, b) => { if (a === b) return 1; const A = bigr(a), Bm = bigr(b); let c = 0, t = 0; for (const [g, n] of A) { c += Math.min(n, Bm.get(g) || 0); t += n; } for (const n of Bm.values()) t += n; return t ? 2 * c / t : 0; };
+  // acha o bairro do IBGE que corresponde ao nome digitado (e às ruas dos clientes)
+  function casarBairro(cidade, nome, ruasCli) {
+    const k = cidade + '|' + normBai(nome);
+    if (B.ref.has(k)) return { k, como: 'nome' };
+    const g = B.geo.get('alias|' + k); if (g && g.fonte && B.ref.has(g.fonte)) return { k: g.fonte, como: 'manual' };
+    const n = normBai(nome); let best = null, bs = 0;
+    for (const r of B.ref.values()) {
+      if (r.cidade !== cidade) continue;
+      const rn = r.k.split('|')[1]; let s = dice(n, rn);
+      const num = (x) => (x.match(/\b(i{1,3}|iv|v|\d+)$/) || [''])[0];
+      if (num(n) !== num(rn)) continue; // "Setor Sul I" não é "Setor Sul II"
+      const curto = n.length < rn.length ? n : rn, longo = n.length < rn.length ? rn : n, sobra = longo.replace(curto, ' ').replace(/\s+/g, ' ').trim();
+      if (curto.length > 5 && longo.includes(curto) && /^((setor|vila|residencial|loteamento|conjunto|habitacional|parque|jardim|bairro|de|do|da)\s?)+$/.test(sobra)) s = Math.max(s, 0.9);
+      else if (longo.includes(curto)) s = Math.min(s, 0.79); // "Vila Maria Gomes dos Santos" não é "Vila Maria"
+      if (s > bs) { bs = s; best = r; }
+    }
+    if (best && bs >= 0.8) return { k: best.k, como: 'parecido' };
+    // pelas ruas: em qual bairro do IBGE ficam as ruas onde esses clientes moram
+    const voto = new Map(); const lista = B.ruasPorCidade.get(cidade) || [];
+    for (const rua of ruasCli || []) {
+      const q = semTipo(rua); if (q.length < 4) continue;
+      let hit = B.ruasRef.get(cidade + '|' + q);
+      if (!hit) { const c = lista.find((x) => x.endsWith(' ' + q) || q.endsWith(' ' + x) || dice(x, q) >= 0.88); if (c) hit = B.ruasRef.get(cidade + '|' + c); }
+      if (hit) { const tot = hit.reduce((a, x) => a + x[1], 0); for (const [kb, e] of hit) voto.set(kb, (voto.get(kb) || 0) + e / tot); }
+    }
+    const v = [...voto.entries()].sort((a, b) => b[1] - a[1])[0];
+    if (v) return { k: v[0], como: 'ruas' };
+    if (best && bs >= 0.66) return { k: best.k, como: 'parecido' };
+    return null;
+  }
+
   function montarBairros() {
-    const m = new Map();
+    if (!B.ref) return;
+    const m = new Map(); // vendas por nome digitado
     const pega = (cid, bai) => {
       const c = normCid(cid), k = c + '|' + normBai(bai);
-      if (!m.has(k)) m.set(k, { k, cidade: c, nomes: new Map(), sp: 0, sr: 0, sc: 0, bv: 0, br: 0, bc: 0, bcli: new Set(), ruas: new Map() });
+      if (!m.has(k)) m.set(k, { k, cidade: c, nomes: new Map(), sp: 0, sr: 0, sc: 0, bv: 0, br: 0, bcli: new Set(), ruas: new Map() });
       const o = m.get(k); o.nomes.set(bai, (o.nomes.get(bai) || 0) + 1); return o;
     };
     let siteTot = 0, siteSem = 0, siteRec = 0, balTot = B.balcao.length, balCom = 0, balRec = 0, balRecCom = 0;
@@ -1829,35 +1891,50 @@ dash.calc('hoje', {
         const o = pega(c.cidade, titulo(c.bairro)); o.bv++; o.br += v.total; o.bcli.add(v.cli); if (c.rua) o.ruas.set(c.rua, (o.ruas.get(c.rua) || 0) + 1);
       }
     }
-    const lista = [...m.values()].filter((o) => o.cidade !== 'outra').map((o) => {
-      const nome = [...o.nomes.entries()].sort((a, b) => b[1] - a[1])[0][0];
-      const g = B.geo.get(o.k);
-      return { k: o.k, nome, cidade: o.cidade, pedidos: o.sp + o.bv, receita: o.sr + o.br, clientes: o.sc + o.bcli.size, site: o.sp, balcao: o.bv, ruas: [...o.ruas.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0]), lat: g?.lat ?? null, lng: g?.lng ?? null, fonte: g?.fonte || null, pessoas: 0, domicilios: 0, setores: [] };
-    });
-    // população: cada área do Censo vai para o bairro com venda mais perto (até 900 m, mesma cidade)
-    const urb = urbanosB();
-    const comGeo = lista.filter((b) => b.lat);
-    B.vazios = [];
-    for (const s of urb) {
-      let best = null, bd = 9;
-      for (const b of comGeo) { if (b.cidade !== s.municipio) continue; const d = kmEntre(s, b); if (d < bd) { bd = d; best = b; } }
-      s._b = best && bd <= 0.9 ? best.k : null; s._d = bd;
-      if (s._b) { best.pessoas += s.pessoas; best.domicilios += s.domicilios; best.setores.push(s); } else B.vazios.push(s);
+    // todos os bairros do IBGE, com população (área do Censo dividida pelos endereços de cada bairro)
+    const rows = new Map();
+    for (const r of B.ref.values()) rows.set(r.k, { k: r.k, nome: r.nome, cidade: r.cidade, lat: r.lat, lng: r.lng, fonte: 'ibge', enderecos: r.enderecos, pedidos: 0, receita: 0, clientes: 0, site: 0, balcao: 0, pessoas: 0, domicilios: 0, setores: [], digitados: [], ruas: [] });
+    const urb = urbanosB(), urbSet = new Set(urb.map((s) => s.cd));
+    for (const s of B.setores) {
+      const parts = B.porSetor.get(s.cd); s._b = null; if (!parts || !s.pessoas || !urbSet.has(s.cd)) continue; // só a área urbana conta como público
+      const tot = parts.reduce((a, x) => a + x[1], 0); let mx = 0;
+      for (const [k, e] of parts) { const r = rows.get(k); if (!r) continue; r.pessoas += s.pessoas * e / tot; r.domicilios += s.domicilios * e / tot; if (e > mx) { mx = e; s._b = k; } }
+      if (s._b && urbSet.has(s.cd)) rows.get(s._b).setores.push(s);
     }
+    // liga cada nome digitado ao bairro do IBGE
+    B.semCasar = [];
+    for (const o of m.values()) {
+      if (o.cidade === 'outra') continue;
+      const nome = [...o.nomes.entries()].sort((a, b) => b[1] - a[1])[0][0];
+      const ruas = [...o.ruas.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+      const c = casarBairro(o.cidade, nome, ruas);
+      const venda = { pedidos: o.sp + o.bv, receita: o.sr + o.br, clientes: o.sc + o.bcli.size, site: o.sp, balcao: o.bv };
+      let r = c && rows.get(c.k);
+      if (!r) { // sem correspondência no IBGE: usa o lugar marcado à mão ou achado no mapa, se houver
+        const g = B.geo.get(o.k);
+        r = { k: o.k, nome, cidade: o.cidade, lat: g?.lat ?? null, lng: g?.lng ?? null, fonte: g?.fonte || null, enderecos: 0, pedidos: 0, receita: 0, clientes: 0, site: 0, balcao: 0, pessoas: 0, domicilios: 0, setores: [], digitados: [], ruas };
+        rows.set(o.k, r); if (!r.lat) B.semCasar.push(r);
+      }
+      for (const f of ['pedidos', 'receita', 'clientes', 'site', 'balcao']) r[f] += venda[f];
+      r.digitados.push({ nome, como: c ? c.como : 'mapa', pedidos: venda.pedidos });
+    }
+    const lista = [...rows.values()].filter((b) => b.pedidos > 0 || (b.pessoas >= 30 && b.setores.length));
     const tot = { pedidos: lista.reduce((a, b) => a + b.pedidos, 0), receita: lista.reduce((a, b) => a + b.receita, 0), clientes: lista.reduce((a, b) => a + b.clientes, 0) };
     const popUrb = urb.reduce((a, s) => a + s.pessoas, 0), domUrb = urb.reduce((a, s) => a + s.domicilios, 0);
-    const comPop = lista.filter((b) => b.domicilios > 0);
-    const alcMedio = comPop.reduce((a, b) => a + b.clientes, 0) / Math.max(1, comPop.reduce((a, b) => a + b.domicilios, 0));
+    const comVenda = lista.filter((b) => b.pedidos > 0 && b.domicilios > 0);
+    const alcMedio = comVenda.reduce((a, b) => a + b.clientes, 0) / Math.max(1, comVenda.reduce((a, b) => a + b.domicilios, 0));
     const recCli = tot.clientes ? tot.receita / tot.clientes : 0, mes = B.dias / 30;
     for (const b of lista) {
-      b.alcance = b.domicilios ? b.clientes / b.domicilios : null;
+      b.alcance = b.domicilios >= 1 ? b.clientes / b.domicilios : null;
       b.pctVendas = tot.pedidos ? b.pedidos / tot.pedidos : 0; b.pctRec = tot.receita ? b.receita / tot.receita : 0;
       b.pctPop = popUrb ? b.pessoas / popUrb : 0; b.indice = b.pctPop ? b.pctRec / b.pctPop : null;
-      b.ticket = b.pedidos ? b.receita / b.pedidos : 0; b.porMorador = b.pessoas ? b.receita / b.pessoas / mes : null;
+      b.ticket = b.pedidos ? b.receita / b.pedidos : 0; b.porMorador = b.pessoas >= 1 ? b.receita / b.pessoas / mes : null;
       b.potCli = b.domicilios ? Math.max(0, b.domicilios * alcMedio - b.clientes) : 0; b.potRec = b.potCli * recCli / mes;
     }
-    B.lista = lista; B.tot = { ...tot, popUrb, domUrb, alcMedio, recCli, mes, siteTot, siteSem, siteRec, balTot, balCom, balRec, balRecCom,
-      popCoberta: comPop.reduce((a, b) => a + b.pessoas, 0), vazioPop: B.vazios.reduce((a, s) => a + s.pessoas, 0) };
+    B.vazios = lista.filter((b) => !b.pedidos && b.pessoas >= 30).sort((a, b) => b.pessoas - a.pessoas);
+    const casados = [...m.values()].filter((o) => o.cidade !== 'outra').length;
+    B.lista = lista; B.tot = { ...tot, popUrb, domUrb, alcMedio, recCli, mes, siteTot, siteSem, siteRec, balTot, balCom, balRec, balRecCom, nomes: casados, semCasar: B.semCasar.length,
+      popCoberta: comVenda.reduce((a, b) => a + b.pessoas, 0), vazioPop: B.vazios.reduce((a, b) => a + b.pessoas, 0) };
   }
 
   function desenharBairros() {
@@ -1865,7 +1942,7 @@ dash.calc('hoje', {
     const top5 = L.slice().sort((a, b) => b.receita - a.receita).slice(0, 5).reduce((a, b) => a + b.pctRec, 0);
     const k = (t, v, s) => '<div class="lj-k"><span>' + t + '</span><b>' + v + '</b><small>' + s + '</small></div>';
     $('brKpis').innerHTML =
-      k('Bairros com venda', intB(L.length), intB(L.filter((b) => b.lat).length) + ' no mapa · top 5 = ' + pctB(top5) + ' do faturamento') +
+      k('Bairros com venda', intB(L.filter((b) => b.pedidos).length) + ' de ' + intB(L.filter((b) => b.pessoas >= 30).length), 'top 5 = ' + pctB(top5) + ' do faturamento · ' + (T.semCasar ? intB(T.semCasar) + ' nomes sem lugar' : '100% no mapa')) +
       k('População da área', intB(T.popUrb), intB(T.domUrb) + ' domicílios urbanos (IBGE 2022)') +
       k('Público já alcançado', pctB(T.popUrb ? T.popCoberta / T.popUrb : 0), 'da população mora em bairro onde já vendemos') +
       k('Alcance médio', pctB(T.alcMedio), 'clientes ÷ domicílios nos bairros com venda') +
@@ -1877,22 +1954,17 @@ dash.calc('hoje', {
     const op = L.filter((b) => b.domicilios >= 60 && b.potRec > 1).sort((a, b) => b.potRec - a.potRec).slice(0, 8);
     $('brOport').innerHTML = op.length ? '<div class="br-l">' + op.map((b) => '<div data-bk="' + esc(b.k) + '"><span><b>' + esc(b.nome) + '</b>' + (b.cidade !== 'Barra do Garças' ? ' · ' + esc(b.cidade) : '') + '<small>' + intB(b.pessoas) + ' moradores · alcance ' + pctB(b.alcance || 0) + ' · ' + intB(b.clientes) + ' clientes</small></span><b class="p">+' + brl0(b.potRec) + '/mês<small>+' + intB(b.potCli) + ' clientes</small></b></div>').join('') + '</div>'
       : '<p class="sub">Precisa de bairros no mapa para calcular.</p>';
-    // vazios: agrupa áreas sem venda por proximidade
-    const grupos = [];
-    for (const s of B.vazios.slice().sort((a, b) => b.pessoas - a.pessoas)) {
-      const g = grupos.find((x) => x.cidade === s.municipio && kmEntre(x, s) < 0.8);
-      if (g) { g.pessoas += s.pessoas; g.dom += s.domicilios; g.n++; } else grupos.push({ lat: s.lat, lng: s.lng, cidade: s.municipio, pessoas: s.pessoas, dom: s.domicilios, n: 1 });
-    }
-    for (const g of grupos) { let p = null, d = 99; for (const b of L) if (b.lat && b.cidade === g.cidade) { const x = kmEntre(g, b); if (x < d) { d = x; p = b; } } g.perto = p ? p.nome : null; g.dist = d; }
-    $('brVazios').innerHTML = grupos.length ? '<div class="br-l">' + grupos.slice(0, 8).map((g, i) => '<div data-vz="' + i + '"><span><b>' + intB(g.pessoas) + ' moradores</b> · ' + esc(g.cidade) + '<small>' + intB(g.dom) + ' domicílios · ' + (g.perto ? 'perto de ' + esc(g.perto) + ' (' + g.dist.toFixed(1).replace('.', ',') + ' km)' : 'sem bairro conhecido perto') + '</small></span><b class="p" style="color:#FF6B6B">0 vendas</b></div>').join('') + '</div><p class="sub" style="margin-top:8px">Total: ' + intB(T.vazioPop) + ' moradores em áreas sem nenhuma venda. Toque para ver no mapa.</p>'
-      : '<p class="sub">Todas as áreas da cidade têm algum cliente perto.</p>';
+    // bairros do IBGE com gente morando e nenhuma venda no período
+    const grupos = B.vazios.map((b) => ({ ...b, n: b.setores.length }));
+    $('brVazios').innerHTML = grupos.length ? '<div class="br-l">' + grupos.slice(0, 10).map((g, i) => '<div data-vz="' + i + '"><span><b>' + esc(g.nome) + '</b>' + (g.cidade !== 'Barra do Garças' ? ' · ' + esc(g.cidade) : '') + '<small>' + intB(g.pessoas) + ' moradores · ' + intB(g.domicilios) + ' domicílios</small></span><b class="p" style="color:#FF6B6B">0 vendas<small>+' + brl0(g.potRec) + '/mês possível</small></b></div>').join('') + '</div><p class="sub" style="margin-top:8px">' + intB(grupos.length) + ' bairros e ' + intB(T.vazioPop) + ' moradores sem nenhuma venda no período. Toque para ver no mapa.</p>'
+      : '<p class="sub">Todos os bairros da cidade têm alguma venda no período.</p>';
     B.grupos = grupos;
     desenharTabB();
-    const sg = L.filter((b) => !b.lat).sort((a, b) => b.pedidos - a.pedidos);
+    const sg = B.semCasar.slice().sort((a, b) => b.pedidos - a.pedidos);
     $('brSemGeo').hidden = !sg.length;
     $('brSemGeoL').innerHTML = '<div class="br-l">' + sg.slice(0, 30).map((b) => '<div><span><b>' + esc(b.nome) + '</b> · ' + esc(b.cidade) + '<small>' + intB(b.pedidos) + ' vendas · ' + brlL(b.receita) + (/nao_achou/.test(b.fonte || '') ? ' · não achei no mapa' : ' · procurando…') + '</small></span><button type="button" data-marcar="' + esc(b.k) + '">📍 Marcar</button></div>').join('') + '</div>';
     $('brAviso').innerHTML = 'Como calculo: vendas do site pelo bairro do endereço do pedido na Nuvemshop; vendas do balcão só quando a venda tem cliente cadastrado no Inova (' + (T.balTot ? pctB(T.balCom / T.balTot) : '0%') + ' das vendas do balcão no período; o balcão guarda só ~60 dias). '
-      + 'População e domicílios: IBGE, Censo 2022, por área (setor censitário). O IBGE não divide Barra do Garças em bairros, então cada área vai para o bairro com venda mais próximo (até 900 m): é uma estimativa. '
+      + 'Bairros, centro de cada bairro e ruas: IBGE, Cadastro Nacional de Endereços (CNEFE 2022), com ' + intB([...B.ref.values()].reduce((a, r) => a + r.enderecos, 0)) + ' endereços. População e domicílios: IBGE, Censo 2022, por área do Censo, divididos entre os bairros pelos endereços de cada um. O nome digitado pelo cliente é ligado ao bairro do IBGE pelo nome (ou nome parecido) e, se não bater, pelas ruas onde os clientes moram. '
       + 'Alcance = clientes diferentes ÷ domicílios (um cliente que compra no site e no balcão conta duas vezes). Potencial = clientes a mais se o bairro tivesse o alcance médio, vezes a compra média por cliente.'
       + (B.erroSite ? ' · Site: ' + esc(B.erroSite) : '') + (B.site?.cache ? ' · Site atualizado ' + hm(B.site.cache) : '');
   }
@@ -2005,7 +2077,8 @@ dash.calc('hoje', {
       + intB(b.pedidos) + ' vendas (' + pctB(b.pctVendas) + ' do total; site ' + intB(b.site) + ', balcão ' + intB(b.balcao) + ') · ' + brlL(b.receita) + ' · ticket ' + brlL(b.ticket) + '<br>'
       + (b.domicilios ? intB(b.pessoas) + ' moradores, ' + intB(b.domicilios) + ' domicílios (' + pctB(b.pctPop) + ' da população) · ' + intB(b.clientes) + ' clientes = <b>' + pctB(b.alcance) + '</b> de alcance (média ' + pctB(B.tot.alcMedio) + ')'
         + ' · vendas ÷ população ' + (b.indice != null ? b.indice.toFixed(2).replace('.', ',') + '×' : '—') + (b.potRec ? ' · potencial <b style="color:var(--fc-green)">+' + brl0(b.potRec) + '/mês</b>' : '') : 'População: o bairro ainda não está no mapa ou não tem área do Censo perto.')
-      + (b.lat ? ' · <a href="#" data-marcar="' + esc(b.k) + '" style="color:var(--fc-blue)">corrigir lugar no mapa</a>' : '');
+      + (b.digitados && b.digitados.length ? '<br><span style="font-size:12.5px">Como os clientes escrevem: ' + b.digitados.sort((x, y) => y.pedidos - x.pedidos).slice(0, 6).map((d) => esc(d.nome) + ' (' + intB(d.pedidos) + ({ nome: '', parecido: ', nome parecido', ruas: ', pelas ruas', manual: ', marcado', mapa: '' }[d.como] || '') + ')').join(', ') + '</span>' : '')
+      + (b.fonte !== 'ibge' && b.lat ? ' · <a href="#" data-marcar="' + esc(b.k) + '" style="color:var(--fc-blue)">corrigir lugar no mapa</a>' : '');
     if (b.lat) B.centro = { lat: b.lat, lng: b.lng };
     desenharMapaB(); desenharTabB();
   }
@@ -2058,7 +2131,7 @@ dash.calc('hoje', {
     const o = t.closest('[data-bo]'); if (o) { if (B.ord === o.dataset.bo) B.desc = !B.desc; else { B.ord = o.dataset.bo; B.desc = o.dataset.bo !== 'nome'; } return desenharTabB(); }
     const zb = t.closest('[data-bz]'); if (zb) { const v = +zb.dataset.bz; if (!v) { B.zoom = 0; B.centro = null; } else B.zoom += v; return desenharMapaB(); }
     const mk = t.closest('[data-marcar]'); if (mk) { ev.preventDefault(); B.marcando = mk.dataset.marcar; $('brMapa').scrollIntoView({ behavior: 'smooth', block: 'center' }); return desenharMapaB(); }
-    const vz = t.closest('[data-vz]'); if (vz) { const g = B.grupos[+vz.dataset.vz]; B.vzSel = g; B.sel = null; B.centro = { lat: g.lat, lng: g.lng }; B.zoom = Math.max(B.zoom, 1); $('brInfo').innerHTML = '<b>' + intB(g.pessoas) + ' moradores</b> em ' + g.n + (g.n === 1 ? ' área' : ' áreas') + ' do Censo sem nenhum cliente perto · ' + esc(g.cidade) + (g.perto ? ' · bairro com venda mais perto: ' + esc(g.perto) : ''); $('brMapa').scrollIntoView({ behavior: 'smooth', block: 'center' }); return desenharMapaB(); }
+    const vz = t.closest('[data-vz]'); if (vz) { const g = B.grupos[+vz.dataset.vz]; B.vzSel = g; B.sel = null; B.centro = { lat: g.lat, lng: g.lng }; B.zoom = Math.max(B.zoom, 1); B.sel = g.k; infoBairro(g.k); $('brMapa').scrollIntoView({ behavior: 'smooth', block: 'center' }); return desenharMapaB(); }
     const mapa = t.closest('#brMapa');
     if (mapa && B.marcando) { // grava o lugar do bairro onde o dono tocou
       const r = mapa.getBoundingClientRect(), px = ev.clientX - r.left + B.ox, py = ev.clientY - r.top + B.oy, s = 256 * 2 ** B.z;
