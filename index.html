@@ -146,6 +146,33 @@ body{padding-top:env(safe-area-inset-top)}
 .fc-tabs{border-bottom:0;background:#0E1117;border:1px solid var(--fc-border);border-radius:12px;padding:4px;gap:4px;align-self:flex-start;max-width:100%}
 .fc-tab{border-bottom:0;margin:0;border-radius:9px;padding:9px 14px;min-height:40px}
 .fc-tab[aria-selected="true"]{background:linear-gradient(180deg,#1C212C,#161A23);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 4px 12px rgba(0,0,0,.3);border-bottom:0}
+.st-top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-bottom:12px}
+@media (max-width:900px){.st-top{grid-template-columns:1fr}}
+.st-agora{border-color:rgba(52,211,153,.35);background:linear-gradient(180deg,rgba(52,211,153,.08),transparent 70%),var(--fc-panel)}
+.st-ag-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fc-muted);font-weight:600}
+.st-ag-h small{margin-left:auto;font-weight:400;font-size:11.5px}
+.st-dot{width:9px;height:9px;border-radius:50%;background:var(--fc-green);animation:enPulso 1.6s infinite;box-shadow:0 0 0 0 rgba(52,211,153,.7)}
+.st-ag-n{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
+.st-ag-n b{font-size:54px;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:1}
+.st-ag-n span{color:var(--fc-muted);font-size:13px}
+.st-min{display:flex;align-items:flex-end;gap:2px;height:46px;margin:6px 0 8px}
+.st-min i{flex:1;background:var(--fc-green);opacity:.75;border-radius:2px 2px 0 0;min-height:2px}
+.st-ag-row{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--fc-muted)}
+.st-ag-row b{color:var(--fc-text)}
+.lj-kpis.st-kpis{grid-template-columns:repeat(4,1fr)}
+@media (max-width:760px){.lj-kpis.st-kpis{grid-template-columns:repeat(2,1fr)}}
+.st-fun{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.st-fun>div{display:grid;grid-template-columns:190px 1fr 120px;gap:10px;align-items:center;font-size:13.5px}
+.st-fun u{display:block;height:26px;border-radius:7px;background:var(--fc-panel2);overflow:hidden;text-decoration:none;position:relative}
+.st-fun u i{display:block;height:100%;background:linear-gradient(90deg,#4C8DFF,#34D399);border-radius:7px}
+.st-fun u em{position:absolute;left:10px;top:4px;font-style:normal;font-weight:700;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.st-fun small{color:var(--fc-muted);text-align:right}.st-fun small.ruim{color:#FF6B6B}
+@media (max-width:620px){.st-fun>div{grid-template-columns:96px 1fr 88px;font-size:12.5px}}
+.st-cfg ol{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.7}
+.st-cfg code{background:var(--fc-panel2);padding:2px 6px;border-radius:6px;font-size:12.5px;user-select:all}
+.st-cfg input{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:10px 12px;font:inherit;width:220px}
+.st-cfg button{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;background:#FF0000;color:#fff;cursor:pointer;margin-left:6px}
+.fc-tab[data-tab="site"]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4C8DFF;margin-right:7px;vertical-align:2px}
 .fc-tab[data-tab="hoje"]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fc-green);margin-right:7px;vertical-align:2px;box-shadow:0 0 8px rgba(52,211,153,.8)}
 .fc-lead{font-size:clamp(18px,2.4vw,24px)}
 .fc-lead b{background:linear-gradient(90deg,#fff,#C9D1E3);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -413,6 +440,7 @@ body.modo-ent .fc-troca{display:none}
 .lj-share p{display:flex;justify-content:space-between;margin:0 0 4px}
 .lj-share u{display:block;height:8px;border-radius:5px;background:var(--fc-panel2);overflow:hidden;text-decoration:none}
 .lj-share u i{display:block;height:100%;background:var(--fc-blue);border-radius:5px}
+.lj-t td.ruim{color:#FF6B6B}.lj-t td.bom{color:var(--fc-green)}
 .lj-av{font-size:12.5px;color:var(--fc-muted);margin-top:10px}
 @media (max-width:760px){.lj-kpis{grid-template-columns:repeat(2,1fr)}.lj-kpis>.lj-k:last-child:nth-child(odd){grid-column:1/-1}.lj-g2{grid-template-columns:1fr}}
 .lj-heat{display:grid;grid-template-columns:30px repeat(16,minmax(0,1fr));gap:2px;width:100%;overflow:hidden;margin-top:12px;font-size:10.5px;color:var(--fc-dim)}
@@ -596,6 +624,7 @@ body.modo-ent .fc-troca{display:none}
     <button class="fc-tab" role="tab" type="button" data-tab="hoje" aria-selected="false">Hoje</button>
     <button class="fc-tab" role="tab" type="button" data-tab="entregas" aria-selected="false">Entregador<span class="bd" id="enBadge" hidden></span></button>
     <button class="fc-tab" role="tab" type="button" data-tab="vendas" aria-selected="false">Vendas e lucro</button>
+    <button class="fc-tab" role="tab" type="button" data-tab="site" aria-selected="false">Site ao vivo</button>
     <button class="fc-tab" role="tab" type="button" data-tab="pedidos" aria-selected="false">Pedidos</button>
     <button class="fc-tab" role="tab" type="button" data-tab="anuncios" aria-selected="false">Anúncios</button>
     <button class="fc-tab" role="tab" type="button" data-tab="conteudo" aria-selected="false">Conteúdo</button>
@@ -708,6 +737,37 @@ body.modo-ent .fc-troca{display:none}
     </div>
   </section>
 
+  <section class="fc-pane" id="site" role="tabpanel" aria-label="Site ao vivo" hidden>
+    <div class="st-cfg fc-card" id="stCfg" hidden></div>
+    <div class="st-top">
+      <div class="fc-card st-agora">
+        <div class="st-ag-h"><span class="st-dot"></span><span>Agora no site</span><small id="stAgUp">—</small></div>
+        <div class="st-ag-n"><b id="stAgora">—</b><span>pessoas nos últimos 30 min</span></div>
+        <div class="st-min" id="stMin"></div>
+        <div class="st-ag-row" id="stAgRow"></div>
+      </div>
+      <div class="fc-card"><h2>Acontecendo agora</h2><p class="sub">Últimos 30 minutos</p><div id="stEvAg"></div></div>
+      <div class="fc-card"><h2>Páginas abertas agora</h2><p class="sub">Quem está olhando o quê</p><div id="stPgAg"></div></div>
+    </div>
+    <div class="lj-per" id="stPer"><button class="pd-chip" data-sd="1">Hoje</button><button class="pd-chip" data-sd="7">7 dias</button><button class="pd-chip on" data-sd="30">30 dias</button><button class="pd-chip" data-sd="90">90 dias</button></div>
+    <div class="lj-kpis st-kpis" id="stKpis"></div>
+    <div class="fc-card"><h2>Funil de compra</h2><p class="sub" id="stFunSub">De cada 100 visitas, quantas chegam a cada etapa</p><div id="stFunil"></div></div>
+    <div class="fc-card"><h2>Visitas e vendas por dia</h2><p class="sub">Barras = visitas (sessões) · linha = conversão do dia</p><div id="stDias"></div></div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>De onde vêm as visitas</h2><p class="sub">Origem / mídia · conversão = compras ÷ visitas</p><div style="overflow-x:auto"><table class="lj-t" id="stOrig"></table></div></div>
+      <div class="fc-card"><h2>Páginas de entrada</h2><p class="sub">Onde a visita começa</p><div style="overflow-x:auto"><table class="lj-t" id="stEnt"></table></div></div>
+    </div>
+    <div class="fc-card"><h2>Produtos: vistos × carrinho × comprados</h2><p class="sub">Muito visto e pouco colocado no carrinho = rever preço, foto ou descrição</p><div style="overflow-x:auto"><table class="lj-t" id="stProd"></table></div></div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Aparelhos</h2><div id="stApar"></div></div>
+      <div class="fc-card"><h2>Novos × recorrentes</h2><div id="stNovos"></div></div>
+    </div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Cidades</h2><div id="stCid"></div></div>
+      <div class="fc-card"><h2>Quando as pessoas visitam</h2><p class="sub">Visitas por dia da semana e hora</p><div id="stHoras"></div></div>
+    </div>
+    <p class="lj-av" id="stAviso"></p>
+  </section>
   <section class="fc-pane" id="pedidos" role="tabpanel" aria-label="Pedidos" hidden>
     <div class="fc-card">
       <h2><span class="fc-ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h12l2 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/><path d="M4 7h16M9 11h6"/></svg></span>Pedidos</h2>
@@ -1985,6 +2045,121 @@ dash.calc('hoje', {
       + 'Bairros, centro de cada bairro e ruas: IBGE, Cadastro Nacional de Endereços (CNEFE 2022), com ' + intB([...B.ref.values()].reduce((a, r) => a + r.enderecos, 0)) + ' endereços. População e domicílios: IBGE, Censo 2022, por área do Censo, divididos entre os bairros pelos endereços de cada um. O nome digitado pelo cliente é ligado ao bairro do IBGE pelo nome (ou nome parecido) e, se não bater, pelas ruas onde os clientes moram. '
       + 'Alcance = clientes diferentes ÷ domicílios (um cliente que compra no site e no balcão conta duas vezes). Potencial = clientes a mais se o bairro tivesse o alcance médio, vezes a compra média por cliente.'
       + (B.erroSite ? ' · Site: ' + esc(B.erroSite) : '') + (B.site?.cache ? ' · Site atualizado ' + hm(B.site.cache) : '');
+  }
+
+  // ---- Site ao vivo: Google Analytics 4 (visitas em tempo real, funil, origens, produtos) ----
+  const ST = { dias: 30, rt: null, rel: null, timer: null, erro: '', aberto: false };
+  const intS = (v) => Math.round(num(v)).toLocaleString('pt-BR');
+  const pctS = (v, d = 1) => (num(v) * 100).toFixed(d).replace('.', ',') + '%';
+  const nomeEv = { session_start: 'Entraram no site', view_item_list: 'Viram uma lista', view_item: 'Abriram um produto', search: 'Buscaram', add_to_cart: 'Puseram no carrinho', view_cart: 'Abriram o carrinho', begin_checkout: 'Começaram o checkout', add_shipping_info: 'Escolheram a entrega', add_payment_info: 'Escolheram o pagamento', purchase: 'Compraram', page_view: 'Páginas vistas', user_engagement: 'Interagiram', scroll: 'Rolaram a página', first_visit: 'Primeira visita' };
+  const ga = async (body) => { const r = await sb.functions.invoke('analytics', { body }); if (r.error) throw new Error(r.error.message); if (!r.data?.ok) throw new Error(r.data?.erro || 'falha'); return r.data; };
+
+  async function siteTempoReal() {
+    try { ST.rt = await ga({ acao: 'tempo_real' }); ST.erro = ''; desenharRT(); }
+    catch (e) { ST.erro = String(e.message || e); configSite(); }
+  }
+  async function siteRelatorio() {
+    $('stKpis').innerHTML = '<div class="lj-k"><span>Carregando…</span><b>—</b></div>';
+    try { ST.rel = await ga({ acao: 'relatorio', dias: ST.dias }); ST.erro = ''; $('stCfg').hidden = true; desenharRel(); }
+    catch (e) { ST.erro = String(e.message || e); configSite(); }
+  }
+  function iniciarSite() {
+    if (ST.aberto) return; ST.aberto = true;
+    siteTempoReal(); siteRelatorio();
+    ST.timer = setInterval(() => { if (!document.hidden && !$('site').hidden) siteTempoReal(); }, 30000);
+  }
+  // tela de configuração quando o GA4 ainda não liberou a leitura
+  async function configSite() {
+    const el = $('stCfg'); el.hidden = false;
+    let conta = {}; try { conta = await ga({ acao: 'conta' }); } catch (_) {}
+    const e = ST.erro, passo = /SEM_PROPRIEDADE/.test(e) ? 1 : /API_DESLIGADA/.test(e) ? 3 : /SEM_ACESSO/.test(e) ? 2 : 0;
+    el.innerHTML = '<h2>Ligar as visitas do site (Google Analytics 4)</h2><p class="sub">O site já envia as visitas para o GA4 (G-HBPC5M62LL). Falta liberar a leitura para o Farmacom, só uma vez:</p><ol>'
+      + '<li' + (passo === 1 ? ' style="color:#FFC83D"' : '') + '>No <b>Google Analytics</b>, entre na propriedade do site → <b>Administrador</b> → <b>Detalhes da propriedade</b> e copie o <b>ID da propriedade</b> (só números). Cole aqui: <input id="stProp" inputmode="numeric" placeholder="ex.: 456789123" value="' + esc(conta.propriedade || '') + '"><button type="button" id="stSalvar">Salvar</button></li>'
+      + '<li' + (passo === 2 ? ' style="color:#FFC83D"' : '') + '>Em <b>Administrador</b> → <b>Gerenciamento de acesso à propriedade</b> → <b>+</b> → <b>Adicionar usuários</b>, coloque o e-mail <code>' + esc(conta.email || '(carregando…)') + '</code> com a função <b>Leitor</b>, sem notificar.</li>'
+      + '<li' + (passo === 3 ? ' style="color:#FFC83D"' : '') + '>Se pedir, ative a <b>Google Analytics Data API</b> no Google Cloud (mesmo projeto desse e-mail).</li></ol>'
+      + '<p class="sub" style="margin-top:8px">Situação: ' + esc(e.replace(/^[A-Z_]+: /, '')) + '</p>';
+  }
+  document.addEventListener('click', async (ev) => {
+    const t = ev.target; if (!t.closest) return;
+    if (t.closest('.fc-tab[data-tab="site"]')) { iniciarSite(); return; }
+    if (t.id === 'stSalvar') {
+      const v = ($('stProp').value || '').replace(/\D/g, ''); if (!v) return;
+      t.textContent = 'Salvando…';
+      const { data } = await sb.from('config').select('chave').eq('chave', 'ga4').maybeSingle();
+      const r = data ? await sb.from('config').update({ valor: { propriedade: v } }).eq('chave', 'ga4') : await sb.from('config').insert({ chave: 'ga4', valor: { propriedade: v } });
+      if (r.error) { t.textContent = 'Não salvou'; return; }
+      t.textContent = 'Salvo'; ST.aberto = false; clearInterval(ST.timer); iniciarSite(); return;
+    }
+    const d = t.closest('[data-sd]'); if (d) { ST.dias = +d.dataset.sd; document.querySelectorAll('#stPer [data-sd]').forEach((x) => x.classList.toggle('on', x === d)); siteRelatorio(); }
+  });
+  if ((location.hash || '') === '#site') setTimeout(iniciarSite, 800);
+
+  const barras = (lista, campo, rotulo, cor) => { const mx = Math.max(1, ...lista.map((x) => num(x[campo]))); return '<div class="lj-share">' + lista.map((x) => '<div><p><span>' + esc(rotulo(x)) + '</span><b>' + intS(x[campo]) + '</b></p><u><i style="width:' + (num(x[campo]) / mx * 100) + '%' + (cor ? ';background:' + cor : '') + '"></i></u></div>').join('') + '</div>'; };
+  function desenharRT() {
+    const R = ST.rt; if (!R) return;
+    $('stAgora').textContent = intS(R.agora);
+    $('stAgUp').textContent = 'atualiza a cada 30 s · ' + hm(R.cache || Date.now());
+    const pm = new Map((R.porMin || []).map((x) => [+x.minutesAgo, x.activeUsers])), mx = Math.max(1, ...pm.values());
+    $('stMin').innerHTML = Array.from({ length: 30 }, (_, i) => 29 - i).map((m) => '<i title="há ' + m + ' min: ' + (pm.get(m) || 0) + '" style="height:' + ((pm.get(m) || 0) / mx * 100) + '%"></i>').join('');
+    const ap = (R.aparelhos || []).map((x) => ({ mobile: '📱 ', desktop: '💻 ', tablet: '📲 ' }[x.deviceCategory] || '') + intS(x.activeUsers)).join(' · ');
+    $('stAgRow').innerHTML = '<span><b>' + intS(R.views30) + '</b> páginas vistas</span><span>' + ap + '</span><span>' + (R.cidades || []).slice(0, 3).map((c) => esc(c.city === '(not set)' ? '?' : c.city) + ' ' + c.activeUsers).join(' · ') + '</span>';
+    const ev = new Map((R.eventos || []).map((x) => [x.eventName, x]));
+    const ordem = ['view_item', 'add_to_cart', 'begin_checkout', 'add_payment_info', 'purchase', 'search'];
+    $('stEvAg').innerHTML = '<div class="br-l">' + ordem.map((k) => '<div><span><b>' + nomeEv[k] + '</b><small>' + intS(ev.get(k)?.activeUsers || 0) + ' pessoas</small></span><b class="p"' + (k === 'purchase' && ev.get(k) ? '' : ' style="color:var(--fc-text)"') + '>' + intS(ev.get(k)?.eventCount || 0) + '</b></div>').join('') + '</div>';
+    $('stPgAg').innerHTML = (R.paginas || []).length ? barras(R.paginas, 'activeUsers', (x) => String(x.unifiedScreenName || '').replace(/\s*[-|–]\s*RC Farma.*$/i, '').slice(0, 60) || '(sem título)') : '<p class="sub">Ninguém no site agora.</p>';
+  }
+  function desenharRel() {
+    const R = ST.rel; if (!R) return; const T = R.total || {}, A = R.anterior || {};
+    // vendas reais da Nuvemshop no mesmo período (para a conversão de verdade)
+    const desde = diaMenos(ST.dias - 1), pagos = (S.pedidos || []).filter((p) => p.pago && p.status !== 'cancelled' && dia(p.criado) >= desde);
+    const pedN = pagos.length, recN = pagos.reduce((a, p) => a + num(p.total), 0), temN = ST.dias <= 30 && pedN > 0;
+    const ses = num(T.sessions), comp = num(T.ecommercePurchases);
+    const conv = ses ? (temN ? pedN : comp) / ses : 0, convA = num(A.sessions) ? num(A.ecommercePurchases) / num(A.sessions) : null;
+    const varr = (a, b) => b ? (a - b) / b : null;
+    const k = (t, v, s, d) => '<div class="lj-k"><span>' + t + '</span><b>' + v + '</b><small' + (d != null ? ' class="' + (d >= 0 ? 'up' : 'dn') + '"' : '') + '>' + s + '</small></div>';
+    const dl = (x) => x == null ? '' : (x >= 0 ? '▲ ' : '▼ ') + pctS(Math.abs(x), 0) + ' vs período anterior · ';
+    $('stKpis').innerHTML =
+      k('Visitas (sessões)', intS(ses), dl(varr(ses, num(A.sessions))) + intS(T.screenPageViews) + ' páginas', varr(ses, num(A.sessions)))
+      + k('Pessoas', intS(T.totalUsers), pctS(T.totalUsers ? T.newUsers / T.totalUsers : 0, 0) + ' novas', varr(num(T.totalUsers), num(A.totalUsers)))
+      + k('Conversão em vendas', pctS(conv, 2), (temN ? intS(pedN) + ' pedidos pagos (Nuvemshop)' : intS(comp) + ' compras (GA4)') + ' ÷ ' + intS(ses) + ' visitas')
+      + k('Receita por visita', brlL(ses ? (temN ? recN : num(T.purchaseRevenue)) / ses : 0), 'quanto vale cada visita no site')
+      + k('Ticket médio', brlL(temN ? (pedN ? recN / pedN : 0) : (comp ? num(T.purchaseRevenue) / comp : 0)), temN ? brlL(recN) + ' no período' : brlL(T.purchaseRevenue) + ' (GA4)')
+      + k('Engajamento', pctS(T.engagementRate, 0), 'visitas com interação · ' + Math.round(num(T.averageSessionDuration) / 60) + ' min ' + Math.round(num(T.averageSessionDuration) % 60) + ' s em média')
+      + k('Carrinho → compra', pctS(T.addToCarts ? comp / T.addToCarts : 0, 0), intS(T.addToCarts) + ' itens no carrinho · ' + intS(T.checkouts) + ' checkouts')
+      + k('Conversão vs antes', convA == null ? '—' : pctS(ses ? comp / ses : 0, 2), convA == null ? 'sem período anterior' : 'antes: ' + pctS(convA, 2) + ' (GA4)');
+    // funil por pessoas que fizeram cada etapa
+    const ev = new Map((R.eventos || []).map((x) => [x.eventName, x])), base = num(T.totalUsers) || num(ev.get('session_start')?.totalUsers) || 1;
+    const etapas = [['Visitaram o site', base], ['Abriram um produto', ev.get('view_item')?.totalUsers], ['Puseram no carrinho', ev.get('add_to_cart')?.totalUsers], ['Começaram o checkout', ev.get('begin_checkout')?.totalUsers], ['Escolheram o pagamento', ev.get('add_payment_info')?.totalUsers], ['Compraram', ev.get('purchase')?.totalUsers]].filter((e, i) => i === 0 || e[1] != null);
+    $('stFunil').innerHTML = '<div class="st-fun">' + etapas.map(([n, v], i) => { const p = num(v) / base, ant = i ? num(etapas[i - 1][1]) : 0, perda = i && ant ? 1 - num(v) / ant : 0; return '<div><span>' + n + '</span><u><i style="width:' + Math.max(2, p * 100) + '%"></i><em>' + intS(v) + ' · ' + pctS(p, p < 0.1 ? 1 : 0) + '</em></u><small class="' + (perda > 0.6 ? 'ruim' : '') + '">' + (i ? '−' + pctS(perda, 0) + ' na etapa' : 'base') + '</small></div>'; }).join('') + '</div>';
+    const maior = etapas.slice(1).map((e, i) => [e[0], 1 - num(e[1]) / Math.max(1, num(etapas[i][1]))]).sort((a, b) => b[1] - a[1])[0];
+    $('stFunSub').textContent = 'Pessoas que chegaram a cada etapa' + (maior ? ' · maior perda: ' + maior[0].toLowerCase() + ' (−' + pctS(maior[1], 0) + ')' : '');
+    // por dia: barras de visitas + linha de conversão
+    const pd = (R.porDia || []).map((x) => ({ d: x.date.slice(0, 4) + '-' + x.date.slice(4, 6) + '-' + x.date.slice(6, 8), s: num(x.sessions), c: num(x.ecommercePurchases) }));
+    const ped = new Map(); for (const p of pagos) ped.set(dia(p.criado), (ped.get(dia(p.criado)) || 0) + 1);
+    if (pd.length) {
+      const W = 1100, H = 250, mx = Math.max(1, ...pd.map((x) => x.s)), bw = (W - 60) / pd.length, cv = pd.map((x) => x.s ? (temN ? (ped.get(x.d) || 0) : x.c) / x.s : 0), mc = Math.max(0.001, ...cv);
+      let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto"><g>';
+      pd.forEach((x, i) => { const h = x.s / mx * (H - 50); svg += '<rect x="' + (40 + i * bw).toFixed(1) + '" y="' + (H - 25 - h).toFixed(1) + '" width="' + Math.max(1, bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="#4C8DFF" opacity=".55"><title>' + x.d.slice(8) + '/' + x.d.slice(5, 7) + ': ' + x.s + ' visitas · ' + (temN ? (ped.get(x.d) || 0) + ' pedidos' : x.c + ' compras') + '</title></rect>'; });
+      svg += '<polyline fill="none" stroke="#34D399" stroke-width="2.5" points="' + cv.map((c, i) => (40 + i * bw + bw / 2).toFixed(1) + ',' + (H - 25 - c / mc * (H - 50)).toFixed(1)).join(' ') + '"/>';
+      svg += '<text x="40" y="14" font-size="13" fill="#8A93A6">máx. ' + intS(mx) + ' visitas/dia · conversão máx. ' + pctS(mc, 1) + '</text>';
+      [0, Math.floor(pd.length / 2), pd.length - 1].forEach((i) => { svg += '<text x="' + (40 + i * bw).toFixed(1) + '" y="' + (H - 8) + '" font-size="13" fill="#8A93A6">' + pd[i].d.slice(8) + '/' + pd[i].d.slice(5, 7) + '</text>'; });
+      $('stDias').innerHTML = svg + '</g></svg>';
+    } else $('stDias').innerHTML = '<p class="sub">Sem dados no período.</p>';
+    // origens
+    $('stOrig').innerHTML = '<thead><tr><th>Origem / mídia</th><th>Visitas</th><th>Engaj.</th><th>Compras</th><th>Conversão</th><th>Receita</th></tr></thead><tbody>' + (R.origens || []).map((x) => '<tr><td>' + esc(x.sessionSourceMedium.replace('(direct) / (none)', 'Direto (digitou o endereço)').replace('(not set)', 'não identificado')) + '</td><td>' + intS(x.sessions) + '</td><td>' + pctS(x.engagementRate, 0) + '</td><td>' + intS(x.ecommercePurchases) + '</td><td class="' + (x.sessions > 20 && !x.ecommercePurchases ? 'ruim' : '') + '">' + pctS(x.sessions ? x.ecommercePurchases / x.sessions : 0, 2) + '</td><td>' + brlL(x.purchaseRevenue) + '</td></tr>').join('') + '</tbody>';
+    $('stEnt').innerHTML = '<thead><tr><th>Página</th><th>Visitas</th><th>Engaj.</th><th>Compras</th><th>Conversão</th></tr></thead><tbody>' + (R.entradas || []).map((x) => '<tr><td title="' + esc(x.landingPage) + '">' + esc((x.landingPage || '/').replace(/\?.*$/, '').slice(0, 48) || '/') + '</td><td>' + intS(x.sessions) + '</td><td>' + pctS(x.engagementRate, 0) + '</td><td>' + intS(x.ecommercePurchases) + '</td><td>' + pctS(x.sessions ? x.ecommercePurchases / x.sessions : 0, 2) + '</td></tr>').join('') + '</tbody>';
+    $('stProd').innerHTML = '<thead><tr><th>Produto</th><th>Vistos</th><th>No carrinho</th><th>Visto → carrinho</th><th>Comprados</th><th>Receita</th></tr></thead><tbody>' + (R.produtos || []).map((x) => { const t = x.itemsViewed ? x.itemsAddedToCart / x.itemsViewed : 0; return '<tr><td>' + esc(String(x.itemName).slice(0, 60)) + '</td><td>' + intS(x.itemsViewed) + '</td><td>' + intS(x.itemsAddedToCart) + '</td><td class="' + (x.itemsViewed >= 20 && t < 0.05 ? 'ruim' : t > 0.2 ? 'bom' : '') + '">' + pctS(t, 0) + '</td><td>' + intS(x.itemsPurchased) + '</td><td>' + brlL(x.itemRevenue) + '</td></tr>'; }).join('') + '</tbody>';
+    const nomeAp = { mobile: '📱 Celular', desktop: '💻 Computador', tablet: '📲 Tablet', 'smart tv': '📺 TV' };
+    $('stApar').innerHTML = barras(R.aparelhos || [], 'sessions', (x) => (nomeAp[x.deviceCategory] || x.deviceCategory) + ' · conversão ' + pctS(x.sessions ? x.ecommercePurchases / x.sessions : 0, 2));
+    $('stNovos').innerHTML = barras((R.novos || []).filter((x) => x.newVsReturning && x.newVsReturning !== '(not set)'), 'sessions', (x) => (x.newVsReturning === 'new' ? 'Novos' : 'Voltaram') + ' · ' + intS(x.ecommercePurchases) + ' compras · conversão ' + pctS(x.sessions ? x.ecommercePurchases / x.sessions : 0, 2));
+    $('stCid').innerHTML = barras((R.cidades || []).slice(0, 8), 'sessions', (x) => (x.city === '(not set)' ? 'Não identificada' : x.city) + ' · ' + intS(x.ecommercePurchases) + ' compras');
+    // calor dia x hora
+    const nomesD = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'], m = new Map(); let mh = 1;
+    for (const x of R.horas || []) { const k2 = x.dayOfWeek + '|' + (+x.hour); m.set(k2, x.sessions); mh = Math.max(mh, x.sessions); }
+    let h = '<div class="lj-heat" style="grid-template-columns:34px repeat(24,minmax(0,1fr))"><span></span>' + Array.from({ length: 24 }, (_, i) => '<span>' + (i % 3 ? '' : i) + '</span>').join('');
+    for (let d = 0; d < 7; d++) { h += '<span class="d">' + nomesD[d] + '</span>'; for (let hr = 0; hr < 24; hr++) { const v = m.get(d + '|' + hr) || 0; h += '<i title="' + nomesD[d] + ' ' + hr + 'h: ' + v + ' visitas" style="opacity:' + (v ? 0.15 + 0.85 * v / mh : 0.06) + ';background:#4C8DFF"></i>'; } }
+    $('stHoras').innerHTML = h + '</div>';
+    $('stAviso').textContent = 'Visitas, funil, origens e produtos: Google Analytics 4 do site (G-HBPC5M62LL), horário do GA4. Conversão: pedidos pagos da Nuvemshop ÷ visitas do GA4 ' + (temN ? '' : '(acima de 30 dias usa as compras do próprio GA4) ') + '· atualizado ' + hm(R.cache || Date.now()) + ' (relatório a cada 10 min, tempo real a cada 30 s).';
   }
 
   // ---- Fortaleza: raio de 4 km ----
