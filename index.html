@@ -664,7 +664,7 @@ body.modo-ent .fc-troca{display:none}
       <div class="fc-k hero" id="hoje-receita" data-embeddable><div class="l">Receita hoje <span class="fc-delta" data-draw="h-vs" data-source="hoje" data-field="vs_media" data-row="0">—</span></div><div class="v" data-draw="h-receita" data-source="hoje" data-field="receita" data-row="0">—</div><div class="s">Média diária <span data-draw="h-media" data-source="hoje" data-field="media_dia" data-row="0">—</span></div></div>
       <div class="fc-k lucro" id="hoje-lucro" data-embeddable><div class="l">Lucro bruto hoje</div><div class="v" data-draw="h-lucro" data-source="hoje" data-field="lucro" data-row="0">—</div><div class="s">Margem <span data-draw="h-margem" data-source="hoje" data-field="margem" data-row="0">—</span></div></div>
       <div class="fc-k" id="hoje-pedidos" data-embeddable><div class="l">Pedidos pagos hoje</div><div class="v" data-draw="h-pagos" data-source="hoje" data-field="pagos" data-row="0">—</div><div class="s">Ticket <span data-draw="h-ticket" data-source="hoje" data-field="ticket" data-row="0">—</span> · <span data-draw="h-ret" data-source="hoje" data-field="retirada" data-row="0">—</span> retiradas</div></div>
-      <div class="fc-k" id="hoje-ads" data-embeddable><div class="l">Anúncios hoje</div><div class="v" data-draw="h-ads" data-source="hoje" data-field="ads" data-row="0">—</div><div class="s"><span data-draw="h-cm" data-source="hoje" data-field="compras_meta" data-row="0">—</span> compras pelo pixel · ROAS <span data-draw="h-roas" data-source="hoje" data-field="roas_meta" data-row="0">—</span></div></div>
+      <div class="fc-k" id="hoje-ads" data-embeddable><div class="l">Tráfego pago hoje</div><div class="v" data-draw="h-ads" data-source="hoje" data-field="ads" data-row="0">—</div><div class="s" data-draw="h-ads-s">—</div></div>
       <div class="fc-k" id="hoje-sobra" data-embeddable><div class="l">Lucro líquido hoje</div><div class="v" data-draw="h-sobra" data-source="hoje" data-field="lucro" data-row="0">—</div><div class="s" data-draw="h-sobra-s">Depois de anúncios, imposto e taxas</div></div>
       <div class="fc-k" id="hoje-posts" data-embeddable><div class="l">Posts hoje</div><div class="v" data-draw="h-posts" data-source="hoje" data-field="posts" data-row="0">—</div><div class="s"><span data-draw="h-nao" data-source="hoje" data-field="nao_pagos" data-row="0">—</span> pedidos não pagos</div></div>
     </section>
@@ -676,7 +676,7 @@ body.modo-ent .fc-troca{display:none}
       </div>
       <div class="fc-card" id="card-ads-hoje" data-embeddable>
         <h2><span class="fc-ic y" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Campanhas com gasto hoje</h2>
-        <p class="sub">Meta Ads, desde a meia-noite</p>
+        <p class="sub">Quanto já foi gasto em cada campanha do Meta e do Google desde a meia-noite</p>
         <ul class="fc-list" data-draw="ads-hoje" data-source="meta"></ul>
       </div>
     </div>
@@ -1316,6 +1316,8 @@ dash.calc('hoje', {
     const m = meta.filter((r) => dHoje(r, 'date')), g = google.filter((r) => dHoje(r, 'date'));
     const ads_meta = m.reduce((s, r) => s + n(r.spend), 0), ads_google = g.reduce((s, r) => s + n(r.spend), 0);
     const compras_meta = m.reduce((s, r) => s + n(r.actions_offsite_conversion_fb_pixel_purchase), 0);
+    const cliques = m.reduce((s, r) => s + n(r.actions_link_click), 0) + g.reduce((s, r) => s + n(r.clicks), 0);
+    const ult = (rs) => rs.reduce((a, r) => (r.atualizado && r.atualizado > a ? r.atualizado : a), '');
     const receita_meta = m.reduce((s, r) => s + n(r.action_values_offsite_conversion_fb_pixel_purchase), 0);
     const antes = vendas.filter((r) => String(r.data) < hoje);
     const media_dia = antes.length ? antes.reduce((s, r) => s + n(r.receita), 0) / antes.length : 0;
@@ -1324,7 +1326,7 @@ dash.calc('hoje', {
       pedidos: pd.length, pagos: pg.length, nao_pagos: pd.length - pg.length, receita, lucro,
       margem: prod ? lucro / prod : 0, ticket: pg.length ? receita / pg.length : 0,
       retirada: pg.filter((r) => r.forma === 'retirada').length, entrega: pg.filter((r) => r.forma === 'entrega').length,
-      ads_meta, ads_google, ads: ads_meta + ads_google, compras_meta, receita_meta, roas_meta: ads_meta ? receita_meta / ads_meta : 0,
+      ads_meta, ads_google, ads: ads_meta + ads_google, cliques, meta_em: ult(meta), google_em: ult(google), compras_meta, receita_meta, roas_meta: ads_meta ? receita_meta / ads_meta : 0,
       posts: posts.filter((r) => dHoje(r, 'date')).length,
       media_dia, vs_media: media_dia ? (receita - media_dia) / media_dia : null,
       taxas: pg.reduce((s, r) => s + n(r.taxa), 0),
@@ -1359,6 +1361,20 @@ dash.calc('hoje', {
     const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null;
     el.textContent = row ? '− anúncios ' + R.brl2.format(Number(row.ads || 0)) + ' − ' + window.FC_IMPTXT() + ' ' + R.brl2.format(Number(row.receita || 0) * window.FC_IMPOSTO) + ' − taxas ' + R.brl2.format(Number(row.taxas || 0)) : 'Depois de anúncios, imposto e taxas';
   });
+  dash.draw('h-ads-s', (el) => { // gasto com tráfego: quanto foi para cada plataforma e quanto custou cada venda
+    const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null;
+    if (!row) { el.textContent = '—'; return; }
+    const hm = (t) => { if (!t) return ''; const x = new Date(Date.parse(t) - 4 * 3600e3); return String(x.getUTCHours()).padStart(2, '0') + ':' + String(x.getUTCMinutes()).padStart(2, '0'); };
+    const velho = (t) => !t || Date.now() - Date.parse(t) > 3 * 3600e3;
+    const cpv = row.pagos ? row.ads / row.pagos : 0;
+    el.replaceChildren();
+    const l1 = document.createElement('span'); l1.style.display = 'block';
+    l1.textContent = 'Meta ' + R.brl2.format(row.ads_meta || 0) + ' · Google ' + R.brl2.format(row.ads_google || 0);
+    const l2 = document.createElement('span'); l2.style.display = 'block';
+    l2.textContent = R.int.format(row.cliques || 0) + ' cliques · ' + (row.pagos ? 'custo por venda ' + R.brl2.format(cpv) : 'sem venda paga ainda') + ' · ' + R.int.format(row.compras_meta || 0) + ' compras no pixel';
+    el.append(l1, l2);
+    if (velho(row.meta_em)) { const l3 = document.createElement('span'); l3.style.cssText = 'display:block;color:#FFC83D'; l3.textContent = row.meta_em ? 'Meta sem atualizar desde ' + hm(row.meta_em) + ': o gasto real pode ser maior' : 'Meta ainda sem dados de hoje'; el.append(l3); }
+  });
   dash.draw('h-vs', (el) => {
     const d = dash.data('hoje'); const row = d.status === 'ok' && d.data ? d.data[0] : null; const v = row ? row.vs_media : null;
     el.classList.remove('up', 'down');
@@ -1379,16 +1395,17 @@ dash.calc('hoje', {
     const d = dash.data('meta');
     if (d.status !== 'ok') { const li = document.createElement('li'); li.className = 'fc-err'; li.textContent = d.status === 'error' ? 'Não carregou.' : 'Carregando…'; ul.replaceChildren(li); return; }
     const hoje = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);
-    const rows = d.data.filter((r) => String(r.date || '').slice(0, 10) === hoje && Number(r.spend) > 0).sort((a, b) => Number(b.spend) - Number(a.spend));
+    const g = dash.data('google'); const gg = g.status === 'ok' ? g.data.filter((r) => String(r.date || '').slice(0, 10) === hoje && Number(r.spend) > 0).map((r) => ({ ...r, _g: 1 })) : [];
+    const rows = d.data.filter((r) => String(r.date || '').slice(0, 10) === hoje && Number(r.spend) > 0).concat(gg).sort((a, b) => Number(b.spend) - Number(a.spend));
     if (!rows.length) { const li = document.createElement('li'); li.className = 'fc-err'; li.textContent = 'Nenhum gasto registrado hoje ainda.'; ul.replaceChildren(li); return; }
     const max = Number(rows[0].spend) || 1;
     ul.replaceChildren(...rows.map((r) => {
       const li = document.createElement('li'); li.className = 'fc-row';
       li.dataset.source = 'meta'; li.dataset.field = 'spend'; li.dataset.where = 'date=' + encodeURIComponent(String(r.date)) + '&campaign=' + encodeURIComponent(String(r.campaign));
-      const a = document.createElement('span'); a.className = 'n'; a.textContent = r.campaign;
+      const a = document.createElement('span'); a.className = 'n'; a.textContent = (r._g ? 'Google · ' : 'Meta · ') + r.campaign;
       const b = document.createElement('span'); b.className = 'r'; b.textContent = R.brl2.format(Number(r.spend) || 0);
-      const m = document.createElement('span'); m.className = 'm'; m.textContent = R.int.format(Number(r.actions_link_click) || 0) + ' cliques · ' + R.int.format(Number(r.actions_offsite_conversion_fb_pixel_purchase) || 0) + ' compras · ' + R.int.format(Number(r.actions_onsite_conversion_messaging_conversation_started_7d) || 0) + ' conversas';
-      const k = document.createElement('span'); k.className = 'bar'; const i = document.createElement('i'); i.style.width = Math.max(2, (Number(r.spend) / max) * 100) + '%'; i.style.background = 'var(--fc-yel)'; k.append(i);
+      const m = document.createElement('span'); m.className = 'm'; if (r._g) m.textContent = R.int.format(Number(r.clicks) || 0) + ' cliques · ' + R.int.format(Number(r.conversions) || 0) + ' conversões'; else m.textContent = R.int.format(Number(r.actions_link_click) || 0) + ' cliques · ' + R.int.format(Number(r.actions_offsite_conversion_fb_pixel_purchase) || 0) + ' compras · ' + R.int.format(Number(r.actions_onsite_conversion_messaging_conversation_started_7d) || 0) + ' conversas';
+      const k = document.createElement('span'); k.className = 'bar'; const i = document.createElement('i'); i.style.width = Math.max(2, (Number(r.spend) / max) * 100) + '%'; i.style.background = r._g ? '#4C8DFF' : 'var(--fc-yel)'; k.append(i);
       li.append(a, b, m, k); return li;
     }));
   });
@@ -1466,7 +1483,7 @@ dash.calc('hoje', {
     const ini = diaMenos(29), desde = new Date(Date.parse(ini + 'T00:00:00Z') + OFF).toISOString();
     const [pedidos, camp, igd, igp, igf, est, carr, cfg] = await Promise.all([
       tudo(() => sb.from('pedidos').select('id,numero,criado,pago,status,total,frete,produtos,custo,sem_custo,lucro,entrega,itens,metodo,parcelas,taxa').gte('criado', desde).order('criado'), 1000),
-      sb.from('ads_campanha').select('dia,origem,campanha,status,gasto,cliques,compras,receita,conversas').gte('dia', ini).limit(5000).then((r) => r.data || []),
+      sb.from('ads_campanha').select('dia,origem,campanha,status,gasto,cliques,compras,receita,conversas,atualizado').gte('dia', ini).limit(5000).then((r) => r.data || []),
       sb.from('ig_dia').select('dia,alcance,novos').gte('dia', ini).then((r) => r.data || []),
       sb.from('ig_posts').select('id,dia,tipo,legenda,alcance,views,curtidas,link').gte('dia', ini).then((r) => r.data || []),
       sb.from('ig_perfil').select('seguidores,posts').order('dia', { ascending: false }).limit(1).then((r) => r.data || []),
@@ -1492,8 +1509,8 @@ dash.calc('hoje', {
     for (let t = Date.parse((dias0[0] || hoje()) + 'T00:00:00Z'); t <= Date.parse(hoje() + 'T00:00:00Z'); t += 864e5) { const d = new Date(t).toISOString().slice(0, 10); if (!vd.has(d)) vd.set(d, vazio(d)); }
     const vendas = [...vd.values()].sort((a, b) => (a.data < b.data ? -1 : 1));
     // anúncios
-    const meta = camp.filter((c) => c.origem === 'meta').map((c) => ({ date: c.dia, campaign: c.campanha, campaign_status: c.status || '', spend: num(c.gasto), actions_link_click: num(c.cliques), actions_offsite_conversion_fb_pixel_purchase: num(c.compras), action_values_offsite_conversion_fb_pixel_purchase: num(c.receita), actions_onsite_conversion_messaging_conversation_started_7d: num(c.conversas) }));
-    const google = camp.filter((c) => c.origem === 'google').map((c) => ({ date: c.dia, campaign: c.campanha, spend: num(c.gasto), conversions: num(c.compras), conversion_value: num(c.receita) }));
+    const meta = camp.filter((c) => c.origem === 'meta').map((c) => ({ date: c.dia, campaign: c.campanha, campaign_status: c.status || '', spend: num(c.gasto), actions_link_click: num(c.cliques), actions_offsite_conversion_fb_pixel_purchase: num(c.compras), action_values_offsite_conversion_fb_pixel_purchase: num(c.receita), actions_onsite_conversion_messaging_conversation_started_7d: num(c.conversas) , atualizado: c.atualizado}));
+    const google = camp.filter((c) => c.origem === 'google').map((c) => ({ date: c.dia, campaign: c.campanha, spend: num(c.gasto), clicks: num(c.cliques), conversions: num(c.compras), conversion_value: num(c.receita), atualizado: c.atualizado }));
     // Instagram
     const tipoIG = (t) => (t === 'reels' ? 'REELS' : t === 'carrossel' ? 'CAROUSEL_ALBUM' : t === 'video' ? 'VIDEO' : 'IMAGE');
     const ig_posts = igp.filter((x) => x.tipo !== 'story').map((x) => ({ date: x.dia, media_id: x.id, media_type: tipoIG(x.tipo), media_product_type: x.tipo === 'reels' ? 'REELS' : 'FEED', media_caption: x.legenda, media_reach: num(x.alcance), media_views: num(x.views), media_like_count: num(x.curtidas), media_permalink: x.link }));
