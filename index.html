@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>(function(){try{var ls=localStorage,cap=!!window.Capacitor||location.hostname==='localhost'||location.protocol==='file:',sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone,ent=/[?&]entrar/.test(location.search),ses=Object.keys(ls).some(function(k){return /^sb-.*-auth-token$/.test(k)});if(ent||ses||sa||cap){ls.setItem('fc_app','1');return}if(!ls.getItem('fc_app'))location.replace('inicio/')}catch(e){}})();</script>
 <script>window.FC_IMPOSTO = (function () { try { var v = parseFloat(localStorage.getItem('farmacom_imposto')); return isFinite(v) && v >= 0 && v < 0.5 ? v : 0.07; } catch (_) { return 0.07; } })();
 window.FC_IMPTXT = function () { return 'Simples ' + (Math.round(window.FC_IMPOSTO * 1000) / 10).toString().replace('.', ',') + '%'; };</script>
 <meta charset="utf-8">
