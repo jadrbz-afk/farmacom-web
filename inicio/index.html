@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07080B">
-<title>Farmacom — o painel do dono de farmácia</title>
-<meta name="description" content="Gestão de tráfego, e-commerce do zero e um painel completo em tempo real para farmácias. Feito por um dono de farmácia, para outro.">
+<title>Farmacom — o digital da sua farmácia</title>
+<meta name="description" content="Implantação de e-commerce na operação, tráfego pago especializado e conteúdo automatizado para farmácias. Feito por quem tem farmácia.">
 <link rel="icon" href="../icon-192.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@ a{color:#FFE500}a:hover{color:#fff}
 @keyframes fl{from{transform:translateY(0)}to{transform:translateY(-10px)}}
 .fl{animation:fl 4s ease-in-out infinite alternate}
 @media (prefers-reduced-motion: reduce){.fl{animation:none}.gb{transition:none}}
-@media (max-width:860px){.w{padding:0 20px}.nl{display:none!important}.h1{font-size:50px!important;letter-spacing:-2px!important}.h2{font-size:34px!important}.bw{grid-column:span 1}.bg{grid-template-columns:minmax(0,1fr)!important}.big{font-size:72px!important}.hide-m{display:none!important}}
+@media (max-width:860px){.w{padding:0 20px}.nl{display:none!important}.h1{font-size:50px!important;letter-spacing:-2px!important}.h2{font-size:34px!important}.bw{grid-column:span 1}.bg{grid-template-columns:minmax(0,1fr)!important}.big{font-size:72px!important}.hide-m{display:none!important}article.gc{padding:26px!important}}
 summary::-webkit-details-marker{display:none}
 .sg::before{content:none}
 details .sg::after{content:"+";position:static;background:none;width:auto;height:auto}
@@ -38,8 +38,9 @@ details[open] .sg::after{content:"−"}
 
 <div aria-hidden="true" style="position:absolute;top:-260px;left:50%;margin-left:-640px;width:1280px;height:900px;background:radial-gradient(closest-side,rgba(255,0,0,.30),rgba(255,0,0,0));pointer-events:none"></div>
 <div aria-hidden="true" style="position:absolute;top:240px;left:-200px;width:620px;height:620px;background:radial-gradient(closest-side,rgba(255,229,0,.12),rgba(255,229,0,0));pointer-events:none"></div>
-<div aria-hidden="true" style="position:absolute;top:2300px;right:-260px;width:760px;height:760px;background:radial-gradient(closest-side,rgba(76,141,255,.14),rgba(76,141,255,0));pointer-events:none"></div>
-<div aria-hidden="true" style="position:absolute;top:4300px;left:-260px;width:820px;height:820px;background:radial-gradient(closest-side,rgba(255,0,0,.16),rgba(255,0,0,0));pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;top:2200px;right:-260px;width:760px;height:760px;background:radial-gradient(closest-side,rgba(76,141,255,.14),rgba(76,141,255,0));pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;top:3600px;left:-260px;width:820px;height:820px;background:radial-gradient(closest-side,rgba(192,132,252,.12),rgba(192,132,252,0));pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute;top:5600px;right:-260px;width:820px;height:820px;background:radial-gradient(closest-side,rgba(255,0,0,.16),rgba(255,0,0,0));pointer-events:none"></div>
 
 <!-- NAV -->
 <header style="position:sticky;top:0;z-index:10;padding:16px 0">
@@ -51,12 +52,11 @@ details[open] .sg::after{content:"−"}
 </a>
 <nav class="nl" style="display:flex;gap:30px;font-size:14.5px" aria-label="Seções">
 <a href="#servicos" style="color:#B5BAC5;text-decoration:none">Serviços</a>
-<a href="#modulos" style="color:#B5BAC5;text-decoration:none">Painel</a>
-<a href="#farmacia" style="color:#B5BAC5;text-decoration:none">Para farmácia</a>
-<a href="#como" style="color:#B5BAC5;text-decoration:none">Como funciona</a>
+<a href="#como" style="color:#B5BAC5;text-decoration:none">Como trabalhamos</a>
+<a href="#painel" style="color:#B5BAC5;text-decoration:none">Painel ao vivo</a>
 <a href="#planos" style="color:#B5BAC5;text-decoration:none">Planos</a>
 </nav>
-<span style="display:flex;gap:8px"><a href="../?entrar=1" class="gb" style="min-height:44px;padding:0 20px;font-size:14.5px">Entrar</a><a href="#demo" class="gb gr hide-m" style="min-height:44px;padding:0 20px;font-size:14.5px">Agendar demonstração</a></span>
+<span style="display:flex;gap:8px"><a href="../?entrar=1" class="gb" style="min-height:44px;padding:0 20px;font-size:14.5px">Entrar</a><a href="#demo" class="gb gr hide-m" style="min-height:44px;padding:0 20px;font-size:14.5px">Falar com a gente</a></span>
 </div>
 </div>
 </header>
@@ -65,51 +65,33 @@ details[open] .sg::after{content:"−"}
 <section id="topo" style="position:relative;padding:72px 0 0;text-align:center">
 <div class="w" style="position:relative">
 <p class="gc" style="display:inline-flex;align-items:center;gap:10px;margin:0;padding:8px 16px 8px 10px;border-radius:999px;font-size:13.5px;color:#D5D8E0"><span style="padding:3px 9px;border-radius:999px;background:#FFE500;color:#17181C;font-weight:700;font-size:12px">De dono para dono</span>Feito dentro de uma farmácia de verdade</p>
-<h1 class="h1" style="margin:30px auto 0;max-width:1060px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:96px;line-height:.98;letter-spacing:-4.5px;color:#fff">Sua farmácia inteira <span style="display:block;color:rgba(255,255,255,.42)">em um só painel.</span></h1>
-<p style="margin:28px auto 0;max-width:640px;font-size:19px;line-height:1.6;color:#AEB3BE">Gestão de tráfego, loja online montada do zero e um painel completo em tempo real. A gente faz o trabalho — e você vê cada resultado na hora, sem depender de relatório.</p>
+<h1 class="h1" style="margin:30px auto 0;max-width:1080px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:82px;line-height:.98;letter-spacing:-3.8px;color:#fff">O digital da sua farmácia, <span style="display:block;color:rgba(255,255,255,.42)">feito por quem tem farmácia.</span></h1>
+<p style="margin:28px auto 0;max-width:680px;font-size:19px;line-height:1.6;color:#AEB3BE">Implantamos a loja online dentro da sua operação, rodamos tráfego pago especializado em farmácia e fortalecemos a sua marca com conteúdo automatizado. Você acompanha cada resultado ao vivo.</p>
 <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:38px">
-<a href="#demo" class="gb gr" style="min-height:56px;padding:0 32px;font-size:16.5px">Quero ver na minha farmácia</a>
-<a href="#modulos" class="gb" style="min-height:56px;padding:0 30px;font-size:16.5px">Ver como funciona</a>
+<a href="#demo" class="gb gr" style="min-height:56px;padding:0 32px;font-size:16.5px">Quero crescer no digital</a>
+<a href="#servicos" class="gb" style="min-height:56px;padding:0 30px;font-size:16.5px">Ver os serviços</a>
 </div>
 
-<!-- mock -->
-<div style="position:relative;margin:84px auto 0;max-width:1040px;perspective:1800px" role="img" aria-label="Exemplo do painel do Farmacom com lucro do dia, vendas por canal e visitas ao vivo">
-<div class="gc" style="text-align:left;border-radius:28px;padding:22px;transform:rotateX(10deg);transform-origin:50% 0;background:linear-gradient(180deg,rgba(26,28,34,.92),rgba(14,15,19,.92))">
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:13px;color:#8E94A1">
-<span style="display:flex;gap:7px" aria-hidden="true"><i style="width:11px;height:11px;border-radius:50%;background:#3A3D45"></i><i style="width:11px;height:11px;border-radius:50%;background:#3A3D45"></i><i style="width:11px;height:11px;border-radius:50%;background:#3A3D45"></i></span>
-<span style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399"></span>Ao vivo</span>
+<!-- três cartões dos serviços -->
+<div class="bg" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:80px auto 0;max-width:1080px;text-align:left" aria-hidden="true">
+<div class="gc fl" style="border-radius:24px;padding:22px">
+<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#8E94A1"><span>Loja online</span><span style="color:#34D399">● pago</span></div>
+<div style="margin-top:12px;font-family:'Space Grotesk';font-size:22px;font-weight:600;color:#fff">Novo pedido no site</div>
+<div style="margin-top:6px;font-size:13.5px;color:#9CA2AE">Entrega no bairro · Pix</div>
+<div style="display:flex;gap:6px;margin-top:16px"><span style="flex:1;height:6px;border-radius:3px;background:#34D399"></span><span style="flex:1;height:6px;border-radius:3px;background:#34D399"></span><span style="flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12)"></span></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:#7D838F"><span>separado</span><span>conferido</span><span>na rua</span></div>
 </div>
-<div class="bg" style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px">
-<div style="border-radius:18px;padding:20px;background:linear-gradient(150deg,#0E7A55,#34D399);color:#052B1D;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)">
-<div style="font-size:13px;font-weight:600">Lucro líquido hoje</div>
-<div style="font-family:'Space Grotesk';font-size:38px;font-weight:700;letter-spacing:-1px">R$ [valor]</div>
-<div style="font-size:12px">sem anúncios, imposto e taxas</div>
+<div class="gc fl" style="border-radius:24px;padding:22px;animation-delay:-1.3s">
+<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#8E94A1"><span>Tráfego pago</span><span style="color:#FFE500">● ativo</span></div>
+<div style="margin-top:12px;font-family:'Space Grotesk';font-size:22px;font-weight:600;color:#fff">Campanha por bairro</div>
+<div style="margin-top:6px;font-size:13.5px;color:#9CA2AE">Raio de 1 km sobre cada bairro-alvo</div>
+<div style="display:flex;align-items:flex-end;gap:5px;height:44px;margin-top:14px"><span style="flex:1;height:30%;border-radius:4px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span><span style="flex:1;height:45%;border-radius:4px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span><span style="flex:1;height:40%;border-radius:4px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span><span style="flex:1;height:62%;border-radius:4px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span><span style="flex:1;height:78%;border-radius:4px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span><span style="flex:1;height:100%;border-radius:4px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span></div>
 </div>
-<div style="border-radius:18px;padding:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)">
-<div style="font-size:13px;color:#8E94A1">Agora no site</div>
-<div style="font-family:'Space Grotesk';font-size:38px;font-weight:700;color:#fff">[nº]</div>
-<div style="font-size:12px;color:#34D399">pessoas navegando</div>
-</div>
-<div style="border-radius:18px;padding:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)">
-<div style="font-size:13px;color:#8E94A1">Retorno dos anúncios</div>
-<div style="font-family:'Space Grotesk';font-size:38px;font-weight:700;color:#fff">[x]×</div>
-<div style="font-size:12px;color:#FFE500">Meta + Google</div>
-</div>
-</div>
-<div style="margin-top:12px;border-radius:18px;padding:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)">
-<div style="display:flex;justify-content:space-between;font-size:13px;color:#8E94A1;margin-bottom:14px"><span>Vendas por canal · 14 dias</span><span><span style="color:#FF4D4D">●</span> balcão &#160; <span style="color:#FFE500">●</span> entregas &#160; <span style="color:#4C8DFF">●</span> site</span></div>
-<div style="display:flex;align-items:flex-end;gap:8px;height:120px" aria-hidden="true">
-<span style="flex:1;height:40%;border-radius:6px;background:linear-gradient(180deg,#FF4D4D,#A30000)"></span><span style="flex:1;height:52%;border-radius:6px;background:linear-gradient(180deg,#FF4D4D,#A30000)"></span><span style="flex:1;height:46%;border-radius:6px;background:linear-gradient(180deg,#FF4D4D,#A30000)"></span><span style="flex:1;height:63%;border-radius:6px;background:linear-gradient(180deg,#FF4D4D,#A30000)"></span><span style="flex:1;height:58%;border-radius:6px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span><span style="flex:1;height:74%;border-radius:6px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span><span style="flex:1;height:66%;border-radius:6px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span><span style="flex:1;height:82%;border-radius:6px;background:linear-gradient(180deg,#FFE500,#B89F00)"></span><span style="flex:1;height:78%;border-radius:6px;background:linear-gradient(180deg,#7EADFF,#2A5FCC)"></span><span style="flex:1;height:90%;border-radius:6px;background:linear-gradient(180deg,#7EADFF,#2A5FCC)"></span><span style="flex:1;height:84%;border-radius:6px;background:linear-gradient(180deg,#7EADFF,#2A5FCC)"></span><span style="flex:1;height:100%;border-radius:6px;background:linear-gradient(180deg,#7EADFF,#2A5FCC)"></span>
-</div>
-</div>
-</div>
-<div class="gc fl hide-m" style="position:absolute;left:-30px;top:-34px;background:rgba(18,19,24,.86);display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;text-align:left">
-<span style="width:38px;height:38px;border-radius:12px;background:rgba(52,211,153,.18);color:#34D399;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M7 8h7a3 3 0 0 1 0 6H8"></path></svg></span>
-<span><b style="display:block;color:#fff;font-size:14px">Nova venda no balcão</b><span style="font-size:12.5px;color:#8E94A1">há poucos segundos</span></span>
-</div>
-<div class="gc fl hide-m" style="position:absolute;right:-30px;bottom:-34px;background:rgba(18,19,24,.86);display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;text-align:left;animation-delay:-2s">
-<span style="width:38px;height:38px;border-radius:12px;background:rgba(255,229,0,.16);color:#FFE500;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-.1"></path></svg></span>
-<span><b style="display:block;color:#fff;font-size:14px">Entregador a caminho</b><span style="font-size:12.5px;color:#8E94A1">rota ao vivo no mapa</span></span>
+<div class="gc fl" style="border-radius:24px;padding:22px;animation-delay:-2.6s">
+<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#8E94A1"><span>Conteúdo</span><span style="color:#C084FC">● aprovado</span></div>
+<div style="margin-top:12px;font-family:'Space Grotesk';font-size:22px;font-weight:600;color:#fff">Post agendado</div>
+<div style="margin-top:6px;font-size:13.5px;color:#9CA2AE">Quarta do Bebê · quarta, 9h</div>
+<div style="display:flex;gap:8px;margin-top:14px"><span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#C084FC,#7C3AED)"></span><span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#FF4D4D,#A30000)"></span><span style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#FFE500,#E0A800)"></span></div>
 </div>
 </div>
 </div>
@@ -118,7 +100,7 @@ details[open] .sg::after{content:"−"}
 <!-- INTEGRAÇÕES -->
 <section style="padding:96px 0 40px">
 <div class="w" style="text-align:center">
-<p style="margin:0;font-size:14px;color:#7D838F">Conecta com o que a sua farmácia já usa</p>
+<p style="margin:0;font-size:14px;color:#7D838F">Trabalhamos com o que a sua farmácia já usa</p>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;margin-top:22px;font-family:'Space Grotesk';font-size:21px;font-weight:600;letter-spacing:-.4px;color:#6B717D">
 <span>Inovafarma</span><span>Nuvemshop</span><span>Meta Ads</span><span>Google Ads</span><span>Instagram</span><span>Analytics</span><span>WhatsApp</span><span>IBGE</span>
 </div>
@@ -126,65 +108,99 @@ details[open] .sg::after{content:"−"}
 </section>
 
 <!-- DOR -->
-<section style="padding:120px 0 60px">
+<section style="padding:110px 0 50px">
 <div class="w">
-<h2 class="h2" style="margin:0;max-width:980px;font-family:'Space Grotesk';font-weight:600;font-size:64px;line-height:1.02;letter-spacing:-2.6px;color:#fff">Doze abas abertas. <span style="color:rgba(255,255,255,.38)">E nenhuma responde quanto sobrou no caixa.</span></h2>
+<h2 class="h2" style="margin:0;max-width:980px;font-family:'Space Grotesk';font-weight:600;font-size:64px;line-height:1.02;letter-spacing:-2.6px;color:#fff">Farmácia não cresce no digital <span style="color:rgba(255,255,255,.38)">com receita de agência genérica.</span></h2>
 <div class="bg" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:64px;border-top:1px solid rgba(255,255,255,.1);padding-top:34px">
-<div><div style="font-family:'Space Grotesk';color:#FF4D4D;font-size:15px">01</div><h3 style="margin:10px 0 0;font-size:21px;font-weight:600;color:#fff">“Vendi bem. Sobrou quanto?”</h3><p style="margin:10px 0 0;color:#9CA2AE">Faturamento num lugar, custo em outro, taxa da maquininha em outro e o Simples só no fim do mês.</p></div>
-<div><div style="font-family:'Space Grotesk';color:#FF4D4D;font-size:15px">02</div><h3 style="margin:10px 0 0;font-size:21px;font-weight:600;color:#fff">“O anúncio deu retorno?”</h3><p style="margin:10px 0 0;color:#9CA2AE">O Meta mostra cliques, a loja mostra pedidos e ninguém cruza os dois com o caixa do balcão.</p></div>
-<div><div style="font-family:'Space Grotesk';color:#FF4D4D;font-size:15px">03</div><h3 style="margin:10px 0 0;font-size:21px;font-weight:600;color:#fff">“Onde estão meus clientes?”</h3><p style="margin:10px 0 0;color:#9CA2AE">Você conhece o bairro, mas não sabe quais ruas compram e quantas pessoas moram ali.</p></div>
+<div><div style="font-family:'Space Grotesk';color:#FF4D4D;font-size:15px">01</div><h3 style="margin:10px 0 0;font-size:21px;font-weight:600;color:#fff">A loja online que ninguém opera</h3><p style="margin:10px 0 0;color:#9CA2AE">O site até existe, mas o pedido chega e trava no balcão: estoque diferente, ninguém separa, o entregador não sabe da rota.</p></div>
+<div><div style="font-family:'Space Grotesk';color:#FF4D4D;font-size:15px">02</div><h3 style="margin:10px 0 0;font-size:21px;font-weight:600;color:#fff">Anúncio que dá clique, não venda</h3><p style="margin:10px 0 0;color:#9CA2AE">Campanha para a cidade inteira, sem foco no bairro — e com risco de bloqueio por anunciar o que farmácia não pode.</p></div>
+<div><div style="font-family:'Space Grotesk';color:#FF4D4D;font-size:15px">03</div><h3 style="margin:10px 0 0;font-size:21px;font-weight:600;color:#fff">Instagram sem constância</h3><p style="margin:10px 0 0;color:#9CA2AE">Posta quando sobra tempo no balcão. A marca some da cabeça do cliente e a concorrente da esquina aparece.</p></div>
 </div>
 </div>
 </section>
 
 <!-- SERVIÇOS -->
-<section id="servicos" style="padding:90px 0 40px">
+<section id="servicos" style="padding:90px 0 20px">
 <div class="w">
-<h2 class="h2" style="margin:0;max-width:900px;font-family:'Space Grotesk';font-weight:600;font-size:56px;line-height:1.02;letter-spacing:-2.2px;color:#fff">A gente faz. <span style="color:rgba(255,255,255,.38)">Você acompanha tudo, ao vivo.</span></h2>
-<p style="margin:22px 0 0;max-width:640px;color:#9CA2AE;font-size:17px">Cuidamos dos seus anúncios e montamos a sua loja online do zero. E junto vem o painel completo, em tempo real, para você conferir cada resultado sem depender da gente.</p>
-<div class="bg" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:52px">
-<article class="gc" style="border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:14px">
-<span class="gb gr" style="min-height:52px;width:52px;padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"></path></svg></span>
-<h3 style="margin:8px 0 0;font-family:'Space Grotesk';font-size:26px;letter-spacing:-.6px;font-weight:600;color:#fff">Gestão de tráfego</h3>
-<p style="margin:0;color:#9CA2AE;font-size:15px">Criamos, rodamos e ajustamos suas campanhas no Meta e no Google, focadas em quem mora perto da farmácia e em produtos que podem ser anunciados.</p>
-<ul style="margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#D3D6DE">
-<li style="display:flex;gap:10px"><span style="width:6px;height:6px;margin-top:9px;border-radius:50%;background:#FF4D4D;flex:none"></span>Campanhas por bairro e pelo raio da loja</li>
-<li style="display:flex;gap:10px"><span style="width:6px;height:6px;margin-top:9px;border-radius:50%;background:#FF4D4D;flex:none"></span>Criativos dentro das regras da Anvisa</li>
-<li style="display:flex;gap:10px"><span style="width:6px;height:6px;margin-top:9px;border-radius:50%;background:#FF4D4D;flex:none"></span>Verba cortada no que gasta sem vender</li>
-</ul>
-</article>
-<article class="gc" style="border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:14px">
-<span class="gb gy" style="min-height:52px;width:52px;padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-2 9H8L6 3H3M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"></path></svg></span>
-<h3 style="margin:8px 0 0;font-family:'Space Grotesk';font-size:26px;letter-spacing:-.6px;font-weight:600;color:#fff">E-commerce do zero</h3>
-<p style="margin:0;color:#9CA2AE;font-size:15px">Montamos a loja online da sua farmácia do início: catálogo, fotos, pagamento, frete, entrega no bairro e retirada no balcão.</p>
-<ul style="margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#D3D6DE">
-<li style="display:flex;gap:10px"><span style="width:6px;height:6px;margin-top:9px;border-radius:50%;background:#FFE500;flex:none"></span>Catálogo ligado ao estoque do balcão</li>
-<li style="display:flex;gap:10px"><span style="width:6px;height:6px;margin-top:9px;border-radius:50%;background:#FFE500;flex:none"></span>Pix, cartão, entrega e retirada configurados</li>
-<li style="display:flex;gap:10px"><span style="width:6px;height:6px;margin-top:9px;border-radius:50%;background:#FFE500;flex:none"></span>Regras de medicamento já aplicadas</li>
-</ul>
-</article>
-<article class="gc" style="border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:14px;border-color:rgba(52,211,153,.35);background:linear-gradient(180deg,rgba(52,211,153,.12),rgba(52,211,153,.02))">
-<span class="gb" style="min-height:52px;width:52px;padding:0;color:#34D399"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-3 2 2 4-4"></path></svg></span>
-<h3 style="margin:8px 0 0;font-family:'Space Grotesk';font-size:26px;letter-spacing:-.6px;font-weight:600;color:#fff">Dashboard completo, ao vivo</h3>
-<p style="margin:0;color:#C4C8D2;font-size:15px">Incluso em todo serviço. Tudo o que a gente faz aparece no seu painel no mesmo minuto: gasto, visitas, vendas e lucro.</p>
-<ul style="margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:#D3D6DE">
-<li style="display:flex;gap:10px"><span style="width:6px;height:6px;margin-top:9px;border-radius:50%;background:#34D399;flex:none"></span>Acesso 24 horas, no computador e no celular</li>
-<li style="display:flex;gap:10px"><span style="width:6px;height:6px;margin-top:9px;border-radius:50%;background:#34D399;flex:none"></span>Os mesmos números que a gente vê</li>
-<li style="display:flex;gap:10px"><span style="width:6px;height:6px;margin-top:9px;border-radius:50%;background:#34D399;flex:none"></span>Lucro no caixa, não só cliques</li>
-</ul>
-</article>
+<h2 class="h2" style="margin:0;max-width:900px;font-family:'Space Grotesk';font-weight:600;font-size:56px;line-height:1.02;letter-spacing:-2.2px;color:#fff">Três frentes. <span style="color:rgba(255,255,255,.38)">Uma operação que vende.</span></h2>
+
+<!-- 1 -->
+<article class="gc" style="margin-top:52px;border-radius:32px;padding:44px;display:flex;flex-wrap:wrap;gap:44px;align-items:center">
+<div style="flex:1 1 380px;min-width:0">
+<span class="gb gy" style="min-height:52px;width:52px;padding:0;font-family:'Space Grotesk';font-size:18px;font-weight:700">1</span>
+<h3 style="margin:22px 0 0;font-family:'Space Grotesk';font-size:36px;line-height:1.08;letter-spacing:-1.2px;font-weight:600;color:#fff">Implantação de e-commerce na operação</h3>
+<p style="margin:14px 0 0;color:#AEB3BE;font-size:16.5px">Não entregamos só um site. Colocamos a loja online para funcionar dentro da rotina da farmácia — do pedido ao portão do cliente.</p>
 </div>
+<ul class="bg" style="flex:1 1 420px;min-width:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Loja montada do zero</b><span style="font-size:14px;color:#9CA2AE">Catálogo, fotos, preços, Pix, cartão e frete.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Ligada ao estoque do balcão</b><span style="font-size:14px;color:#9CA2AE">O site vende o que tem na prateleira.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Entrega no bairro e retirada</b><span style="font-size:14px;color:#9CA2AE">Área, taxa e app do entregador com rota.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Equipe treinada</b><span style="font-size:14px;color:#9CA2AE">Separar, conferir, embalar e despachar.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Regras da Anvisa aplicadas</b><span style="font-size:14px;color:#9CA2AE">Receita e controlados fora do online.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Carrinho abandonado</b><span style="font-size:14px;color:#9CA2AE">Lista pronta para chamar no WhatsApp.</span></li>
+</ul>
+</article>
+
+<!-- 2 -->
+<article class="gc" style="margin-top:16px;border-radius:32px;padding:44px;display:flex;flex-wrap:wrap;gap:44px;align-items:center">
+<div style="flex:1 1 380px;min-width:0">
+<span class="gb gr" style="min-height:52px;width:52px;padding:0;font-family:'Space Grotesk';font-size:18px;font-weight:700">2</span>
+<h3 style="margin:22px 0 0;font-family:'Space Grotesk';font-size:36px;line-height:1.08;letter-spacing:-1.2px;font-weight:600;color:#fff">Tráfego pago especializado em farmácia</h3>
+<p style="margin:14px 0 0;color:#AEB3BE;font-size:16.5px">Meta e Google trabalhando pelo seu bairro. Cada real medido pela venda que entrou no caixa — não pelo clique.</p>
+</div>
+<ul class="bg" style="flex:1 1 420px;min-width:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Mapa de bairros com o IBGE</b><span style="font-size:14px;color:#9CA2AE">Onde mora gente e você ainda não vende.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Campanhas por raio e bairro</b><span style="font-size:14px;color:#9CA2AE">Proteger o entorno e conquistar o resto.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Públicos de farmácia</b><span style="font-size:14px;color:#9CA2AE">60+ e quem cuida, mães, beleza e bem-estar.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Criativos dentro da Anvisa</b><span style="font-size:14px;color:#9CA2AE">Sem risco de bloquear a sua conta.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Custo por venda real</b><span style="font-size:14px;color:#9CA2AE">Gasto dividido pelos pedidos pagos.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Contas no seu nome</b><span style="font-size:14px;color:#9CA2AE">Histórico e pixel sempre seus.</span></li>
+</ul>
+</article>
+
+<!-- 3 -->
+<article class="gc" style="margin-top:16px;border-radius:32px;padding:44px;display:flex;flex-wrap:wrap;gap:44px;align-items:center">
+<div style="flex:1 1 380px;min-width:0">
+<span class="gb" style="min-height:52px;width:52px;padding:0;font-family:'Space Grotesk';font-size:18px;font-weight:700;color:#C084FC">3</span>
+<h3 style="margin:22px 0 0;font-family:'Space Grotesk';font-size:36px;line-height:1.08;letter-spacing:-1.2px;font-weight:600;color:#fff">Marca forte com conteúdo automatizado</h3>
+<p style="margin:14px 0 0;color:#AEB3BE;font-size:16.5px">Presença toda semana, sem depender de tempo livre no balcão. A gente produz, você aprova pelo celular, e o post sai na hora certa.</p>
+</div>
+<ul class="bg" style="flex:1 1 420px;min-width:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Calendário de farmácia</b><span style="font-size:14px;color:#9CA2AE">Dias temáticos e datas da saúde.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Artes com a sua identidade</b><span style="font-size:14px;color:#9CA2AE">Posts, stories e vídeos curtos.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Feito com os seus produtos</b><span style="font-size:14px;color:#9CA2AE">Promoções reais da sua loja.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Aprovação pelo celular</b><span style="font-size:14px;color:#9CA2AE">Nada sai sem o seu ok.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Postagem agendada</b><span style="font-size:14px;color:#9CA2AE">Instagram e Facebook no horário certo.</span></li>
+<li style="padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><b style="display:block;color:#fff;font-size:15.5px">Sem promessa de tratamento</b><span style="font-size:14px;color:#9CA2AE">Conteúdo dentro das regras da Anvisa.</span></li>
+</ul>
+</article>
 </div>
 </section>
 
-<!-- NÃO REFÉM -->
-<section style="padding:70px 0 40px">
+<!-- PAINEL (EXTRA) -->
+<section id="painel" style="padding:110px 0 40px">
 <div class="w">
-<div class="gc" style="border-radius:34px;padding:56px 48px;position:relative;overflow:hidden">
-<div aria-hidden="true" style="position:absolute;right:-200px;top:-200px;width:560px;height:560px;background:radial-gradient(closest-side,rgba(255,229,0,.14),rgba(255,229,0,0))"></div>
-<h2 class="h2" style="position:relative;margin:0;max-width:860px;font-family:'Space Grotesk';font-weight:600;font-size:52px;line-height:1.04;letter-spacing:-2px;color:#fff">Você nunca fica refém da agência <span style="color:#FFE500">para saber o resultado.</span></h2>
-<p style="position:relative;margin:20px 0 0;max-width:620px;color:#9CA2AE;font-size:17px">Na maioria das agências, o dono só descobre como foi o mês quando chega o relatório. Aqui, o resultado é seu e está aberto o tempo todo.</p>
-<div style="position:relative;overflow-x:auto;margin-top:40px">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between">
+<h2 class="h2" style="margin:0;max-width:820px;font-family:'Space Grotesk';font-weight:600;font-size:56px;line-height:1.02;letter-spacing:-2.2px;color:#fff">E de extra: <span style="color:#FFE500">o resultado aberto, ao vivo.</span></h2>
+<span class="gb gy" style="min-height:34px;padding:0 16px;font-size:13px">Extra opcional</span>
+</div>
+<p style="margin:22px 0 0;max-width:680px;color:#9CA2AE;font-size:17px">Configuramos para a sua farmácia o painel Farmacom: balcão, site, anúncios e Instagram somados, com o lucro líquido do dia. Você nunca fica refém da agência para saber como está indo.</p>
+
+<div style="position:relative;margin:56px auto 0;max-width:1040px;perspective:1800px" role="img" aria-label="Exemplo do painel Farmacom com lucro do dia, visitas ao vivo e retorno dos anúncios">
+<div class="gc" style="text-align:left;border-radius:28px;padding:22px;transform:rotateX(8deg);transform-origin:50% 0;background:linear-gradient(180deg,rgba(26,28,34,.92),rgba(14,15,19,.92))">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:13px;color:#8E94A1">
+<span style="display:flex;gap:7px" aria-hidden="true"><i style="width:11px;height:11px;border-radius:50%;background:#3A3D45"></i><i style="width:11px;height:11px;border-radius:50%;background:#3A3D45"></i><i style="width:11px;height:11px;border-radius:50%;background:#3A3D45"></i></span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 12px #34D399"></span>Ao vivo</span>
+</div>
+<div class="bg" style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px">
+<div style="border-radius:18px;padding:20px;background:linear-gradient(150deg,#0E7A55,#34D399);color:#052B1D;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)"><div style="font-size:13px;font-weight:600">Lucro líquido hoje</div><div style="font-family:'Space Grotesk';font-size:38px;font-weight:700;letter-spacing:-1px">R$ [valor]</div><div style="font-size:12px">sem anúncios, imposto e taxas</div></div>
+<div style="border-radius:18px;padding:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><div style="font-size:13px;color:#8E94A1">Agora no site</div><div style="font-family:'Space Grotesk';font-size:38px;font-weight:700;color:#fff">[nº]</div><div style="font-size:12px;color:#34D399">pessoas navegando</div></div>
+<div style="border-radius:18px;padding:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)"><div style="font-size:13px;color:#8E94A1">Tráfego pago hoje</div><div style="font-family:'Space Grotesk';font-size:38px;font-weight:700;color:#fff">R$ [gasto]</div><div style="font-size:12px;color:#FFE500">custo por venda R$ [x]</div></div>
+</div>
+</div>
+</div>
+
+<div style="overflow-x:auto;margin-top:72px">
 <table style="width:100%;min-width:620px;border-collapse:collapse;font-size:15.5px">
 <thead><tr>
 <th scope="col" style="text-align:left;padding:0 0 16px;color:#7D838F;font-weight:500;font-size:14px;width:34%"></th>
@@ -193,64 +209,11 @@ details[open] .sg::after{content:"−"}
 </tr></thead>
 <tbody>
 <tr style="border-top:1px solid rgba(255,255,255,.08)"><th scope="row" style="text-align:left;padding:18px 0;color:#fff;font-weight:600">Quando você vê o resultado</th><td style="padding:18px 16px;color:#8E94A1">No relatório do fim do mês</td><td style="padding:18px 16px;color:#fff">Agora, ao vivo, a qualquer hora</td></tr>
-<tr style="border-top:1px solid rgba(255,255,255,.08)"><th scope="row" style="text-align:left;padding:18px 0;color:#fff;font-weight:600">Quais números</th><td style="padding:18px 16px;color:#8E94A1">Os que a agência escolhe mostrar</td><td style="padding:18px 16px;color:#fff">Todos — os mesmos que a gente usa</td></tr>
 <tr style="border-top:1px solid rgba(255,255,255,.08)"><th scope="row" style="text-align:left;padding:18px 0;color:#fff;font-weight:600">O que conta como resultado</th><td style="padding:18px 16px;color:#8E94A1">Cliques, alcance e curtidas</td><td style="padding:18px 16px;color:#fff">Vendas e lucro no caixa da farmácia</td></tr>
 <tr style="border-top:1px solid rgba(255,255,255,.08)"><th scope="row" style="text-align:left;padding:18px 0;color:#fff;font-weight:600">Balcão e site juntos</th><td style="padding:18px 16px;color:#8E94A1">Não cruza com a loja física</td><td style="padding:18px 16px;color:#fff">Balcão, entregas e site no mesmo número</td></tr>
 <tr style="border-top:1px solid rgba(255,255,255,.08)"><th scope="row" style="text-align:left;padding:18px 0;color:#fff;font-weight:600">Contas de anúncio e loja</th><td style="padding:18px 16px;color:#8E94A1">Muitas vezes no nome da agência</td><td style="padding:18px 16px;color:#fff">No seu nome, sempre</td></tr>
 </tbody>
 </table>
-</div>
-</div>
-</div>
-</section>
-
-<!-- MÓDULOS (bento) -->
-<section id="modulos" style="padding:80px 0">
-<div class="w">
-<h2 class="h2" style="margin:0;max-width:760px;font-family:'Space Grotesk';font-weight:600;font-size:56px;line-height:1.02;letter-spacing:-2.2px;color:#fff">O seu painel. <span style="color:rgba(255,255,255,.38)">Quatro frentes, um número só.</span></h2>
-<div class="bg" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:52px">
-
-<article class="gc bw" style="border-radius:28px;padding:34px;display:flex;flex-wrap:wrap;gap:28px">
-<div style="flex:1 1 260px;min-width:0">
-<p style="margin:0;color:#FF4D4D;font-weight:600;font-size:14px">Gestão de tráfego</p>
-<h3 style="margin:10px 0 0;font-family:'Space Grotesk';font-size:30px;line-height:1.1;letter-spacing:-.8px;font-weight:600;color:#fff">Meta e Google medidos pela venda, não pelo clique.</h3>
-<p style="margin:14px 0 0;color:#9CA2AE;font-size:15px">Gasto, compras e conversas no WhatsApp por campanha, cruzados com o caixa — e o lucro do dia já sem o que foi para os anúncios.</p>
-</div>
-<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:10px;justify-content:center" aria-hidden="true">
-<div style="display:flex;justify-content:space-between;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);font-size:14px"><span style="color:#C4C8D2">Campanha Natal</span><b style="color:#34D399">vendendo</b></div>
-<div style="display:flex;justify-content:space-between;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);font-size:14px"><span style="color:#C4C8D2">Protetor solar</span><b style="color:#FFE500">atenção</b></div>
-<div style="display:flex;justify-content:space-between;padding:14px 16px;border-radius:14px;background:rgba(255,0,0,.1);font-size:14px"><span style="color:#C4C8D2">Remarketing</span><b style="color:#FF6B6B">gastando sem vender</b></div>
-</div>
-</article>
-
-<article class="gc" style="border-radius:28px;padding:34px">
-<p style="margin:0;color:#FFE500;font-weight:600;font-size:14px">E-commerce</p>
-<h3 style="margin:10px 0 0;font-family:'Space Grotesk';font-size:26px;line-height:1.12;letter-spacing:-.6px;font-weight:600;color:#fff">A loja online ao vivo, do clique à compra.</h3>
-<div style="display:flex;flex-direction:column;gap:7px;margin-top:22px" aria-hidden="true">
-<span style="height:12px;width:100%;border-radius:6px;background:linear-gradient(90deg,#FFE500,#FFB800)"></span>
-<span style="height:12px;width:68%;border-radius:6px;background:linear-gradient(90deg,#FFE500,#FFB800);opacity:.8"></span>
-<span style="height:12px;width:40%;border-radius:6px;background:linear-gradient(90deg,#FFE500,#FFB800);opacity:.6"></span>
-<span style="height:12px;width:18%;border-radius:6px;background:linear-gradient(90deg,#FFE500,#FFB800);opacity:.45"></span>
-</div>
-<p style="margin:18px 0 0;color:#9CA2AE;font-size:15px">Quem está no site agora, o funil inteiro, carrinhos abandonados e os produtos muito vistos e pouco comprados.</p>
-</article>
-
-<article class="gc" style="border-radius:28px;padding:34px">
-<p style="margin:0;color:#C084FC;font-weight:600;font-size:14px">Social media</p>
-<h3 style="margin:10px 0 0;font-family:'Space Grotesk';font-size:26px;line-height:1.12;letter-spacing:-.6px;font-weight:600;color:#fff">Instagram medido pelo cliente que traz.</h3>
-<p style="margin:16px 0 0;color:#9CA2AE;font-size:15px">Alcance, seguidores novos, os posts que funcionaram e o calendário de conteúdo — dentro das regras da Anvisa.</p>
-</article>
-
-<article class="gc bw" style="border-radius:28px;padding:34px;display:flex;flex-wrap:wrap;gap:28px;align-items:center">
-<div style="flex:1 1 260px;min-width:0">
-<p style="margin:0;color:#34D399;font-weight:600;font-size:14px">Selling: balcão e entregas</p>
-<h3 style="margin:10px 0 0;font-family:'Space Grotesk';font-size:30px;line-height:1.1;letter-spacing:-.8px;font-weight:600;color:#fff">O balcão, a entrega e o site somados no mesmo caixa.</h3>
-<p style="margin:14px 0 0;color:#9CA2AE;font-size:15px">Cada venda do sistema do balcão aparece em minutos. O entregador manda a posição pelo app e a rota aparece ao vivo.</p>
-</div>
-<div style="flex:1 1 240px;min-width:0;height:170px;border-radius:20px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 60%,rgba(52,211,153,.16),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 28px)" aria-hidden="true">
-<svg viewBox="0 0 300 170" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="M40 130 C 90 120, 110 60, 160 70 S 240 40, 262 36" fill="none" stroke="#34D399" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"></path><circle cx="40" cy="130" r="9" fill="#FF0000" stroke="#fff" stroke-width="2"></circle><circle cx="262" cy="36" r="7" fill="#FFE500"></circle><circle cx="160" cy="70" r="12" fill="rgba(52,211,153,.25)"></circle><circle cx="160" cy="70" r="6" fill="#34D399"></circle></svg>
-</div>
-</article>
 </div>
 </div>
 </section>
@@ -261,13 +224,13 @@ details[open] .sg::after{content:"−"}
 <div style="display:flex;flex-wrap:wrap;gap:56px">
 <div style="flex:1 1 320px;min-width:0">
 <h2 class="h2" style="margin:0;font-family:'Space Grotesk';font-weight:600;font-size:52px;line-height:1.02;letter-spacing:-2px;color:#fff">Só quem tem farmácia pensaria nisso.</h2>
-<p style="margin:22px 0 0;color:#9CA2AE;font-size:17px">Cada tela nasceu de um problema do balcão, da entrega ou da loja online. Nada de recurso genérico.</p>
+<p style="margin:22px 0 0;color:#9CA2AE;font-size:17px">Cada detalhe nasceu de um problema real do balcão, da entrega ou da loja online da RC Farma.</p>
 </div>
 <div class="bg" style="flex:2 1 560px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px">
 
 <div style="padding:26px 0;border-top:1px solid rgba(255,255,255,.09)">
 <h3 style="margin:0;font-size:18px;font-weight:600;color:#fff">Lucro líquido de verdade</h3>
-<p style="margin:8px 0 0;color:#9CA2AE;font-size:15px">Desconta custo, anúncios, Simples Nacional e a taxa média de cada forma de pagamento.</p>
+<p style="margin:8px 0 0;color:#9CA2AE;font-size:15px">Custo, anúncios, Simples Nacional e a taxa de cada forma de pagamento já descontados.</p>
 </div>
 
 <div style="padding:26px 0;border-top:1px solid rgba(255,255,255,.09)">
@@ -282,12 +245,12 @@ details[open] .sg::after{content:"−"}
 
 <div style="padding:26px 0;border-top:1px solid rgba(255,255,255,.09)">
 <h3 style="margin:0;font-size:18px;font-weight:600;color:#fff">Regras da Anvisa no lugar</h3>
-<p style="margin:8px 0 0;color:#9CA2AE;font-size:15px">Sem medicamento com receita no “compre junto”; controlados não vão para o online.</p>
+<p style="margin:8px 0 0;color:#9CA2AE;font-size:15px">Sem medicamento com receita no online; anúncios e posts sem promessa de tratamento.</p>
 </div>
 
 <div style="padding:26px 0;border-top:1px solid rgba(255,255,255,.09)">
 <h3 style="margin:0;font-size:18px;font-weight:600;color:#fff">Entrega que o cliente vê</h3>
-<p style="margin:8px 0 0;color:#9CA2AE;font-size:15px">O entregador manda a posição pelo app e o trajeto aparece ao vivo no painel.</p>
+<p style="margin:8px 0 0;color:#9CA2AE;font-size:15px">O entregador manda a posição pelo app e o trajeto aparece ao vivo.</p>
 </div>
 
 <div style="padding:26px 0;border-top:1px solid rgba(255,255,255,.09)">
@@ -300,66 +263,56 @@ details[open] .sg::after{content:"−"}
 </div>
 </section>
 
-<!-- NÚMEROS -->
-<section style="padding:60px 0 110px">
-<div class="w">
-<div class="gc" style="border-radius:32px;padding:56px 48px">
-<p style="margin:0;color:#9CA2AE;font-size:17px">Enquanto você atende no balcão, o Farmacom trabalha.</p>
-<div class="bg" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:30px">
-<div><div class="big" style="font-family:'Space Grotesk';font-size:84px;line-height:1;font-weight:600;letter-spacing:-4px;color:#fff">30<span style="color:#FFE500">s</span></div><p style="margin:12px 0 0;color:#9CA2AE;font-size:15px">para atualizar quem está no site agora.</p></div>
-<div><div class="big" style="font-family:'Space Grotesk';font-size:84px;line-height:1;font-weight:600;letter-spacing:-4px;color:#fff">2<span style="color:#FFE500">min</span></div><p style="margin:12px 0 0;color:#9CA2AE;font-size:15px">para cada venda do balcão chegar ao painel.</p></div>
-<div><div class="big" style="font-family:'Space Grotesk';font-size:84px;line-height:1;font-weight:600;letter-spacing:-4px;color:#fff">4<span style="color:#FFE500">km</span></div><p style="margin:12px 0 0;color:#9CA2AE;font-size:15px">de raio mapeados rua por rua com o IBGE.</p></div>
-<div><div class="big" style="font-family:'Space Grotesk';font-size:84px;line-height:1;font-weight:600;letter-spacing:-4px;color:#fff">1</div><p style="margin:12px 0 0;color:#9CA2AE;font-size:15px">painel no lugar de cinco sistemas abertos.</p></div>
-</div>
-</div>
-</div>
-</section>
-
 <!-- HISTÓRIA -->
-<section style="padding:40px 0 120px">
+<section style="padding:40px 0 110px">
 <div class="w" style="text-align:center">
 <div data-picture-slot style="width:120px;height:120px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#8E94A1;display:flex;align-items:center;justify-content:center;font-size:12px">Foto</div>
-<h2 class="h2" style="margin:34px auto 0;max-width:900px;font-family:'Space Grotesk';font-weight:500;font-size:46px;line-height:1.12;letter-spacing:-1.6px;color:#fff">“Eu fiz o Farmacom porque precisava dele na minha própria farmácia.”</h2>
-<p style="margin:24px auto 0;max-width:620px;color:#9CA2AE;font-size:17px">Ele roda todos os dias na RC Farma, em Barra do Garças (MT) — no caixa, na entrega e na loja online.</p>
+<h2 class="h2" style="margin:34px auto 0;max-width:900px;font-family:'Space Grotesk';font-weight:500;font-size:46px;line-height:1.12;letter-spacing:-1.6px;color:#fff">“Tudo o que oferecemos, testamos primeiro na nossa própria farmácia.”</h2>
+<p style="margin:24px auto 0;max-width:620px;color:#9CA2AE;font-size:17px">A loja online, as campanhas por bairro e o calendário de conteúdo rodam todos os dias na RC Farma, em Barra do Garças (MT).</p>
 <p style="margin:18px 0 0;color:#6B717D;font-size:14.5px">[Nome do fundador] · RC Farma · Grupo RC</p>
 </div>
 </section>
 
-<!-- COMO FUNCIONA -->
-<section id="como" style="padding:40px 0 110px">
+<!-- COMO TRABALHAMOS -->
+<section id="como" style="padding:20px 0 110px">
 <div class="w">
-<h2 class="h2" style="margin:0;font-family:'Space Grotesk';font-weight:600;font-size:52px;line-height:1.04;letter-spacing:-2px;color:#fff">Três passos. <span style="color:rgba(255,255,255,.38)">Sem trocar de sistema.</span></h2>
-<ol class="bg" style="list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
-<li class="gc" style="border-radius:26px;padding:30px"><span class="gb" style="min-height:44px;width:44px;padding:0;font-family:'Space Grotesk';font-size:16px">1</span><h3 style="margin:22px 0 0;font-size:21px;font-weight:600;color:#fff">Conectamos suas contas</h3><p style="margin:10px 0 0;color:#9CA2AE;font-size:15px">Balcão, loja online, Meta, Google e Instagram. Você só autoriza a leitura.</p></li>
-<li class="gc" style="border-radius:26px;padding:30px"><span class="gb" style="min-height:44px;width:44px;padding:0;font-family:'Space Grotesk';font-size:16px">2</span><h3 style="margin:22px 0 0;font-size:21px;font-weight:600;color:#fff">Cadastramos seus números</h3><p style="margin:10px 0 0;color:#9CA2AE;font-size:15px">Taxas, imposto, endereço e área de entrega — para o lucro sair certo.</p></li>
-<li class="gc" style="border-radius:26px;padding:30px"><span class="gb gr" style="min-height:44px;width:44px;padding:0;font-family:'Space Grotesk';font-size:16px">3</span><h3 style="margin:22px 0 0;font-size:21px;font-weight:600;color:#fff">Você abre e decide</h3><p style="margin:10px 0 0;color:#9CA2AE;font-size:15px">No caixa ou no celular, atualizando sozinho o dia todo.</p></li>
+<h2 class="h2" style="margin:0;font-family:'Space Grotesk';font-weight:600;font-size:52px;line-height:1.04;letter-spacing:-2px;color:#fff">Como trabalhamos. <span style="color:rgba(255,255,255,.38)">Sem trocar de sistema.</span></h2>
+<ol class="bg" style="list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<li class="gc" style="border-radius:26px;padding:28px"><span class="gb" style="min-height:44px;width:44px;padding:0;font-family:'Space Grotesk';font-size:16px">1</span><h3 style="margin:22px 0 0;font-size:20px;font-weight:600;color:#fff">Conversa no WhatsApp</h3><p style="margin:10px 0 0;color:#9CA2AE;font-size:15px">Entendemos a sua farmácia, a cidade e o que você quer crescer.</p></li>
+<li class="gc" style="border-radius:26px;padding:28px"><span class="gb" style="min-height:44px;width:44px;padding:0;font-family:'Space Grotesk';font-size:16px">2</span><h3 style="margin:22px 0 0;font-size:20px;font-weight:600;color:#fff">Diagnóstico</h3><p style="margin:10px 0 0;color:#9CA2AE;font-size:15px">Bairros, concorrentes, loja online, anúncios e Instagram de hoje.</p></li>
+<li class="gc" style="border-radius:26px;padding:28px"><span class="gb" style="min-height:44px;width:44px;padding:0;font-family:'Space Grotesk';font-size:16px">3</span><h3 style="margin:22px 0 0;font-size:20px;font-weight:600;color:#fff">Implantação</h3><p style="margin:10px 0 0;color:#9CA2AE;font-size:15px">Loja na operação, campanhas por bairro e calendário de conteúdo.</p></li>
+<li class="gc" style="border-radius:26px;padding:28px"><span class="gb gr" style="min-height:44px;width:44px;padding:0;font-family:'Space Grotesk';font-size:16px">4</span><h3 style="margin:22px 0 0;font-size:20px;font-weight:600;color:#fff">Acompanhamento</h3><p style="margin:10px 0 0;color:#9CA2AE;font-size:15px">Ajustes toda semana e, se quiser, o painel ao vivo.</p></li>
 </ol>
 </div>
 </section>
 
 <!-- PLANOS -->
-<section id="planos" style="padding:40px 0 110px">
+<section id="planos" style="padding:20px 0 110px">
 <div class="w">
-<h2 class="h2" style="margin:0;text-align:center;font-family:'Space Grotesk';font-weight:600;font-size:52px;letter-spacing:-2px;color:#fff">Escolha como a gente trabalha junto.</h2>
+<h2 class="h2" style="margin:0;text-align:center;font-family:'Space Grotesk';font-weight:600;font-size:52px;letter-spacing:-2px;color:#fff">Monte o que a sua farmácia precisa.</h2>
 <div class="bg" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:52px;align-items:stretch">
 <div class="gc" style="border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:16px">
-<h3 style="margin:0;font-size:18px;font-weight:600;color:#C4C8D2">Painel</h3>
-<div style="font-family:'Space Grotesk';font-size:40px;font-weight:600;letter-spacing:-1.4px;color:#fff">[SEU PREÇO]<span style="font-size:15px;color:#7D838F;font-weight:400;letter-spacing:0">/mês</span></div>
-<p style="margin:0;color:#9CA2AE;font-size:15px">Só o dashboard em tempo real: balcão, site, anúncios, Instagram, lucro líquido e mapa de bairros.</p>
+<h3 style="margin:0;font-size:18px;font-weight:600;color:#C4C8D2">E-commerce na operação</h3>
+<div style="font-family:'Space Grotesk';font-size:40px;font-weight:600;letter-spacing:-1.4px;color:#fff">[SEU PREÇO]<span style="font-size:15px;color:#7D838F;font-weight:400;letter-spacing:0">/projeto</span></div>
+<p style="margin:0;color:#9CA2AE;font-size:15px">Loja montada do zero, ligada ao balcão, com entrega no bairro e equipe treinada.</p>
 <a href="#demo" class="gb" style="margin-top:auto">Falar com a gente</a>
 </div>
 <div class="gc" style="border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:16px;border-color:rgba(255,80,80,.45);background:linear-gradient(180deg,rgba(255,0,0,.16),rgba(255,0,0,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 90px -30px rgba(255,0,0,.45)">
-<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:18px;font-weight:600;color:#fff">Tráfego + Painel</h3><span class="gb gy" style="min-height:28px;padding:0 12px;font-size:12px">Mais escolhido</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:18px;font-weight:600;color:#fff">Tráfego pago</h3><span class="gb gy" style="min-height:28px;padding:0 12px;font-size:12px">Mais escolhido</span></div>
 <div style="font-family:'Space Grotesk';font-size:40px;font-weight:600;letter-spacing:-1.4px;color:#fff">[SEU PREÇO]<span style="font-size:15px;color:#B5BAC5;font-weight:400;letter-spacing:0">/mês</span></div>
-<p style="margin:0;color:#C4C8D2;font-size:15px">A gente cuida dos seus anúncios no Meta e no Google, e você acompanha tudo ao vivo no painel.</p>
-<a href="#demo" class="gb gr" style="margin-top:auto">Agendar demonstração</a>
+<p style="margin:0;color:#C4C8D2;font-size:15px">Meta e Google por bairro, com revisão semanal. A verba dos anúncios é paga direto na sua conta.</p>
+<a href="#demo" class="gb gr" style="margin-top:auto">Quero começar</a>
 </div>
 <div class="gc" style="border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:16px">
-<h3 style="margin:0;font-size:18px;font-weight:600;color:#C4C8D2">E-commerce do zero</h3>
-<div style="font-family:'Space Grotesk';font-size:40px;font-weight:600;letter-spacing:-1.4px;color:#fff">[SEU PREÇO]<span style="font-size:15px;color:#7D838F;font-weight:400;letter-spacing:0">/projeto</span></div>
-<p style="margin:0;color:#9CA2AE;font-size:15px">Montamos sua loja online do início, com tráfego e painel em tempo real já ligados.</p>
+<h3 style="margin:0;font-size:18px;font-weight:600;color:#C4C8D2">Conteúdo automatizado</h3>
+<div style="font-family:'Space Grotesk';font-size:40px;font-weight:600;letter-spacing:-1.4px;color:#fff">[SEU PREÇO]<span style="font-size:15px;color:#7D838F;font-weight:400;letter-spacing:0">/mês</span></div>
+<p style="margin:0;color:#9CA2AE;font-size:15px">Calendário, artes e vídeos com a sua marca, aprovados por você e postados no horário.</p>
 <a href="#demo" class="gb" style="margin-top:auto">Falar com a gente</a>
 </div>
+</div>
+<div class="gc" style="margin-top:16px;border-radius:24px;padding:22px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:14px"><span class="gb gy" style="min-height:30px;padding:0 12px;font-size:12px">Extra</span><span style="color:#fff;font-weight:600">Painel Farmacom ao vivo</span><span style="color:#9CA2AE;font-size:15px">configurado para a sua farmácia</span></div>
+<span style="font-family:'Space Grotesk';font-size:24px;font-weight:600;color:#fff">[SEU PREÇO]<span style="font-size:14px;color:#7D838F;font-weight:400">/mês</span></span>
 </div>
 </div>
 </section>
@@ -369,7 +322,7 @@ details[open] .sg::after{content:"−"}
 <div class="w" style="max-width:880px">
 <h2 class="h2" style="margin:0 0 34px;font-family:'Space Grotesk';font-weight:600;font-size:44px;letter-spacing:-1.6px;color:#fff">Perguntas de dono de farmácia</h2>
 <div class="gc" style="border-radius:26px;overflow:hidden">
-<details open style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Preciso trocar o sistema do balcão?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">Não. O Farmacom lê os dados do sistema que você já usa e da sua loja online. Hoje conversa com Inovafarma e Nuvemshop; outros sistemas: [confirmar lista].</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Funciona para farmácia pequena, de uma loja só?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">Foi feito para isso: nasceu em uma farmácia de bairro e mostra só o que o dono usa para decidir.</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Se eu cancelar, perco meus dados?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">Não. As contas de anúncio e a loja ficam no seu nome desde o primeiro dia, com todo o histórico.</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Vocês veem as senhas das minhas contas?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">Não. Você autoriza a leitura em cada plataforma e pode cancelar quando quiser.</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>E os dados dos meus clientes?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">O painel guarda o mínimo para funcionar e apaga em prazos curtos. Nome completo, CPF e telefone do balcão não entram.</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Em quanto tempo fica pronto?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">[PRAZO DE IMPLANTAÇÃO], depois que as contas estiverem conectadas e as taxas cadastradas.</p></details>
+<details open style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Preciso trocar o sistema do balcão?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">Não. Trabalhamos com o sistema que você já usa. Hoje ligamos o estoque do Inovafarma à loja online; outros sistemas: [confirmar lista].</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Quem paga a verba dos anúncios?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">A sua farmácia, direto ao Meta e ao Google, na conta que fica no seu nome. Nós cobramos só pelo serviço.</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Posso contratar só um serviço?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">Pode. E-commerce, tráfego e conteúdo são contratados separados, e o painel ao vivo é um extra opcional.</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>O conteúdo e os anúncios seguem a Anvisa?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">Sim. Nada de medicamento de receita, nem promessa de tratamento: trabalhamos com dermocosméticos, higiene, bebê, bem-estar e a conveniência da sua loja.</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Funciona para farmácia de uma loja só?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">Foi feito para isso: tudo nasceu numa farmácia de bairro.</p></details><details style="border-top:1px solid rgba(255,255,255,.07)"><summary class="fq" style="display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;color:#fff;font:600 17px Inter,sans-serif;padding:24px 28px;cursor:pointer;min-height:44px"><span>Em quanto tempo a loja online fica pronta?</span><span class="gb sg" style="min-height:34px;width:34px;padding:0;font-size:18px" aria-hidden="true"></span></summary><p style="margin:0;padding:0 28px 24px;color:#9CA2AE;font-size:15.5px">[PRAZO DE IMPLANTAÇÃO], depois que o catálogo e as contas estiverem liberados.</p></details>
 </div>
 </div>
 </section>
@@ -379,11 +332,11 @@ details[open] .sg::after{content:"−"}
 <div class="w">
 <div style="position:relative;overflow:hidden;border-radius:36px;padding:84px 48px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#FF3B3B,#B00000 70%);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 50px 120px -40px rgba(255,0,0,.6)">
 <div aria-hidden="true" style="position:absolute;left:50%;top:-50%;width:900px;height:900px;margin-left:-450px;border-radius:50%;border:1px solid rgba(255,229,0,.35)"></div>
-<h2 class="h2" style="position:relative;margin:0 auto;max-width:820px;font-family:'Space Grotesk';font-weight:600;font-size:64px;line-height:1;letter-spacing:-2.6px;color:#fff">Veja a sua farmácia no painel em 30 minutos.</h2>
-<p style="position:relative;margin:20px auto 0;max-width:520px;color:#FFE0E0;font-size:18px">Uma conversa de dono para dono, com os números da sua loja na tela.</p>
+<h2 class="h2" style="position:relative;margin:0 auto;max-width:820px;font-family:'Space Grotesk';font-weight:600;font-size:64px;line-height:1;letter-spacing:-2.6px;color:#fff">Vamos conversar sobre a sua farmácia.</h2>
+<p style="position:relative;margin:20px auto 0;max-width:540px;color:#FFE0E0;font-size:18px">De dono para dono: a gente olha a sua cidade, os seus bairros e mostra por onde começar.</p>
 <div style="position:relative;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px">
-<a href="#demo" class="gb gy" style="min-height:58px;padding:0 34px;font-size:16.5px;font-weight:700">Agendar demonstração</a>
-<a href="#demo" class="gb" style="min-height:58px;padding:0 30px;font-size:16.5px">Chamar no WhatsApp</a>
+<a href="#demo" class="gb gy" style="min-height:58px;padding:0 34px;font-size:16.5px;font-weight:700">Chamar no WhatsApp</a>
+<a href="#servicos" class="gb" style="min-height:58px;padding:0 30px;font-size:16.5px">Rever os serviços</a>
 </div>
 </div>
 </div>
@@ -396,5 +349,6 @@ details[open] .sg::after{content:"−"}
 </div>
 </footer>
 </div>
+
 </body>
 </html>
