@@ -469,6 +469,7 @@ body.modo-ent .fc-troca{display:none}
 .lj-tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;margin-left:6px;background:rgba(255,59,71,.15);color:#ff6b74;vertical-align:1px}
 .lj-tag.y{background:rgba(255,200,61,.15);color:var(--fc-yel)}.lj-tag.b{background:rgba(94,155,255,.15);color:#7fb0ff}
 @media (max-width:760px){.lj-mini{grid-template-columns:repeat(2,1fr)}}
+.dfx summary{cursor:pointer;font-size:13px;color:var(--fc-muted);margin-top:12px}.dfx-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}.dfx label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--fc-muted)}.dfx input{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px}.dfx-o{display:grid;grid-template-columns:2fr 1fr 80px 32px;gap:8px;margin-top:8px;align-items:center}.dfx-o button,.dfx-b{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
 .lj-datas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .lj-datas label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fc-muted)}
 .lj-datas input{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;color-scheme:dark}
@@ -518,7 +519,7 @@ body.modo-ent .fc-troca{display:none}
     <div class="fc-card"><h2>Este mês</h2><p class="sub" id="ljMesSub">Faturamento, projeção e comparação com o mês passado</p><div id="ljMes"></div></div>
     <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias</p><div id="ljDias"></div></div>
     <div class="lj-sec">Caixa e crescimento</div>
-    <div class="fc-card"><h2>Previsão de caixa · próximos 30 dias</h2><p class="sub" id="ljCaixaSub">Quanto deve entrar e sair, semana a semana</p><div id="ljCaixa"><p class="sub">Calculando…</p></div></div>
+    <div class="fc-card"><h2>Previsão de caixa · próximos 30 dias</h2><p class="sub" id="ljCaixaSub">Quanto deve entrar e sair, semana a semana</p><div id="ljCaixa"><p class="sub">Calculando…</p></div><details class="dfx" id="ljDfx"><summary>⚙ Despesas fixas (equipe, aluguel, contas)</summary><div id="ljDfxF"></div></details></div>
     <div class="lj-g2">
       <div class="fc-card"><h2>Mercado Livre</h2><p class="sub" id="ljMLSub">Vendas da conta no Mercado Livre no período escolhido</p><div id="ljML"><p class="sub">Carregando…</p></div></div>
       <div class="fc-card"><h2>Clientes sumidos</h2><p class="sub">Compravam com frequência e não voltam há 30 dias ou mais</p><div id="ljSum"><p class="sub">Carregando…</p></div></div>
@@ -3067,12 +3068,13 @@ dash.calc('hoje', {
   async function carregarExtrasLoja() {
     if (L.exEm && Date.now() - L.exEm < 5 * 60e3) return desenharExtrasLoja();
     const d60 = diaMenos(60), ini60 = new Date(Date.parse(d60 + 'T00:00:00Z') + OFF).toISOString();
-    const [ml, ads, cb] = await Promise.all([
+    const [ml, ads, cb, dfx] = await Promise.all([
       sb.from('ml_pedidos').select('id,criado,pago_em,status,total,tarifa,itens').gte('criado', ini60).limit(5000).then((r) => (r.error ? null : r.data || [])),
       sb.from('ads_dia').select('dia,gasto').gte('dia', d60).then((r) => r.data || []),
       L.bairroCli ? Promise.resolve(null) : sb.from('clientes_bairro').select('cliente_id,bairro').then((r) => r.data || []),
+      sb.from('config').select('valor').eq('chave', 'despesas_fixas').maybeSingle().then((r) => r.data?.valor || null),
     ]);
-    L.ml = ml; L.adsDia = ads;
+    L.ml = ml; L.adsDia = ads; L.dfx = dfx; L.dfxExiste = !!dfx;
     if (cb) L.bairroCli = new Map(cb.filter((c) => c.bairro).map((c) => [String(c.cliente_id), c.bairro]));
     L.exEm = Date.now();
     desenharExtrasLoja();
@@ -3081,7 +3083,7 @@ dash.calc('hoje', {
   const mlDia = (p) => dia(p.pago_em || p.criado);
   function desenharExtrasLoja() {
     if (!L.exEm) return;
-    desenharML(); desenharSumidos(); desenharBxA(); desenharCaixa();
+    desenharML(); desenharSumidos(); desenharBxA(); desenharCaixa(); desenharDfx();
   }
   function desenharML() {
     const P = periodoL();
@@ -3139,6 +3141,42 @@ dash.calc('hoje', {
       '<div style="overflow-x:auto"><table class="lj-t"><tr><th>Bairro</th><th>14 dias</th><th>14 antes</th><th>Variação</th><th>Clientes</th></tr>' + linhas.map((g) => '<tr><td>' + esc(g.b) + '</td><td>' + brl0(g.agora) + '</td><td>' + brl0(g.antes) + '</td>' + cel(g) + '<td>' + g.cli.size + '</td></tr>').join('') + '</table></div>' +
       '<p class="lj-av">Mostra se o balcão cresceu nos bairros enquanto os anúncios rodavam. É uma comparação, não prova que a venda veio do anúncio: feriado, clima e promoção também mexem. Vendas sem cliente cadastrado ficam de fora.</p>';
   }
+  // despesas fixas (config 'despesas_fixas'): equipe e contas mensais
+  function dfxCfg() {
+    const v = L.dfx || {};
+    return { entregador: num(v.entregador_dia ?? 150), entDias: num(v.entregador_dias_semana ?? 6) || 6, farm: num(v.farmaceuticos ?? 2), salario: num(v.salario_farm ?? 0), diaPag: num(v.dia_pagamento ?? 5) || 5, fgts: v.fgts === false ? 0 : 0.08, outras: Array.isArray(v.outras) ? v.outras : [] };
+  }
+  function fixoDoDia(d, F) {
+    const wd = new Date(d + 'T12:00:00Z').getUTCDay(), dm = Number(d.slice(8));
+    let v = 0;
+    if (F.entregador && (F.entDias >= 7 || (F.entDias === 6 ? wd !== 0 : wd >= 1 && wd <= 5))) v += F.entregador;
+    if (dm === F.diaPag) v += F.farm * F.salario;
+    if (dm === 20) v += F.farm * F.salario * F.fgts;
+    for (const o of F.outras) if (num(o.dia) === dm) v += num(o.valor);
+    return v;
+  }
+  const dfxLinha = (o, i) => '<div class="dfx-o" data-i="' + i + '"><input placeholder="Conta (ex.: aluguel)" data-k="nome" value="' + esc(o.nome || '') + '"><input type="number" min="0" step="0.01" placeholder="Valor por mês" data-k="valor" value="' + (o.valor ?? '') + '"><input type="number" min="1" max="31" placeholder="Dia" data-k="dia" value="' + (o.dia ?? '') + '"><button type="button" data-dfx-rm="' + i + '" aria-label="Remover">✕</button></div>';
+  function desenharDfx() {
+    const F = dfxCfg(), box = $('ljDfxF'); if (!box || box.dataset.ed === '1') return;
+    box.innerHTML = '<div class="dfx-g"><label>Entregador por dia (R$)<input type="number" min="0" step="1" id="dfEnt" value="' + F.entregador + '"></label><label>Dias de entrega por semana<input type="number" min="1" max="7" id="dfEntD" value="' + F.entDias + '"></label>' +
+      '<label>Farmacêuticos em carteira<input type="number" min="0" id="dfFarm" value="' + F.farm + '"></label><label>Salário de cada um (R$)<input type="number" min="0" step="0.01" id="dfSal" value="' + (F.salario || '') + '" placeholder="piso do sindicato"></label><label>Dia do pagamento<input type="number" min="1" max="31" id="dfDia" value="' + F.diaPag + '"></label></div>' +
+      '<p class="sub" style="margin-top:12px">Outras contas fixas do mês (aluguel, energia, internet, contador, sistema…)</p><div id="dfOut">' + (F.outras.length ? F.outras : [{}]).map(dfxLinha).join('') + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><button class="dfx-b" type="button" id="dfAdd">+ Conta</button><button class="dfx-b" type="button" id="dfSalvar" style="border-color:var(--fc-green)">Salvar</button><span class="sub" id="dfMsg"></span></div>' +
+      '<p class="lj-av">O salário sai no dia do pagamento e o FGTS (8%) no dia 20. O INSS da empresa já vem no Simples (DAS) para farmácia no Anexo I.</p>';
+  }
+  document.addEventListener('input', (ev) => { if (ev.target.closest && ev.target.closest('#ljDfxF')) $('ljDfxF').dataset.ed = '1'; });
+  document.addEventListener('click', async (ev) => {
+    const t = ev.target; if (!t.closest) return;
+    if (t.closest('#dfAdd')) { $('ljDfxF').dataset.ed = '1'; $('dfOut').insertAdjacentHTML('beforeend', dfxLinha({}, $('dfOut').children.length)); return; }
+    const rm = t.closest('[data-dfx-rm]'); if (rm) { $('ljDfxF').dataset.ed = '1'; rm.parentElement.remove(); return; }
+    if (!t.closest('#dfSalvar')) return;
+    const outras = [...document.querySelectorAll('#dfOut .dfx-o')].map((r) => ({ nome: r.querySelector('[data-k=nome]').value.trim(), valor: num(r.querySelector('[data-k=valor]').value), dia: num(r.querySelector('[data-k=dia]').value) })).filter((o) => o.nome && o.valor && o.dia >= 1 && o.dia <= 31);
+    const v = { entregador_dia: num($('dfEnt').value), entregador_dias_semana: Math.min(7, Math.max(1, num($('dfEntD').value) || 7)), farmaceuticos: num($('dfFarm').value), salario_farm: num($('dfSal').value), dia_pagamento: Math.min(31, Math.max(1, num($('dfDia').value) || 5)), outras };
+    $('dfMsg').textContent = 'Salvando…';
+    const r = L.dfxExiste ? await sb.from('config').update({ valor: v }).eq('chave', 'despesas_fixas') : await sb.from('config').insert({ chave: 'despesas_fixas', valor: v });
+    if (r.error) { $('dfMsg').textContent = 'Não salvou: ' + r.error.message; return; }
+    L.dfx = v; L.dfxExiste = true; $('ljDfxF').dataset.ed = ''; desenharCaixa(); desenharDfx(); $('dfMsg').textContent = 'Salvo ✓';
+  });
   function desenharCaixa() {
     const h = hoje(), lj = (L.taxas && L.taxas.taxas_loja) || {}, dCart = num(lj.cartao_dias ?? 30) || 30, dPrazo = num(lj.prazo_dias ?? 30) || 30;
     const tipo = (x) => { const p = String(x.plano || '').toUpperCase(); if (p.includes('PRAZO')) return 'prazo'; if (p.includes('DIGITAL') || p.includes('PIX') || p.includes('DINHEIRO')) return 'avista'; if (p.includes('DÉB') || p.includes('DEB')) return 'avista'; if (p.includes('CART') || p.includes('CRÉD') || p.includes('CRED')) return 'cartao'; return 'avista'; };
@@ -3152,21 +3190,22 @@ dash.calc('hoje', {
     const mlOk = (L.ml || []).filter((p) => ML_OK(p) && mlDia(p) >= diaMenos(28) && mlDia(p) < h);
     const mlDiaV = mlOk.reduce((a, p) => a + num(p.total) - num(p.tarifa), 0) / 28;
     const ads14 = (L.adsDia || []).filter((d) => d.dia >= diaMenos(14) && d.dia < h), adsDiaV = ads14.length ? ads14.reduce((a, d) => a + num(d.gasto), 0) / 14 : 0;
-    const imp = window.FC_IMPOSTO || 0, sem = [];
-    let jaVendido = 0, novo = 0, saiAds = 0, saiImp = 0;
+    const imp = window.FC_IMPOSTO || 0, sem = [], F = dfxCfg();
+    let jaVendido = 0, novo = 0, saiAds = 0, saiImp = 0, saiFix = 0;
     for (let i = 1; i <= 30; i++) {
       const d = somaDia(h, i), w = Math.floor((i - 1) / 7);
       const ent = med.avista + mlDiaV + (rec.get(d) || 0) + (i > dCart ? med.cartao : 0) + (i > dPrazo ? med.prazo : 0);
-      const sai = adsDiaV + fatDia * imp;
-      jaVendido += rec.get(d) || 0; novo += ent - (rec.get(d) || 0); saiAds += adsDiaV; saiImp += fatDia * imp;
+      const fix = fixoDoDia(d, F);
+      const sai = adsDiaV + fatDia * imp + fix;
+      jaVendido += rec.get(d) || 0; novo += ent - (rec.get(d) || 0); saiAds += adsDiaV; saiImp += fatDia * imp; saiFix += fix;
       const s = sem[w] || (sem[w] = { de: d, ate: d, ent: 0, sai: 0 }); s.ate = d; s.ent += ent; s.sai += sai;
     }
-    const totE = jaVendido + novo, totS = saiAds + saiImp;
+    const totE = jaVendido + novo, totS = saiAds + saiImp + saiFix;
     let acc = 0;
     $('ljCaixaSub').textContent = 'Base: média dos últimos ' + nb + ' dias · cartão cai em ' + dCart + ' dias e a prazo em ' + dPrazo + ' dias';
-    $('ljCaixa').innerHTML = '<div class="lj-mini"><div class="bom"><b>' + brl0(totE) + '</b><span>Deve entrar em 30 dias</span></div><div><b>' + brl0(jaVendido) + '</b><span>Já vendido no cartão/a prazo, a receber</span></div><div class="ruim"><b>' + brl0(totS) + '</b><span>Sai: anúncios ' + brl0(saiAds) + ' + ' + window.FC_IMPTXT() + ' ' + brl0(saiImp) + '</span></div><div class="' + (totE - totS >= 0 ? 'bom' : 'ruim') + '"><b>' + brl0(totE - totS) + '</b><span>Sobra antes de fornecedores e despesas fixas</span></div></div>' +
+    $('ljCaixa').innerHTML = '<div class="lj-mini"><div class="bom"><b>' + brl0(totE) + '</b><span>Deve entrar em 30 dias</span></div><div><b>' + brl0(jaVendido) + '</b><span>Já vendido no cartão/a prazo, a receber</span></div><div class="ruim"><b>' + brl0(totS) + '</b><span>Sai: despesas fixas ' + brl0(saiFix) + ' + anúncios ' + brl0(saiAds) + ' + ' + window.FC_IMPTXT() + ' ' + brl0(saiImp) + '</span></div><div class="' + (totE - totS >= 0 ? 'bom' : 'ruim') + '"><b>' + brl0(totE - totS) + '</b><span>Sobra antes dos fornecedores</span></div></div>' +
       '<table class="lj-t"><tr><th>Semana</th><th>Entra</th><th>Sai</th><th>Saldo acumulado</th></tr>' + sem.map((s) => { acc += s.ent - s.sai; return '<tr><td>' + ddmm(s.de) + ' a ' + ddmm(s.ate) + '</td><td>' + brl0(s.ent) + '</td><td>' + brl0(s.sai) + '</td><td class="' + (acc >= 0 ? 'bom' : 'ruim') + '">' + brl0(acc) + '</td></tr>'; }).join('') + '</table>' +
-      '<p class="lj-av">Ainda faltam as contas a pagar (fornecedores, aluguel, folha): entram aqui quando o Inova liberar o financeiro. Valores já descontam as taxas da maquininha.' + (mlDiaV ? ' Inclui o Mercado Livre (média de ' + brl0(mlDiaV) + '/dia após tarifa).' : '') + '</p>';
+      '<p class="lj-av">' + (F.salario ? '' : '<b>Falta o salário dos farmacêuticos:</b> preencha em ⚙ Despesas fixas. ') + 'Ainda faltam os boletos dos fornecedores: entram quando o Inova liberar as notas de entrada na integração. Valores já descontam as taxas da maquininha. 13º e férias não entram aqui (são pagos no fim do ano e nas férias).' + (mlDiaV ? ' Inclui o Mercado Livre (média de ' + brl0(mlDiaV) + '/dia após tarifa).' : '') + '</p>';
   }
 
   // ---- Som de venda no navegador ("ka-ching") ----
