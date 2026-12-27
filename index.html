@@ -517,6 +517,13 @@ body.modo-ent .fc-troca{display:none}
     <div class="fc-card"><h2>Vendas por canal</h2><p class="sub" id="ljCanSub">No período escolhido</p><div id="ljCan"></div></div>
     <div class="fc-card"><h2>Este mês</h2><p class="sub" id="ljMesSub">Faturamento, projeção e comparação com o mês passado</p><div id="ljMes"></div></div>
     <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias</p><div id="ljDias"></div></div>
+    <div class="lj-sec">Caixa e crescimento</div>
+    <div class="fc-card"><h2>Previsão de caixa · próximos 30 dias</h2><p class="sub" id="ljCaixaSub">Quanto deve entrar e sair, semana a semana</p><div id="ljCaixa"><p class="sub">Calculando…</p></div></div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Mercado Livre</h2><p class="sub" id="ljMLSub">Vendas da conta no Mercado Livre no período escolhido</p><div id="ljML"><p class="sub">Carregando…</p></div></div>
+      <div class="fc-card"><h2>Clientes sumidos</h2><p class="sub">Compravam com frequência e não voltam há 30 dias ou mais</p><div id="ljSum"><p class="sub">Carregando…</p></div></div>
+    </div>
+    <div class="fc-card"><h2>Balcão x anúncio por bairro</h2><p class="sub">Vendas do balcão (clientes cadastrados) nos últimos 14 dias contra os 14 dias anteriores, com o gasto em anúncios de cada período</p><div id="ljBxA"><p class="sub">Carregando…</p></div></div>
     <div class="lj-sec">Clientes e cesta</div>
     <div class="lj-g2">
       <div class="fc-card"><h2>Clientes</h2><p class="sub">No período escolhido · cadastro no Inova</p><div id="ljCli"></div></div>
@@ -2823,6 +2830,7 @@ dash.calc('hoje', {
       const ult = todos.reduce((m, x) => (x.em > m ? x.em : m), '');
       $('ljLive').textContent = 'Inova · ' + (ult ? 'última venda ' + hm(ult) : 'sem vendas ainda');
       desenharLoja();
+      carregarExtrasLoja().catch((e) => console.error('extras', e));
     } catch (e) { $('ljLive').textContent = 'Erro: ' + (e.message || e); }
     finally { L.carregando = false; }
   }
@@ -3021,6 +3029,7 @@ dash.calc('hoje', {
     const dp = agrupa(sel.filter((x) => num(x.desconto) > 0), 'produto').sort((a, b) => b.desc - a.desc).slice(0, 8);
     $('ljDesc').innerHTML = dp.length ? '<table class="lj-t"><tr><th>Produto</th><th>Desconto</th><th>% do preço</th></tr>' + dp.map((g) => '<tr><td title="' + esc(g.k) + '">' + esc(g.k) + '</td><td>' + brlL(g.desc) + '</td><td class="' + (g.bruto && g.desc / g.bruto > 0.2 ? 'ruim' : '') + '">' + pct(g.bruto ? g.desc / g.bruto : 0) + '</td></tr>').join('') + '</table>' : '<p class="sub">Nenhum desconto no período.</p>';
     desenharEstoque(d30);
+    try { desenharExtrasLoja(); } catch (e) { console.error('extras', e); }
   }
   const r0 = (l) => l.reduce((a, x) => a + num(x.liquido), 0);
   function desenharEstoque(d30) {
@@ -3053,6 +3062,112 @@ dash.calc('hoje', {
     $('ljSecao').innerHTML = '<div class="lj-share">' + ss.map(([k, v]) => '<div><p><span>' + esc(k) + '</span><b>' + brl0(v) + ' · ' + pct(vCusto ? v / vCusto : 0) + '</b></p><u><i style="width:' + (vCusto ? v / vCusto * 100 : 0) + '%;background:var(--fc-yel)"></i></u></div>').join('') + '</div>';
   }
 
+
+  // ---- Loja inteira: caixa, Mercado Livre, sumidos e balcão x anúncio ----
+  async function carregarExtrasLoja() {
+    if (L.exEm && Date.now() - L.exEm < 5 * 60e3) return desenharExtrasLoja();
+    const d60 = diaMenos(60), ini60 = new Date(Date.parse(d60 + 'T00:00:00Z') + OFF).toISOString();
+    const [ml, ads, cb] = await Promise.all([
+      sb.from('ml_pedidos').select('id,criado,pago_em,status,total,tarifa,itens').gte('criado', ini60).limit(5000).then((r) => (r.error ? null : r.data || [])),
+      sb.from('ads_dia').select('dia,gasto').gte('dia', d60).then((r) => r.data || []),
+      L.bairroCli ? Promise.resolve(null) : sb.from('clientes_bairro').select('cliente_id,bairro').then((r) => r.data || []),
+    ]);
+    L.ml = ml; L.adsDia = ads;
+    if (cb) L.bairroCli = new Map(cb.filter((c) => c.bairro).map((c) => [String(c.cliente_id), c.bairro]));
+    L.exEm = Date.now();
+    desenharExtrasLoja();
+  }
+  const ML_OK = (p) => p.status !== 'cancelled' && (p.status === 'paid' || p.status === 'confirmed' || !!p.pago_em);
+  const mlDia = (p) => dia(p.pago_em || p.criado);
+  function desenharExtrasLoja() {
+    if (!L.exEm) return;
+    desenharML(); desenharSumidos(); desenharBxA(); desenharCaixa();
+  }
+  function desenharML() {
+    const P = periodoL();
+    if (L.ml === null) { $('ljML').innerHTML = '<p class="sub">Ainda não liberado: falta a aprovação do app no Mercado Livre e a autorização da conta.</p>'; return; }
+    if (!L.ml.length) { $('ljML').innerHTML = '<p class="sub">Nenhum pedido do Mercado Livre ainda. Assim que a conta for autorizada, as vendas aparecem aqui em segundos.</p>'; return; }
+    const pg = L.ml.filter(ML_OK), sel = pg.filter((p) => mlDia(p) >= P.ini && mlDia(p) <= P.fim);
+    const fat = sel.reduce((a, p) => a + num(p.total), 0), tar = sel.reduce((a, p) => a + num(p.tarifa), 0);
+    const canc = L.ml.filter((p) => p.status === 'cancelled' && dia(p.criado) >= P.ini && dia(p.criado) <= P.fim).length;
+    const prod = new Map();
+    for (const p of sel) for (const i of p.itens || []) { const g = prod.get(i.titulo) || { q: 0, f: 0 }; g.q += num(i.qtd); g.f += num(i.qtd) * num(i.preco); prod.set(i.titulo, g); }
+    const top = [...prod.entries()].sort((a, b) => b[1].f - a[1].f).slice(0, 6);
+    $('ljMLSub').textContent = P.txt + ' · fora do total do Inova';
+    $('ljML').innerHTML = '<div class="lj-mini"><div><b>' + brlL(fat) + '</b><span>Vendido · ' + sel.length + (sel.length === 1 ? ' pedido' : ' pedidos') + '</span></div><div class="ruim"><b>' + brlL(tar) + '</b><span>Tarifa do Mercado Livre · ' + pct(fat ? tar / fat : 0) + '</span></div><div class="bom"><b>' + brlL(fat - tar) + '</b><span>Fica com a farmácia (antes do frete)</span></div>' +
+      '<div><b>' + brlL(sel.length ? fat / sel.length : 0) + '</b><span>Ticket médio</span></div><div class="' + (canc ? 'ruim' : '') + '"><b>' + canc + '</b><span>Cancelados</span></div></div>' +
+      (top.length ? '<table class="lj-t"><tr><th>Produto</th><th>Qtd</th><th>Vendeu</th></tr>' + top.map(([k, g]) => '<tr><td title="' + esc(k) + '">' + esc(k) + '</td><td>' + Math.round(g.q) + '</td><td>' + brlL(g.f) + '</td></tr>').join('') + '</table>' : '');
+  }
+  function desenharSumidos() {
+    const h = hoje(), porCli = new Map();
+    for (const x of L.todos || []) {
+      if (!x.cliente_id) continue;
+      const k = String(x.cliente_id), c = porCli.get(k) || { vendas: new Set(), gasto: 0, ult: '' };
+      c.vendas.add(x.venda); c.gasto += num(x.liquido); if (x.dia > c.ult) c.ult = x.dia; porCli.set(k, c);
+    }
+    const prim = (L.todos || []).reduce((m, x) => (x.dia < m ? x.dia : m), h), hist = nDias(prim, h);
+    const sum = [...porCli.entries()].map(([id, c]) => ({ id, n: c.vendas.size, gasto: c.gasto, ult: c.ult, dias: nDias(c.ult, h) - 1, bairro: (L.bairroCli && L.bairroCli.get(id)) || '' }))
+      .filter((c) => c.n >= 2 && c.dias >= 30).sort((a, b) => b.gasto - a.gasto);
+    if (!porCli.size) { $('ljSum').innerHTML = '<p class="sub">Sem vendas com cliente cadastrado ainda.</p>'; return; }
+    if (!sum.length) { $('ljSum').innerHTML = '<p class="sub">Nenhum cliente frequente sumido. 👍</p><p class="lj-av">Histórico analisado: ' + hist + ' dias.</p>'; return; }
+    const mensal = sum.reduce((a, c) => a + c.gasto / Math.max(1, hist / 30), 0);
+    const pb = new Map(); for (const c of sum) if (c.bairro) pb.set(c.bairro, (pb.get(c.bairro) || 0) + 1);
+    const tb = [...pb.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    $('ljSum').innerHTML = '<div class="lj-mini"><div class="ruim"><b>' + sum.length + '</b><span>Clientes sumidos</span></div><div><b>~' + brl0(mensal) + '</b><span>Deixam de comprar por mês</span></div></div>' +
+      '<table class="lj-t"><tr><th>Cliente (cód. Inova)</th><th>Compras</th><th>Gastou</th><th>Sumiu há</th></tr>' + sum.slice(0, 10).map((c) => '<tr><td>' + esc(c.id) + (c.bairro ? ' <span style="color:var(--fc-dim)">· ' + esc(c.bairro) + '</span>' : '') + '</td><td>' + c.n + '</td><td>' + brl0(c.gasto) + '</td><td class="' + (c.dias >= 45 ? 'ruim' : '') + '">' + c.dias + ' dias</td></tr>').join('') + '</table>' +
+      '<p class="lj-av">' + (tb.length ? 'Mais sumidos em ' + tb.map(([b, n]) => esc(b) + ' (' + n + ')').join(', ') + '. ' : '') + 'Procure o código no Inova para chamar o cliente. Só mande mensagem para quem autorizou contato. Histórico analisado: ' + hist + ' dias.</p>';
+  }
+  function desenharBxA() {
+    const h = hoje(), a1 = diaMenos(13), b1 = diaMenos(27), b2 = diaMenos(14);
+    if (!L.bairroCli) { $('ljBxA').innerHTML = '<p class="sub">Sem bairros dos clientes ainda.</p>'; return; }
+    const m = new Map(); let semB = 0;
+    for (const x of L.todos || []) {
+      if (x.online || !x.cliente_id || x.dia < b1) continue;
+      const b = L.bairroCli.get(String(x.cliente_id)); if (!b) { semB++; continue; }
+      const g = m.get(b) || { agora: 0, antes: 0, cli: new Set() };
+      if (x.dia >= a1) { g.agora += num(x.liquido); g.cli.add(x.cliente_id); } else if (x.dia <= b2) g.antes += num(x.liquido);
+      m.set(b, g);
+    }
+    const adsA = (L.adsDia || []).filter((d) => d.dia >= a1 && d.dia <= h).reduce((s, d) => s + num(d.gasto), 0);
+    const adsB = (L.adsDia || []).filter((d) => d.dia >= b1 && d.dia <= b2).reduce((s, d) => s + num(d.gasto), 0);
+    const ls = [...m.entries()].map(([b, g]) => ({ b, ...g, v: g.antes ? g.agora / g.antes - 1 : null })).filter((g) => g.agora + g.antes >= 100).sort((a, b) => (b.agora - b.antes) - (a.agora - a.antes));
+    const totA = ls.reduce((s, g) => s + g.agora, 0), totB = ls.reduce((s, g) => s + g.antes, 0);
+    if (!ls.length) { $('ljBxA').innerHTML = '<p class="sub">Ainda poucas vendas com bairro para comparar.</p>'; return; }
+    const cel = (g) => (g.v === null ? '<td class="bom">novo</td>' : '<td class="' + (g.v >= 0.1 ? 'bom' : g.v <= -0.1 ? 'ruim' : '') + '">' + (g.v >= 0 ? '+' : '') + (g.v * 100).toFixed(0) + '%</td>');
+    const linhas = ls.length > 12 ? ls.slice(0, 6).concat(ls.slice(-6)) : ls;
+    $('ljBxA').innerHTML = '<div class="lj-mini"><div><b>' + brl0(adsA) + '</b><span>Anúncios nos últimos 14 dias' + (adsB ? ' · antes ' + brl0(adsB) : '') + '</span></div><div class="' + (totA >= totB ? 'bom' : 'ruim') + '"><b>' + brl0(totA) + '</b><span>Balcão com bairro · antes ' + brl0(totB) + (totB ? ' (' + (totA >= totB ? '+' : '') + ((totA / totB - 1) * 100).toFixed(0) + '%)' : '') + '</span></div></div>' +
+      '<div style="overflow-x:auto"><table class="lj-t"><tr><th>Bairro</th><th>14 dias</th><th>14 antes</th><th>Variação</th><th>Clientes</th></tr>' + linhas.map((g) => '<tr><td>' + esc(g.b) + '</td><td>' + brl0(g.agora) + '</td><td>' + brl0(g.antes) + '</td>' + cel(g) + '<td>' + g.cli.size + '</td></tr>').join('') + '</table></div>' +
+      '<p class="lj-av">Mostra se o balcão cresceu nos bairros enquanto os anúncios rodavam. É uma comparação, não prova que a venda veio do anúncio: feriado, clima e promoção também mexem. Vendas sem cliente cadastrado ficam de fora.</p>';
+  }
+  function desenharCaixa() {
+    const h = hoje(), lj = (L.taxas && L.taxas.taxas_loja) || {}, dCart = num(lj.cartao_dias ?? 30) || 30, dPrazo = num(lj.prazo_dias ?? 30) || 30;
+    const tipo = (x) => { const p = String(x.plano || '').toUpperCase(); if (p.includes('PRAZO')) return 'prazo'; if (p.includes('DIGITAL') || p.includes('PIX') || p.includes('DINHEIRO')) return 'avista'; if (p.includes('DÉB') || p.includes('DEB')) return 'avista'; if (p.includes('CART') || p.includes('CRÉD') || p.includes('CRED')) return 'cartao'; return 'avista'; };
+    const base = (L.todos || []).filter((x) => x.dia >= diaMenos(28) && x.dia < h), nb = new Set(base.map((x) => x.dia)).size;
+    if (nb < 7) { $('ljCaixa').innerHTML = '<p class="sub">Ainda poucos dias de vendas para prever o caixa.</p>'; return; }
+    const med = { avista: 0, cartao: 0, prazo: 0 }; let fatDia = 0;
+    for (const x of base) { const liq = num(x.liquido) - num(x.taxa); med[tipo(x)] += liq / nb; fatDia += num(x.liquido) / nb; }
+    // recebíveis já vendidos (cartão e a prazo dos últimos dias que caem dentro dos próximos 30)
+    const rec = new Map();
+    for (const x of L.todos || []) { const t = tipo(x); if (t === 'avista') continue; const cai = somaDia(x.dia, t === 'cartao' ? dCart : dPrazo); if (cai > h && cai <= somaDia(h, 30)) rec.set(cai, (rec.get(cai) || 0) + num(x.liquido) - num(x.taxa)); }
+    const mlOk = (L.ml || []).filter((p) => ML_OK(p) && mlDia(p) >= diaMenos(28) && mlDia(p) < h);
+    const mlDiaV = mlOk.reduce((a, p) => a + num(p.total) - num(p.tarifa), 0) / 28;
+    const ads14 = (L.adsDia || []).filter((d) => d.dia >= diaMenos(14) && d.dia < h), adsDiaV = ads14.length ? ads14.reduce((a, d) => a + num(d.gasto), 0) / 14 : 0;
+    const imp = window.FC_IMPOSTO || 0, sem = [];
+    let jaVendido = 0, novo = 0, saiAds = 0, saiImp = 0;
+    for (let i = 1; i <= 30; i++) {
+      const d = somaDia(h, i), w = Math.floor((i - 1) / 7);
+      const ent = med.avista + mlDiaV + (rec.get(d) || 0) + (i > dCart ? med.cartao : 0) + (i > dPrazo ? med.prazo : 0);
+      const sai = adsDiaV + fatDia * imp;
+      jaVendido += rec.get(d) || 0; novo += ent - (rec.get(d) || 0); saiAds += adsDiaV; saiImp += fatDia * imp;
+      const s = sem[w] || (sem[w] = { de: d, ate: d, ent: 0, sai: 0 }); s.ate = d; s.ent += ent; s.sai += sai;
+    }
+    const totE = jaVendido + novo, totS = saiAds + saiImp;
+    let acc = 0;
+    $('ljCaixaSub').textContent = 'Base: média dos últimos ' + nb + ' dias · cartão cai em ' + dCart + ' dias e a prazo em ' + dPrazo + ' dias';
+    $('ljCaixa').innerHTML = '<div class="lj-mini"><div class="bom"><b>' + brl0(totE) + '</b><span>Deve entrar em 30 dias</span></div><div><b>' + brl0(jaVendido) + '</b><span>Já vendido no cartão/a prazo, a receber</span></div><div class="ruim"><b>' + brl0(totS) + '</b><span>Sai: anúncios ' + brl0(saiAds) + ' + ' + window.FC_IMPTXT() + ' ' + brl0(saiImp) + '</span></div><div class="' + (totE - totS >= 0 ? 'bom' : 'ruim') + '"><b>' + brl0(totE - totS) + '</b><span>Sobra antes de fornecedores e despesas fixas</span></div></div>' +
+      '<table class="lj-t"><tr><th>Semana</th><th>Entra</th><th>Sai</th><th>Saldo acumulado</th></tr>' + sem.map((s) => { acc += s.ent - s.sai; return '<tr><td>' + ddmm(s.de) + ' a ' + ddmm(s.ate) + '</td><td>' + brl0(s.ent) + '</td><td>' + brl0(s.sai) + '</td><td class="' + (acc >= 0 ? 'bom' : 'ruim') + '">' + brl0(acc) + '</td></tr>'; }).join('') + '</table>' +
+      '<p class="lj-av">Ainda faltam as contas a pagar (fornecedores, aluguel, folha): entram aqui quando o Inova liberar o financeiro. Valores já descontam as taxas da maquininha.' + (mlDiaV ? ' Inclui o Mercado Livre (média de ' + brl0(mlDiaV) + '/dia após tarifa).' : '') + '</p>';
+  }
 
   // ---- Som de venda no navegador ("ka-ching") ----
   const SOM = { ctx: null, ligado: true, pagos: new Set(), ativo: false };
