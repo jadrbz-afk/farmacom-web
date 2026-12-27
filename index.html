@@ -569,6 +569,20 @@ body.modo-ent .fc-troca{display:none}
 .lj-mini b{font-size:18px;font-weight:650;letter-spacing:-.02em}
 .lj-tag{background:rgba(248,113,113,.13);color:var(--bad)}
 .lj-share u i{background:#5B8CFF}
+.rp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.rp-top .dfx-b{display:inline-flex;align-items:center;gap:7px}.rp-top .ic,.dfx-b .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rp-ctl{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}.rp-ctl>div{display:flex;flex-direction:column;gap:6px}
+.rp-lb{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--fc-dim);text-transform:uppercase}
+.rp-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.rp-k div{padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.rp-k div.main{background:radial-gradient(120% 160% at 0% 0%,rgba(245,196,81,.14),transparent 60%),rgba(255,255,255,.03);border-color:rgba(245,196,81,.25)}
+.rp-k b{display:block;font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.rp-k span{font-size:12px;color:var(--fc-muted)}
+.rp-k .cur{font-size:.55em;color:var(--fc-muted);margin-right:.2em;vertical-align:.3em}
+.rp-t td .cv{display:inline-block;min-width:18px;text-align:center;font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:5px;margin-right:7px}
+.cv.A{background:rgba(52,211,153,.14);color:var(--ok)}.cv.B{background:rgba(91,140,255,.14);color:#8FB2FF}.cv.C{background:rgba(255,255,255,.07);color:var(--fc-muted)}
+.rp-t td.qt{font-weight:700;color:#fff}.rp-t td.urg{color:var(--bad)}.rp-t td.at{color:var(--warn)}
+.rp-mais{margin-top:10px}
+@media (max-width:760px){.rp-k{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-t th:nth-child(4),.rp-t td:nth-child(4),.rp-t th:nth-child(6),.rp-t td:nth-child(6){display:none}}
 .lj-datas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .lj-datas label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fc-muted)}
 .lj-datas input{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;color-scheme:dark}
@@ -624,7 +638,7 @@ body.modo-ent .fc-troca{display:none}
       </div>
       <div class="lj-datas hide" id="ljDatas"><label>De <input type="date" id="ljDe"></label><span class="lj-arrow" aria-hidden="true">→</span><label>Até <input type="date" id="ljAte"></label><button class="lj-apply" type="button" id="ljAplicar">Aplicar</button></div>
     </section>
-    <nav class="lj-nav" aria-label="Seções"><a href="#ljKpis">Resumo</a><a href="#ljS-caixa">Caixa</a><a href="#ljS-cli">Clientes</a><a href="#ljS-mix">Mix e preço</a><a href="#ljS-est">Estoque</a></nav>
+    <nav class="lj-nav" aria-label="Seções"><a href="#ljKpis">Resumo</a><a href="#ljS-caixa">Caixa</a><a href="#ljS-rep">Reposição</a><a href="#ljS-cli">Clientes</a><a href="#ljS-mix">Mix e preço</a><a href="#ljS-est">Estoque</a></nav>
     <div class="lj-kpis" id="ljKpis"><div class="lj-k sk-k hero"></div><div class="lj-k sk-k"></div><div class="lj-k sk-k"></div><div class="lj-k sk-k"></div><div class="lj-k sk-k"></div></div>
     <div class="fc-card"><h2>Vendas por canal</h2><p class="sub" id="ljCanSub">No período escolhido</p><div id="ljCan"><div class="sk"></div><div class="sk w2"></div></div></div>
     <div class="fc-card"><h2>Este mês</h2><p class="sub" id="ljMesSub">Faturamento, projeção e comparação com o mês passado</p><div id="ljMes"><div class="sk"></div><div class="sk w2"></div></div></div>
@@ -636,6 +650,18 @@ body.modo-ent .fc-troca{display:none}
       <div class="fc-card"><h2>Clientes sumidos</h2><p class="sub">Compravam com frequência e não voltam há 30 dias ou mais</p><div id="ljSum"><div class="sk"></div><div class="sk w2"></div><div class="sk w3"></div></div></div>
     </div>
     <div class="fc-card"><h2>Balcão x anúncio por bairro</h2><p class="sub">Vendas do balcão (clientes cadastrados) nos últimos 14 dias contra os 14 dias anteriores, com o gasto em anúncios de cada período</p><div id="ljBxA"><div class="sk"></div><div class="sk w2"></div><div class="sk w3"></div></div></div>
+    <div class="lj-sec" id="ljS-rep"><span>Reposição</span></div>
+    <div class="fc-card rp">
+      <div class="rp-top">
+        <div><h2>O que comprar agora</h2><p class="sub" id="rpSub">Calculado pelo ritmo de venda de cada produto, com o custo registrado no Inova</p></div>
+        <button class="dfx-b" type="button" id="rpCopiar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copiar pedido</button>
+      </div>
+      <div class="rp-ctl">
+        <div><span class="rp-lb">Base de vendas</span><div class="lj-seg" id="rpBase"><button class="pd-chip" data-rpb="1">Hoje</button><button class="pd-chip" data-rpb="7">7 dias</button><button class="pd-chip" data-rpb="15">15 dias</button><button class="pd-chip on" data-rpb="30">30 dias</button></div></div>
+        <div><span class="rp-lb">Comprar para</span><div class="lj-seg" id="rpHor"><button class="pd-chip" data-rph="1">1 dia</button><button class="pd-chip on" data-rph="7">7 dias</button><button class="pd-chip" data-rph="15">15 dias</button><button class="pd-chip" data-rph="30">30 dias</button></div></div>
+      </div>
+      <div id="rpCorpo"><div class="sk"></div><div class="sk w2"></div><div class="sk w3"></div></div>
+    </div>
     <div class="lj-sec" id="ljS-cli"><span>Clientes e cesta</span></div>
     <div class="lj-g2">
       <div class="fc-card"><h2>Clientes</h2><p class="sub">No período escolhido · cadastro no Inova</p><div id="ljCli"><div class="sk"></div><div class="sk w2"></div></div></div>
@@ -3176,6 +3202,7 @@ dash.calc('hoje', {
     $('ljDesc').innerHTML = dp.length ? '<table class="lj-t"><tr><th>Produto</th><th>Desconto</th><th>% do preço</th></tr>' + dp.map((g) => '<tr><td title="' + esc(g.k) + '">' + esc(g.k) + '</td><td>' + brlL(g.desc) + '</td><td class="' + (g.bruto && g.desc / g.bruto > 0.2 ? 'ruim' : '') + '">' + pct(g.bruto ? g.desc / g.bruto : 0) + '</td></tr>').join('') + '</table>' : '<p class="sub">Nenhum desconto no período.</p>';
     desenharEstoque(d30);
     try { desenharExtrasLoja(); } catch (e) { console.error('extras', e); }
+    try { desenharReposicao(); } catch (e) { console.error('repos', e); }
   }
   const r0 = (l) => l.reduce((a, x) => a + num(x.liquido), 0);
   function desenharEstoque(d30) {
@@ -3353,6 +3380,67 @@ dash.calc('hoje', {
       '<table class="lj-t"><tr><th>Semana</th><th>Entra</th><th>Sai</th><th>Saldo acumulado</th></tr>' + sem.map((s) => { acc += s.ent - s.sai; return '<tr><td>' + ddmm(s.de) + ' a ' + ddmm(s.ate) + '</td><td>' + brl0(s.ent) + '</td><td>' + brl0(s.sai) + '</td><td class="' + (acc >= 0 ? 'bom' : 'ruim') + '">' + brl0(acc) + '</td></tr>'; }).join('') + '</table>' +
       '<p class="lj-av">' + (F.salario ? '' : '<b>Falta o salário dos farmacêuticos:</b> preencha em ⚙ Despesas fixas. ') + 'Ainda faltam os boletos dos fornecedores: entram quando o Inova liberar as notas de entrada na integração. Valores já descontam as taxas da maquininha. 13º e férias não entram aqui (são pagos no fim do ano e nas férias).' + (mlDiaV ? ' Inclui o Mercado Livre (média de ' + brl0(mlDiaV) + '/dia após tarifa).' : '') + '</p>';
   }
+
+  // ---- Reposição: o que comprar, quanto e quanto custa ----
+  const RP = { base: 30, hor: 7, lista: [], todos: false };
+  function desenharReposicao() {
+    const box = $('rpCorpo'); if (!box) return;
+    const E2 = L.estoque || [];
+    if (!E2.length) { box.innerHTML = '<p class="sub" style="margin-top:14px">Aguardando o catálogo do Inova para saber o estoque e o custo de cada produto…</p>'; return; }
+    const h = hoje(), ini = RP.base === 1 ? h : diaMenos(RP.base - 1), nb = RP.base;
+    const porNome = new Map(E2.map((p) => [p.nome, p]));
+    const v = new Map();
+    for (const x of L.todos || []) {
+      if (x.dia < ini || x.dia > h) continue;
+      if (/TAXA\s*(DE\s*)?ENTREGA/i.test(String(x.produto || ''))) continue;
+      const g = v.get(x.produto) || { qtd: 0, fat: 0, custo: 0, dias: new Set() };
+      g.qtd += num(x.qtd); g.fat += num(x.liquido); g.custo += num(x.custo); g.dias.add(x.dia); v.set(x.produto, g);
+    }
+    // curva ABC pelo faturamento do período
+    const ord = [...v.entries()].sort((a, b) => b[1].fat - a[1].fat), tot = ord.reduce((s, [, g]) => s + g.fat, 0);
+    let acc = 0; const curva = new Map(); for (const [k, g] of ord) { acc += g.fat; curva.set(k, acc <= tot * 0.8 || curva.size === 0 ? 'A' : acc <= tot * 0.95 ? 'B' : 'C'); }
+    const seg = { A: 0.3, B: 0.15, C: 0 }; // estoque de segurança por curva
+    let custoGiro = 0; const lista = [];
+    for (const [k, g] of v) {
+      const p = porNome.get(k); if (!p) continue;
+      const est = num(p.estoque); if (est > 30) continue; // regra: não sugerir quem tem mais de 30 em estoque
+      const cu = num(p.custo) || (g.qtd ? g.custo / g.qtd : 0);
+      custoGiro += g.qtd * cu;
+      const md = g.qtd / nb, c = curva.get(k) || 'C';
+      const alvo = Math.ceil(md * RP.hor * (1 + seg[c]));
+      const comprar = Math.max(0, alvo - Math.max(0, est));
+      if (!comprar) continue;
+      lista.push({ k, c, vend: g.qtd, est, md, dura: md ? Math.max(0, est) / md : 999, comprar, cu, total: comprar * cu, fab: p.fabricante || '', rx: !!p.tipo_receita });
+    }
+    lista.sort((a, b) => (a.est <= 0 ? 0 : 1) - (b.est <= 0 ? 0 : 1) || a.dura - b.dura || b.total - a.total);
+    RP.lista = lista;
+    const total = lista.reduce((s, r) => s + r.total, 0), un = lista.reduce((s, r) => s + r.comprar, 0), zer = lista.filter((r) => r.est <= 0).length;
+    const semCusto = lista.filter((r) => !r.cu).length;
+    const bTxt = RP.base === 1 ? 'no que vendeu hoje' : 'na média dos últimos ' + RP.base + ' dias';
+    $('rpSub').textContent = 'Baseado ' + bTxt + ', para durar ' + (RP.hor === 1 ? '1 dia' : RP.hor + ' dias') + ' · ignora produtos com mais de 30 unidades em estoque · custo registrado no Inova';
+    const m = (x) => '<span class="cur">R$</span>' + Math.round(x).toLocaleString('pt-BR');
+    const mostra = RP.todos ? lista : lista.slice(0, 25);
+    const dura = (r) => (r.est <= 0 ? '<td class="urg">zerado</td>' : r.dura >= 999 ? '<td>—</td>' : '<td class="' + (r.dura < 3 ? 'urg' : r.dura < 7 ? 'at' : '') + '">' + (r.dura < 1 ? 'menos de 1 dia' : Math.floor(r.dura) + (Math.floor(r.dura) === 1 ? ' dia' : ' dias')) + '</td>');
+    box.innerHTML = '<div class="rp-k"><div class="main"><b>' + m(total) + '</b><span>Custo da reposição sugerida</span></div><div><b>' + lista.length + '</b><span>Produtos para comprar · ' + Math.round(un).toLocaleString('pt-BR') + ' unidades</span></div><div><b' + (zer ? ' style="color:var(--bad)"' : '') + '>' + zer + '</b><span>Já zerados (venda perdida)</span></div><div><b>' + m(custoGiro) + '</b><span>Custo do que saiu ' + (RP.base === 1 ? 'hoje' : 'no período') + '</span></div></div>' +
+      (lista.length ? '<div style="overflow-x:auto"><table class="lj-t rp-t"><tr><th>Produto</th><th>Vendeu</th><th>Estoque</th><th>Dura</th><th>Comprar</th><th>Custo un.</th><th>Total</th></tr>' +
+        mostra.map((r) => '<tr><td title="' + esc(r.k + (r.fab ? ' · ' + r.fab : '')) + '"><span class="cv ' + r.c + '">' + r.c + '</span>' + esc(r.k) + (r.rx ? '<span class="lj-tag y">receita</span>' : '') + '</td><td>' + Math.round(r.vend) + '</td><td>' + Math.round(r.est) + '</td>' + dura(r) + '<td class="qt">' + r.comprar + '</td><td>' + (r.cu ? brlL(r.cu) : '—') + '</td><td>' + (r.cu ? brl0(r.total) : '—') + '</td></tr>').join('') + '</table></div>' +
+        (lista.length > 25 ? '<button class="dfx-b rp-mais" type="button" id="rpMais">' + (RP.todos ? 'Mostrar só os 25 mais urgentes' : 'Ver todos os ' + lista.length + ' produtos') + '</button>' : '')
+        : '<p class="sub" style="margin-top:14px">Nada para repor nesse cenário. 👍</p>') +
+      '<p class="lj-av">Como calculo: média de venda por dia × dias de compra, mais estoque de segurança de 30% nos produtos A (os que fazem 80% do faturamento) e 15% nos B, menos o estoque atual. Ordem: zerados primeiro, depois quem acaba antes.' + (semCusto ? ' ' + semCusto + ' produto(s) sem custo cadastrado no Inova ficam fora do total.' : '') + '</p>';
+  }
+  document.addEventListener('click', (ev) => {
+    const t = ev.target; if (!t.closest) return;
+    const b = t.closest('[data-rpb]'), hz = t.closest('[data-rph]');
+    if (b) { RP.base = Number(b.dataset.rpb); document.querySelectorAll('[data-rpb]').forEach((x) => x.classList.toggle('on', x === b)); return desenharReposicao(); }
+    if (hz) { RP.hor = Number(hz.dataset.rph); document.querySelectorAll('[data-rph]').forEach((x) => x.classList.toggle('on', x === hz)); return desenharReposicao(); }
+    if (t.closest('#rpMais')) { RP.todos = !RP.todos; return desenharReposicao(); }
+    if (t.closest('#rpCopiar')) {
+      const l = RP.lista; if (!l.length) return;
+      const txt = 'Pedido de reposição · ' + ddmm(hoje()) + '\n' + l.map((r) => r.comprar + ' un · ' + r.k + (r.cu ? ' · ' + brlL(r.cu) : '')).join('\n') + '\n\nTotal estimado: ' + brlL(l.reduce((s, r) => s + r.total, 0));
+      const ok = () => { const bt = $('rpCopiar'); const o = bt.innerHTML; bt.textContent = 'Copiado ✓'; setTimeout(() => { bt.innerHTML = o; }, 1800); };
+      (navigator.clipboard ? navigator.clipboard.writeText(txt).then(ok) : Promise.reject()).catch(() => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (_) {} ta.remove(); });
+    }
+  });
 
   // ---- Som de venda no navegador ("ka-ching") ----
   const SOM = { ctx: null, ligado: true, pagos: new Set(), ativo: false };
