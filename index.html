@@ -3347,7 +3347,8 @@ dash.calc('hoje', {
     }
     const totE = jaVendido + novo, totS = saiAds + saiImp + saiFix;
     let acc = 0;
-    $('ljCaixaSub').textContent = 'Base: média dos últimos ' + nb + ' dias · cartão cai em ' + dCart + ' dias e a prazo em ' + dPrazo + ' dias';
+    const prazoTxt = (n) => (n === 1 ? 'no dia seguinte (D+1)' : 'em ' + n + ' dias (D+' + n + ')');
+    $('ljCaixaSub').textContent = 'Base: média dos últimos ' + nb + ' dias · cartão cai ' + prazoTxt(dCart) + ' · a prazo ' + prazoTxt(dPrazo);
     $('ljCaixa').innerHTML = '<div class="lj-mini"><div class="bom"><b>' + brl0(totE) + '</b><span>Deve entrar em 30 dias</span></div><div><b>' + brl0(jaVendido) + '</b><span>Já vendido no cartão/a prazo, a receber</span></div><div class="ruim"><b>' + brl0(totS) + '</b><span>Sai: despesas fixas ' + brl0(saiFix) + ' + anúncios ' + brl0(saiAds) + ' + ' + window.FC_IMPTXT() + ' ' + brl0(saiImp) + '</span></div><div class="' + (totE - totS >= 0 ? 'bom' : 'ruim') + '"><b>' + brl0(totE - totS) + '</b><span>Sobra antes dos fornecedores</span></div></div>' +
       '<table class="lj-t"><tr><th>Semana</th><th>Entra</th><th>Sai</th><th>Saldo acumulado</th></tr>' + sem.map((s) => { acc += s.ent - s.sai; return '<tr><td>' + ddmm(s.de) + ' a ' + ddmm(s.ate) + '</td><td>' + brl0(s.ent) + '</td><td>' + brl0(s.sai) + '</td><td class="' + (acc >= 0 ? 'bom' : 'ruim') + '">' + brl0(acc) + '</td></tr>'; }).join('') + '</table>' +
       '<p class="lj-av">' + (F.salario ? '' : '<b>Falta o salário dos farmacêuticos:</b> preencha em ⚙ Despesas fixas. ') + 'Ainda faltam os boletos dos fornecedores: entram quando o Inova liberar as notas de entrada na integração. Valores já descontam as taxas da maquininha. 13º e férias não entram aqui (são pagos no fim do ano e nas férias).' + (mlDiaV ? ' Inclui o Mercado Livre (média de ' + brl0(mlDiaV) + '/dia após tarifa).' : '') + '</p>';
