@@ -493,6 +493,82 @@ body.modo-ent .fc-troca{display:none}
 .lj-arrow{color:var(--fc-dim)}
 .lj-apply{border:0;border-radius:10px;padding:9px 16px;font:inherit;font-size:13px;font-weight:650;color:#0A0C11;background:linear-gradient(180deg,#fff,#DDE2EC);cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
 @media (max-width:640px){.lj-head{padding:18px 14px 14px;border-radius:18px}.lj-title{font-size:25px}.lj-head-top{align-items:flex-start}.lj-sep{display:none}.lj-tool{flex-direction:column;align-items:stretch;gap:8px;overflow:visible}.lj-seg{display:grid;width:100%}#ljPer{grid-template-columns:repeat(3,1fr)}#ljCanF{grid-template-columns:repeat(4,1fr)}.lj-seg .pd-chip{justify-content:center;padding:9px 6px;font-size:12.5px}.lj-head .lj-datas{width:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}.lj-head .lj-datas label{flex-direction:column;align-items:stretch;font-size:11.5px}.lj-head .lj-datas input{width:100%;min-width:0}.lj-arrow{display:none}.lj-apply{grid-column:1/-1;padding:11px}}
+
+/* ===== Acabamento premium (loja + topo) ===== */
+.fc{--ok:#34D399;--bad:#F87171;--warn:#F5C451}
+.fc-bar{flex-wrap:nowrap;padding:12px clamp(14px,3vw,32px);background:rgba(10,12,17,.66);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.fc-live{font-family:inherit;font-size:12.5px;font-weight:500;color:var(--fc-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fc-right{min-width:0}
+.fc-troca{height:38px;padding:0 13px;border-radius:11px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:var(--fc-text);font-weight:550;transition:background .15s,border-color .15s}
+.fc-troca:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.fc-troca .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ljSom{width:38px;padding:0;justify-content:center}
+#ljSom.off{color:var(--fc-dim)}#ljSom.off .ic{opacity:.55}
+#ljSom.off::after{content:"";position:absolute;width:18px;height:1.8px;background:currentColor;transform:rotate(-45deg);border-radius:2px}
+#ljSom{position:relative}
+@media (max-width:640px){.fc-troca .tx{display:none}.fc-troca{width:38px;padding:0;justify-content:center}.fc-live{max-width:44vw}.fc-live .mx{display:none}.fc-word span{display:none}.lj-nav{top:60px}}
+/* números */
+#ljKpis{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#ljKpis .lj-k{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;position:relative;min-width:0;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .18s,transform .18s}
+#ljKpis .lj-k:hover{border-color:rgba(255,255,255,.13)}
+#ljKpis .lj-k:focus-visible{outline:2px solid var(--fc-blue);outline-offset:2px}
+#ljKpis .lj-k.hero{grid-column:span 2;background:radial-gradient(120% 160% at 0% 0%,rgba(91,140,255,.16),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border-color:rgba(91,140,255,.22)}
+#ljKpis .rot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:500;color:var(--fc-muted)}
+#ljKpis b{display:block;margin:10px 0 4px;font-size:clamp(22px,2.1vw,27px);font-weight:650;letter-spacing:-.03em;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#ljKpis .hero b{font-size:clamp(28px,3vw,38px)}
+#ljKpis b.ok{color:var(--ok)}#ljKpis b.bad{color:var(--bad)}
+#ljKpis .cur{font-size:.52em;font-weight:600;color:var(--fc-muted);margin-right:.22em;letter-spacing:0;vertical-align:.32em}
+#ljKpis b.ok .cur,#ljKpis b.bad .cur{color:inherit;opacity:.7}
+#ljKpis .dec{font-size:.55em;color:var(--fc-muted);font-weight:600}
+#ljKpis small{font-size:12px;color:var(--fc-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ljKpis .det{display:none;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;line-height:1.45;color:var(--fc-muted)}
+#ljKpis .lj-k.open .det{display:block}
+.dl{font-style:normal;font-size:11.5px;font-weight:650;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.dl.up{color:var(--ok);background:rgba(52,211,153,.12)}.dl.dn{color:var(--bad);background:rgba(248,113,113,.12)}
+.lj-spark{display:block;width:100%;height:44px;margin-top:10px}
+@media (max-width:900px){#ljKpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* seções e navegação */
+.lj-nav{position:sticky;top:62px;z-index:4;display:flex;gap:4px;margin:2px 0 0;padding:6px;border-radius:14px;background:rgba(10,12,17,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.06);overflow-x:auto;scrollbar-width:none;width:fit-content;max-width:100%}
+.lj-nav::-webkit-scrollbar{display:none}
+.lj-nav a{flex:none;font-size:12.5px;font-weight:550;color:var(--fc-muted);text-decoration:none;padding:7px 12px;border-radius:9px;transition:background .15s,color .15s}
+.lj-nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+#lojaApp [id^="ljS-"],#ljKpis{scroll-margin-top:130px}
+#lojaApp .fc-wrap{gap:18px}
+.lj-sec{display:flex;align-items:center;gap:14px;margin:22px 2px 0;font-size:11.5px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--fc-dim)}
+.lj-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.09),transparent)}
+#lojaApp .fc-card{border-radius:18px;border:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.01));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+#lojaApp .fc-card h2{font-size:15px;font-weight:620;letter-spacing:-.01em}
+/* gráficos */
+.lj-chart-top{display:flex;gap:28px;margin-top:6px}
+.lj-chart-top b{display:block;font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.lj-chart-top b.ok{color:var(--ok)}
+.lj-chart-top span{font-size:12px;color:var(--fc-dim)}
+.lj-bars2{gap:4px;height:170px;padding-top:6px;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:100% 25%;background-position:0 6px}
+.lj-bars2 i{background:#2A3243;border-radius:0;transition:filter .15s}
+.lj-bars2 div i:first-child{border-radius:5px 5px 0 0}
+.lj-bars2 i.l{background:linear-gradient(180deg,#5EEAB0,#1F9D6B)}
+.lj-bars2 div:hover i{filter:brightness(1.25)}
+.lj-bars2 div.h i.l{background:linear-gradient(180deg,#8CF5C9,#34D399);box-shadow:0 0 18px rgba(52,211,153,.35)}
+.lj-bars div:hover::after{bottom:calc(100% + 8px);background:rgba(20,24,33,.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.45);padding:7px 10px;border-radius:10px;font-size:12px;font-weight:500}
+.lj-stack{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;margin-top:14px;background:rgba(255,255,255,.04)}
+.lj-stack i{display:block;height:100%}
+.lj-canais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.lj-canal{display:flex;gap:10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05)}
+.lj-canal .pt{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.lj-canal p{margin:0;font-size:12.5px;color:var(--fc-muted)}.lj-canal b{display:block;font-size:19px;font-weight:650;letter-spacing:-.02em;margin:3px 0 2px;font-variant-numeric:tabular-nums}
+.lj-canal small{font-size:11.5px;color:var(--fc-dim)}
+@media (max-width:640px){.lj-canais{grid-template-columns:1fr}.lj-chart-top{gap:18px}}
+/* carregando */
+.sk{height:14px;border-radius:7px;margin-top:12px;background:linear-gradient(90deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,.09) 40%,rgba(255,255,255,.04) 80%);background-size:300% 100%;animation:skm 1.4s ease-in-out infinite}
+.sk.w2{width:72%}.sk.w3{width:46%}
+.sk-k{min-height:108px;background:linear-gradient(90deg,rgba(255,255,255,.03) 0%,rgba(255,255,255,.07) 40%,rgba(255,255,255,.03) 80%)!important;background-size:300% 100%!important;animation:skm 1.4s ease-in-out infinite}
+@keyframes skm{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.sk,.sk-k{animation:none}}
+/* cores iguais em todo lugar */
+.lj-t .ruim,.lj-t td.ruim,.lj-mini .ruim b{color:var(--bad)}.lj-t .bom,.lj-t td.bom,.lj-mini .bom b{color:var(--ok)}
+.lj-mini div{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:12px}
+.lj-mini b{font-size:18px;font-weight:650;letter-spacing:-.02em}
+.lj-tag{background:rgba(248,113,113,.13);color:var(--bad)}
+.lj-share u i{background:#5B8CFF}
 .lj-datas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .lj-datas label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fc-muted)}
 .lj-datas input{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;color-scheme:dark}
@@ -529,7 +605,7 @@ body.modo-ent .fc-troca{display:none}
       <span class="fc-mark"><svg width="18" height="14.2" viewBox="0 0 282 223" aria-hidden="true"><polygon points="0,40 70,0 132,36 132,87 70,52 47,65 47,127 132,175 132,223 0,147" fill="#fff"/><polygon points="150,37 211,0 282,42 282,149 150,223 150,173 236,125 236,67 211,53 150,87" fill="#FFE500"/></svg></span>
       <div class="fc-word">farma<b>com</b><span>Loja física</span></div>
     </div>
-    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" aria-hidden="true"></span><span id="ljLive">Carregando…</span></div><button class="fc-troca" type="button" data-som="1" id="ljSom" title="Som de venda do site">🔔</button><button class="fc-troca" type="button" data-trocar="1">⇄ Trocar painel</button></div>
+    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" aria-hidden="true"></span><span id="ljLive">Carregando…</span></div><button class="fc-troca" type="button" data-som="1" id="ljSom" title="Som de venda do site"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><button class="fc-troca" type="button" data-trocar="1" aria-label="Trocar painel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4"/><path d="M20 7H8"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h12"/></svg><span class="tx">Trocar painel</span></button></div>
   </header>
   <div class="fc-wrap">
     <section class="lj-head" aria-label="Filtros do painel">
@@ -548,54 +624,55 @@ body.modo-ent .fc-troca{display:none}
       </div>
       <div class="lj-datas hide" id="ljDatas"><label>De <input type="date" id="ljDe"></label><span class="lj-arrow" aria-hidden="true">→</span><label>Até <input type="date" id="ljAte"></label><button class="lj-apply" type="button" id="ljAplicar">Aplicar</button></div>
     </section>
-    <div class="lj-kpis" id="ljKpis"></div>
-    <div class="fc-card"><h2>Vendas por canal</h2><p class="sub" id="ljCanSub">No período escolhido</p><div id="ljCan"></div></div>
-    <div class="fc-card"><h2>Este mês</h2><p class="sub" id="ljMesSub">Faturamento, projeção e comparação com o mês passado</p><div id="ljMes"></div></div>
-    <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias</p><div id="ljDias"></div></div>
-    <div class="lj-sec">Caixa e crescimento</div>
-    <div class="fc-card"><h2>Previsão de caixa · próximos 30 dias</h2><p class="sub" id="ljCaixaSub">Quanto deve entrar e sair, semana a semana</p><div id="ljCaixa"><p class="sub">Calculando…</p></div><details class="dfx" id="ljDfx"><summary>⚙ Despesas fixas (equipe, aluguel, contas)</summary><div id="ljDfxF"></div></details></div>
+    <nav class="lj-nav" aria-label="Seções"><a href="#ljKpis">Resumo</a><a href="#ljS-caixa">Caixa</a><a href="#ljS-cli">Clientes</a><a href="#ljS-mix">Mix e preço</a><a href="#ljS-est">Estoque</a></nav>
+    <div class="lj-kpis" id="ljKpis"><div class="lj-k sk-k hero"></div><div class="lj-k sk-k"></div><div class="lj-k sk-k"></div><div class="lj-k sk-k"></div><div class="lj-k sk-k"></div></div>
+    <div class="fc-card"><h2>Vendas por canal</h2><p class="sub" id="ljCanSub">No período escolhido</p><div id="ljCan"><div class="sk"></div><div class="sk w2"></div></div></div>
+    <div class="fc-card"><h2>Este mês</h2><p class="sub" id="ljMesSub">Faturamento, projeção e comparação com o mês passado</p><div id="ljMes"><div class="sk"></div><div class="sk w2"></div></div></div>
+    <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias</p><div id="ljDias"><div class="sk"></div><div class="sk w2"></div></div></div>
+    <div class="lj-sec" id="ljS-caixa"><span>Caixa e crescimento</span></div>
+    <div class="fc-card"><h2>Previsão de caixa · próximos 30 dias</h2><p class="sub" id="ljCaixaSub">Quanto deve entrar e sair, semana a semana</p><div id="ljCaixa"><div class="sk"></div><div class="sk w2"></div><div class="sk w3"></div></div><details class="dfx" id="ljDfx"><summary>⚙ Despesas fixas (equipe, aluguel, contas)</summary><div id="ljDfxF"></div></details></div>
     <div class="lj-g2">
-      <div class="fc-card"><h2>Mercado Livre</h2><p class="sub" id="ljMLSub">Vendas da conta no Mercado Livre no período escolhido</p><div id="ljML"><p class="sub">Carregando…</p></div></div>
-      <div class="fc-card"><h2>Clientes sumidos</h2><p class="sub">Compravam com frequência e não voltam há 30 dias ou mais</p><div id="ljSum"><p class="sub">Carregando…</p></div></div>
+      <div class="fc-card"><h2>Mercado Livre</h2><p class="sub" id="ljMLSub">Vendas da conta no Mercado Livre no período escolhido</p><div id="ljML"><div class="sk"></div><div class="sk w2"></div><div class="sk w3"></div></div></div>
+      <div class="fc-card"><h2>Clientes sumidos</h2><p class="sub">Compravam com frequência e não voltam há 30 dias ou mais</p><div id="ljSum"><div class="sk"></div><div class="sk w2"></div><div class="sk w3"></div></div></div>
     </div>
-    <div class="fc-card"><h2>Balcão x anúncio por bairro</h2><p class="sub">Vendas do balcão (clientes cadastrados) nos últimos 14 dias contra os 14 dias anteriores, com o gasto em anúncios de cada período</p><div id="ljBxA"><p class="sub">Carregando…</p></div></div>
-    <div class="lj-sec">Clientes e cesta</div>
+    <div class="fc-card"><h2>Balcão x anúncio por bairro</h2><p class="sub">Vendas do balcão (clientes cadastrados) nos últimos 14 dias contra os 14 dias anteriores, com o gasto em anúncios de cada período</p><div id="ljBxA"><div class="sk"></div><div class="sk w2"></div><div class="sk w3"></div></div></div>
+    <div class="lj-sec" id="ljS-cli"><span>Clientes e cesta</span></div>
     <div class="lj-g2">
-      <div class="fc-card"><h2>Clientes</h2><p class="sub">No período escolhido · cadastro no Inova</p><div id="ljCli"></div></div>
-      <div class="fc-card"><h2>Comprados juntos</h2><p class="sub">Pares que mais saem na mesma venda (30 dias): ideias de combo e de exposição</p><div id="ljPares"></div></div>
+      <div class="fc-card"><h2>Clientes</h2><p class="sub">No período escolhido · cadastro no Inova</p><div id="ljCli"><div class="sk"></div><div class="sk w2"></div></div></div>
+      <div class="fc-card"><h2>Comprados juntos</h2><p class="sub">Pares que mais saem na mesma venda (30 dias): ideias de combo e de exposição</p><div id="ljPares"><div class="sk"></div><div class="sk w2"></div></div></div>
     </div>
-    <div class="fc-card"><h2>Quando a loja vende</h2><p class="sub">Faturamento médio por dia da semana e hora (últimos 30 dias): use para escala de equipe e horário de promoção</p><div id="ljHeat"></div></div>
+    <div class="fc-card"><h2>Quando a loja vende</h2><p class="sub">Faturamento médio por dia da semana e hora (últimos 30 dias): use para escala de equipe e horário de promoção</p><div id="ljHeat"><div class="sk"></div><div class="sk w2"></div></div></div>
     <div class="lj-g2">
-      <div class="fc-card"><h2>Vendas por hora</h2><p class="sub" id="ljHoraSub">No período escolhido</p><div id="ljHoras"></div></div>
-      <div class="fc-card"><h2>Formas de pagamento</h2><p class="sub">Faturamento por forma</p><div id="ljPlanos"></div></div>
+      <div class="fc-card"><h2>Vendas por hora</h2><p class="sub" id="ljHoraSub">No período escolhido</p><div id="ljHoras"><div class="sk"></div><div class="sk w2"></div></div></div>
+      <div class="fc-card"><h2>Formas de pagamento</h2><p class="sub">Faturamento por forma</p><div id="ljPlanos"><div class="sk"></div><div class="sk w2"></div></div></div>
     </div>
-    <div class="fc-card"><h2>Produtos que mais faturaram</h2><p class="sub">No período escolhido</p><div id="ljProd"></div></div>
+    <div class="fc-card"><h2>Produtos que mais faturaram</h2><p class="sub">No período escolhido</p><div id="ljProd"><div class="sk"></div><div class="sk w2"></div></div></div>
     <div class="lj-g2">
-      <div class="fc-card"><h2>Vendedores</h2><p class="sub">Vendas, ticket e quanto vendeu abaixo do preço cheio (Desc.*)</p><div id="ljVend"></div></div>
-      <div class="fc-card"><h2>Por categoria</h2><p class="sub">Faturamento e margem</p><div id="ljGrupo"></div></div>
+      <div class="fc-card"><h2>Vendedores</h2><p class="sub">Vendas, ticket e quanto vendeu abaixo do preço cheio (Desc.*)</p><div id="ljVend"><div class="sk"></div><div class="sk w2"></div></div></div>
+      <div class="fc-card"><h2>Por categoria</h2><p class="sub">Faturamento e margem</p><div id="ljGrupo"><div class="sk"></div><div class="sk w2"></div></div></div>
     </div>
-    <div class="lj-sec">Mix e preço</div>
+    <div class="lj-sec" id="ljS-mix"><span>Mix e preço</span></div>
     <div class="lj-g2">
-      <div class="fc-card"><h2>Curva ABC</h2><p class="sub">Quantos produtos fazem o faturamento (30 dias)</p><div id="ljAbc"></div></div>
-      <div class="fc-card"><h2>Ofertas x preço normal</h2><p class="sub">Peso e margem das vendas em oferta</p><div id="ljOferta"></div></div>
-    </div>
-    <div class="lj-g2">
-      <div class="fc-card"><h2>Fabricantes</h2><p class="sub">Faturamento e margem no período: base para negociar com fornecedor</p><div id="ljFab"></div></div>
-      <div class="fc-card"><h2>Onde vai o desconto</h2><p class="sub">Produtos vendidos mais abaixo do preço cheio (PMC) no período</p><div id="ljDesc"></div></div>
-    </div>
-    <div class="lj-sec">Estoque</div>
-    <div class="fc-card"><h2>Estoque da loja</h2><p class="sub" id="ljEstSub">Catálogo do Inova</p><div id="ljEst"></div></div>
-    <div class="lj-g2">
-      <div class="fc-card"><h2>Rupturas</h2><p class="sub">Vendeu nos últimos 30 dias e está sem estoque: venda perdida</p><div id="ljRup"></div></div>
-      <div class="fc-card"><h2>Cobertura dos mais vendidos</h2><p class="sub">Quantos dias o estoque aguenta no ritmo dos últimos 30 dias</p><div id="ljCob"></div></div>
+      <div class="fc-card"><h2>Curva ABC</h2><p class="sub">Quantos produtos fazem o faturamento (30 dias)</p><div id="ljAbc"><div class="sk"></div><div class="sk w2"></div></div></div>
+      <div class="fc-card"><h2>Ofertas x preço normal</h2><p class="sub">Peso e margem das vendas em oferta</p><div id="ljOferta"><div class="sk"></div><div class="sk w2"></div></div></div>
     </div>
     <div class="lj-g2">
-      <div class="fc-card"><h2>Estoque parado</h2><p class="sub">Com estoque e sem venda há mais de 90 dias: dinheiro parado na prateleira</p><div id="ljPar"></div></div>
-      <div class="fc-card"><h2>Estoque por seção</h2><p class="sub">Capital investido (a preço de custo)</p><div id="ljSecao"></div></div>
+      <div class="fc-card"><h2>Fabricantes</h2><p class="sub">Faturamento e margem no período: base para negociar com fornecedor</p><div id="ljFab"><div class="sk"></div><div class="sk w2"></div></div></div>
+      <div class="fc-card"><h2>Onde vai o desconto</h2><p class="sub">Produtos vendidos mais abaixo do preço cheio (PMC) no período</p><div id="ljDesc"><div class="sk"></div><div class="sk w2"></div></div></div>
+    </div>
+    <div class="lj-sec" id="ljS-est"><span>Estoque</span></div>
+    <div class="fc-card"><h2>Estoque da loja</h2><p class="sub" id="ljEstSub">Catálogo do Inova</p><div id="ljEst"><div class="sk"></div><div class="sk w2"></div></div></div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Rupturas</h2><p class="sub">Vendeu nos últimos 30 dias e está sem estoque: venda perdida</p><div id="ljRup"><div class="sk"></div><div class="sk w2"></div></div></div>
+      <div class="fc-card"><h2>Cobertura dos mais vendidos</h2><p class="sub">Quantos dias o estoque aguenta no ritmo dos últimos 30 dias</p><div id="ljCob"><div class="sk"></div><div class="sk w2"></div></div></div>
     </div>
     <div class="lj-g2">
-      <div class="fc-card"><h2>Repor estoque</h2><p class="sub">Vendidos nos últimos 7 dias com estoque baixo</p><div id="ljRepor"></div></div>
-      <div class="fc-card"><h2>Vendidos abaixo do custo</h2><p class="sub">No período escolhido</p><div id="ljPrej"></div></div>
+      <div class="fc-card"><h2>Estoque parado</h2><p class="sub">Com estoque e sem venda há mais de 90 dias: dinheiro parado na prateleira</p><div id="ljPar"><div class="sk"></div><div class="sk w2"></div></div></div>
+      <div class="fc-card"><h2>Estoque por seção</h2><p class="sub">Capital investido (a preço de custo)</p><div id="ljSecao"><div class="sk"></div><div class="sk w2"></div></div></div>
+    </div>
+    <div class="lj-g2">
+      <div class="fc-card"><h2>Repor estoque</h2><p class="sub">Vendidos nos últimos 7 dias com estoque baixo</p><div id="ljRepor"><div class="sk"></div><div class="sk w2"></div></div></div>
+      <div class="fc-card"><h2>Vendidos abaixo do custo</h2><p class="sub">No período escolhido</p><div id="ljPrej"><div class="sk"></div><div class="sk w2"></div></div></div>
     </div>
     <p class="lj-av" id="ljAviso"></p>
   </div>
@@ -608,7 +685,7 @@ body.modo-ent .fc-troca{display:none}
       <span class="fc-mark"><svg width="18" height="14.2" viewBox="0 0 282 223" aria-hidden="true"><polygon points="0,40 70,0 132,36 132,87 70,52 47,65 47,127 132,175 132,223 0,147" fill="#fff"/><polygon points="150,37 211,0 282,42 282,149 150,223 150,173 236,125 236,67 211,53 150,87" fill="#FFE500"/></svg></span>
       <div class="fc-word">farma<b>com</b><span>Bairros</span></div>
     </div>
-    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" aria-hidden="true"></span><span id="brLive">Carregando…</span></div><button class="fc-troca" type="button" data-trocar="1">⇄ Trocar painel</button></div>
+    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" aria-hidden="true"></span><span id="brLive">Carregando…</span></div><button class="fc-troca" type="button" data-trocar="1" aria-label="Trocar painel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4"/><path d="M20 7H8"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h12"/></svg><span class="tx">Trocar painel</span></button></div>
   </header>
   <div class="fc-wrap">
     <div class="fc-hello"><div class="fc-eyebrow">Mapa de vendas por bairro · Barra do Garças, Pontal do Araguaia e Aragarças</div></div>
@@ -652,7 +729,7 @@ body.modo-ent .fc-troca{display:none}
       <span class="fc-mark"><svg width="18" height="14.2" viewBox="0 0 282 223" aria-hidden="true"><polygon points="0,40 70,0 132,36 132,87 70,52 47,65 47,127 132,175 132,223 0,147" fill="#fff"/><polygon points="150,37 211,0 282,42 282,149 150,223 150,173 236,125 236,67 211,53 150,87" fill="#FFE500"/></svg></span>
       <div class="fc-word">farma<b>com</b><span>RC Farma</span></div>
     </div>
-    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" id="fcPulse" aria-hidden="true"></span><span id="fcLive">Conectando…</span></div><button class="fc-troca" type="button" data-trocar="1">⇄ Trocar</button><button class="fc-gear" id="fcMenu" aria-label="Menu" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div>
+    <div class="fc-right"><div class="fc-live"><span class="fc-pulse" id="fcPulse" aria-hidden="true"></span><span id="fcLive">Conectando…</span></div><button class="fc-troca" type="button" data-trocar="1" aria-label="Trocar painel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4"/><path d="M20 7H8"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h12"/></svg><span class="tx">Trocar</span></button><button class="fc-gear" id="fcMenu" aria-label="Menu" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div>
   </header>
 
   <div class="fc-wrap">
@@ -2812,7 +2889,7 @@ dash.calc('hoje', {
   }
   document.addEventListener('click', (ev) => {
     const sb2 = ev.target.closest && ev.target.closest('[data-som]');
-    if (sb2) { SOM.ligado = !SOM.ligado; try { localStorage.setItem('farmacom_som', SOM.ligado ? 'on' : 'off'); } catch (_) {} sb2.textContent = SOM.ligado ? '🔔' : '🔕'; if (SOM.ligado) kaching(); return; }
+    if (sb2) { SOM.ligado = !SOM.ligado; try { localStorage.setItem('farmacom_som', SOM.ligado ? 'on' : 'off'); } catch (_) {} sb2.classList.toggle('off', !SOM.ligado); if (SOM.ligado) kaching(); return; }
     const t = ev.target.closest && ev.target.closest('[data-painel],[data-trocar]'); if (!t) return;
     if (t.dataset.trocar) { numerosEscolha(); return mostrar('escolha'); }
     mostrar(t.dataset.painel);
@@ -2863,7 +2940,7 @@ dash.calc('hoje', {
       L.itens = L.canal === 'todos' ? todos : todos.filter((x) => x.canal === L.canal);
       if (!L.estoqueEm || Date.now() - L.estoqueEm > 10 * 60e3) { L.estoque = await carregarEstoque(); L.estoqueEm = Date.now(); }
       const ult = todos.reduce((m, x) => (x.em > m ? x.em : m), '');
-      $('ljLive').textContent = 'Inova · ' + (ult ? 'última venda ' + hm(ult) : 'sem vendas ainda');
+      $('ljLive').innerHTML = 'Atualizado ' + hm(Date.now()) + (ult ? '<span class="mx"> · última venda ' + hm(ult) + '</span>' : '');
       desenharLoja();
       carregarExtrasLoja().catch((e) => console.error('extras', e));
     } catch (e) { $('ljLive').textContent = 'Erro: ' + (e.message || e); }
@@ -2897,12 +2974,13 @@ dash.calc('hoje', {
   }
   const varTxt = (a, b) => { if (!b) return ''; const v = a / b - 1; return '<small class="' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '▲ ' : '▼ ') + Math.abs(v * 100).toFixed(0) + '%'; };
   const CANAIS = { balcao: 'Balcão', entrega: 'Entrega do balcão', site: 'Site (Nuvemshop)' };
-  const CORC = { balcao: 'var(--fc-blue)', entrega: '#FFC83D', site: 'var(--fc-green)' };
+  const CORC = { balcao: '#5B8CFF', entrega: '#F5C451', site: '#34D399' };
   function desenharCanais(P) {
     const sel = (L.todos || []).filter((x) => x.dia >= P.ini && x.dia <= P.fim), r = resumoL(sel);
     const gs = ['balcao', 'entrega', 'site'].map((k) => ({ k, ...resumoL(sel.filter((x) => x.canal === k)) }));
-    $('ljCanSub').textContent = 'Total de todas as vendas no Inova: ' + brlL(r.fat) + ' · ' + r.vendas + (r.vendas === 1 ? ' venda' : ' vendas') + ' · lucro ' + brl0(r.lucro) + ' · ' + window.FC_IMPTXT() + ' ' + brl0(r.fat * window.FC_IMPOSTO) + ' · taxas ' + brl0(r.taxa);
-    $('ljCan').innerHTML = '<div class="lj-share">' + gs.map((g) => '<div><p><span><i style="display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:' + CORC[g.k] + '"></i>' + CANAIS[g.k] + '</span><b>' + brlL(g.fat) + ' · ' + pct(r.fat ? g.fat / r.fat : 0) + '</b></p><u><i style="width:' + (r.fat ? g.fat / r.fat * 100 : 0) + '%;background:' + CORC[g.k] + '"></i></u><p class="sub" style="margin:3px 0 0">' + g.vendas + (g.vendas === 1 ? ' venda' : ' vendas') + ' · ticket ' + brlL(g.ticket) + ' · margem ' + pct(g.margem) + '</p></div>').join('') + '</div>';
+    $('ljCanSub').textContent = brl0(r.fat) + ' em ' + r.vendas + (r.vendas === 1 ? ' venda' : ' vendas') + ' no período';
+    $('ljCan').innerHTML = '<div class="lj-stack">' + gs.filter((g) => g.fat > 0).map((g) => '<i style="width:' + (g.fat / r.fat * 100) + '%;background:' + CORC[g.k] + '" title="' + CANAIS[g.k] + ' · ' + pct(g.fat / r.fat) + '"></i>').join('') + '</div>' +
+      '<div class="lj-canais">' + gs.map((g) => '<div class="lj-canal"><span class="pt" style="background:' + CORC[g.k] + '"></span><div><p>' + CANAIS[g.k] + '</p><b>' + brl0(g.fat) + '</b><small>' + pct(r.fat ? g.fat / r.fat : 0) + ' · ' + g.vendas + (g.vendas === 1 ? ' venda' : ' vendas') + ' · margem ' + pct(g.margem) + '</small></div></div>').join('') + '</div>';
     document.querySelectorAll('#ljCanF [data-lc]').forEach((b) => b.classList.toggle('on', b.dataset.lc === L.canal));
   }
   document.addEventListener('click', (ev) => {
@@ -2911,6 +2989,33 @@ dash.calc('hoje', {
     $('ljEye').textContent = L.canal === 'todos' ? 'Balcão, entregas e site em um só lugar' : 'Mostrando só ' + CANAIS[L.canal].toLowerCase();
     desenharLoja();
   });
+  // cartões de número (formato limpo, variação em etiqueta, detalhe ao tocar)
+  const fmtL = (v, f) => { const n = num(v); if (f === 'int') return Math.round(n).toLocaleString('pt-BR'); const neg = n < 0 ? '−' : ''; const a = Math.abs(n);
+    if (f === 'brlc') { const [i, d] = a.toFixed(2).split('.'); return neg + '<span class="cur">R$</span>' + Number(i).toLocaleString('pt-BR') + '<span class="dec">,' + d + '</span>'; }
+    return neg + '<span class="cur">R$</span>' + Math.round(a).toLocaleString('pt-BR'); };
+  function kpiL(o) {
+    return '<button type="button" class="lj-k' + (o.hero ? ' hero' : '') + '" aria-expanded="false"><span class="rot">' + o.rot + (o.dl || '') + '</span><b class="cu' + (o.cor ? ' ' + o.cor : '') + '" data-v="' + num(o.v) + '" data-f="' + o.f + '">' + fmtL(o.v, o.f) + '</b><small>' + esc(o.sub || '') + '</small>' + (o.extra || '') + '<span class="det">' + esc(o.det || '') + '</span></button>';
+  }
+  document.addEventListener('click', (ev) => { const k = ev.target.closest && ev.target.closest('#ljKpis .lj-k'); if (!k) return; const ab = !k.classList.contains('open'); k.classList.toggle('open', ab); k.setAttribute('aria-expanded', ab); });
+  function contarL(box) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    box.querySelectorAll('.cu').forEach((el) => {
+      const alvo = num(el.dataset.v), f = el.dataset.f, ant = num(L.kAnt?.[el.parentElement.querySelector('.rot').firstChild.textContent] ?? 0);
+      (L.kAnt = L.kAnt || {})[el.parentElement.querySelector('.rot').firstChild.textContent] = alvo;
+      if (ant === alvo) return;
+      const t0 = performance.now(), dur = 700;
+      const passo = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.innerHTML = fmtL(ant + (alvo - ant) * e, f); if (p < 1) requestAnimationFrame(passo); };
+      requestAnimationFrame(passo);
+    });
+  }
+  function sparkFat(I, n) {
+    const ds = []; for (let i = n - 1; i >= 0; i--) ds.push(diaMenos(i));
+    const m = new Map(ds.map((d) => [d, 0])); for (const x of I) if (m.has(x.dia)) m.set(x.dia, m.get(x.dia) + num(x.liquido));
+    const vs = [...m.values()], mx = Math.max(1, ...vs), W = 240, H = 44;
+    const pts = vs.map((v, i) => [(i / Math.max(1, vs.length - 1)) * W, H - 4 - (v / mx) * (H - 8)]);
+    const ln = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    return '<svg class="lj-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ljSpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B8CFF" stop-opacity=".35"/><stop offset="1" stop-color="#5B8CFF" stop-opacity="0"/></linearGradient></defs><path d="' + ln + ' L' + W + ' ' + H + ' L0 ' + H + 'Z" fill="url(#ljSpG)"/><path d="' + ln + '" fill="none" stroke="#7FA6FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+  }
   function desenharLoja() {
     const I = L.itens, h = hoje(), P = periodoL(), ini = P.ini, fim = P.fim, ndias = nDias(ini, fim);
     desenharCanais(P);
@@ -2924,20 +3029,26 @@ dash.calc('hoje', {
     if (!P.hoje && primeiroDia > somaDia(P.cIni, 1)) ant = []; // comparação ainda sem histórico completo
     const r = resumoL(sel), ra = resumoL(ant);
     const lbl = P.hoje ? 'vs ' + ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'][new Date(Date.now() - OFF).getUTCDay()] + ' passada até agora' : 'vs ' + P.cTxt;
+    const lq = r.lucro - r.fat * window.FC_IMPOSTO - r.taxa;
+    const dl = (a, b) => { if (!b) return ''; const v = a / b - 1; return '<em class="dl ' + (v >= 0 ? 'up' : 'dn') + '" title="' + esc(lbl) + '">' + (v >= 0 ? '▲' : '▼') + ' ' + Math.abs(v * 100).toFixed(0) + '%</em>'; };
+    const sp = sparkFat(I, P.hoje ? 14 : Math.min(30, Math.max(7, ndias)));
     $('ljKpis').innerHTML =
-      '<div class="lj-k"><span>Faturamento</span><b>' + brlL(r.fat) + '</b>' + (varTxt(r.fat, ra.fat) ? varTxt(r.fat, ra.fat) + ' ' + lbl + '</small>' : '<small>' + lbl + ': histórico carregando</small>') + '</div>' +
-      '<div class="lj-k"><span>Lucro bruto</span><b style="color:var(--fc-green)">' + brlL(r.lucro) + '</b><small>margem ' + pct(r.margem) + '</small></div>' +
-      '<div class="lj-k"><span>Lucro líquido</span><b style="color:' + (r.lucro - r.fat * window.FC_IMPOSTO - r.taxa >= 0 ? 'var(--fc-green)' : '#FF3B47') + '">' + brlL(r.lucro - r.fat * window.FC_IMPOSTO - r.taxa) + '</b><small>− ' + window.FC_IMPTXT() + ' ' + brl0(r.fat * window.FC_IMPOSTO) + ' − taxas ' + brl0(r.taxa) + ' · antes de despesas fixas</small></div>' +
-      '<div class="lj-k"><span>Vendas</span><b>' + r.vendas + '</b>' + (varTxt(r.vendas, ra.vendas) ? varTxt(r.vendas, ra.vendas) + ' ' + lbl + '</small>' : '<small>' + pct(r.cli) + ' com cliente cadastrado</small>') + '</div>' +
-      '<div class="lj-k"><span>Ticket médio</span><b>' + brlL(r.ticket) + '</b><small>abaixo do preço cheio (PMC): ' + brl0(r.desc) + ' · ' + pct(r.bruto ? r.desc / r.bruto : 0) + '</small></div>';
+      kpiL({ hero: true, rot: 'Faturamento', v: r.fat, f: 'brl', dl: dl(r.fat, ra.fat), sub: ra.fat ? lbl : 'histórico carregando', det: r.vendas + ' vendas · ' + brl0(r.bruto) + ' a preço cheio', extra: sp }) +
+      kpiL({ rot: 'Lucro bruto', v: r.lucro, f: 'brl', cor: 'ok', sub: 'margem ' + pct(r.margem), det: 'Venda − custo médio do Inova' }) +
+      kpiL({ rot: 'Lucro líquido', v: lq, f: 'brl', cor: lq >= 0 ? 'ok' : 'bad', sub: 'antes das despesas fixas', det: '− ' + window.FC_IMPTXT() + ' ' + brl0(r.fat * window.FC_IMPOSTO) + ' − taxas da maquininha ' + brl0(r.taxa) }) +
+      kpiL({ rot: 'Vendas', v: r.vendas, f: 'int', dl: dl(r.vendas, ra.vendas), sub: pct(r.cli) + ' com cadastro', det: lbl }) +
+      kpiL({ rot: 'Ticket médio', v: r.ticket, f: 'brlc', sub: 'desconto ' + pct(r.bruto ? r.desc / r.bruto : 0), det: 'Abaixo do preço cheio (PMC): ' + brl0(r.desc) });
+    contarL($('ljKpis'));
     // por dia (30 dias)
     const dias = []; for (let i = 29; i >= 0; i--) dias.push(diaMenos(i));
     const pd = new Map(dias.map((d) => [d, { f: 0, l: 0 }]));
     for (const x of I) { const g = pd.get(x.dia); if (g) { g.f += num(x.liquido); g.l += num(x.liquido) - num(x.custo); } }
     const mx = Math.max(1, ...[...pd.values()].map((g) => g.f));
     const nomeDia = (d) => ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date(d + 'T12:00:00Z').getUTCDay()];
-    $('ljDias').innerHTML = '<div class="lj-bars">' + dias.map((d) => { const g = pd.get(d); return '<div class="' + (d === h ? 'h' : '') + '" data-t="' + nomeDia(d) + ' ' + d.slice(8) + '/' + d.slice(5, 7) + ': ' + brl0(g.f) + ' · lucro ' + brl0(g.l) + '"><i style="height:' + ((g.f - Math.max(0, g.l)) / mx * 100) + '%"></i><i class="l" style="height:' + (Math.max(0, g.l) / mx * 100) + '%"></i></div>'; }).join('') + '</div>' +
-      '<div class="lj-ax"><span>' + dias[0].slice(8) + '/' + dias[0].slice(5, 7) + '</span><span>hoje</span></div><div class="lj-leg"><span><i style="background:var(--fc-green)"></i>Lucro</span><span><i style="background:#2a3446"></i>Custo dos produtos</span></div>';
+    const sumF = [...pd.values()].reduce((a, g) => a + g.f, 0), sumL = [...pd.values()].reduce((a, g) => a + g.l, 0);
+    $('ljDias').innerHTML = '<div class="lj-chart-top"><div><b>' + brl0(sumF) + '</b><span>faturado em 30 dias</span></div><div><b class="ok">' + brl0(sumL) + '</b><span>de lucro bruto</span></div></div>' +
+      '<div class="lj-bars lj-bars2">' + dias.map((d) => { const g = pd.get(d); return '<div class="' + (d === h ? 'h' : '') + '" data-t="' + nomeDia(d) + ' ' + d.slice(8) + '/' + d.slice(5, 7) + ' · ' + brl0(g.f) + ' · lucro ' + brl0(g.l) + '"><i style="height:' + ((g.f - Math.max(0, g.l)) / mx * 100) + '%"></i><i class="l" style="height:' + (Math.max(0, g.l) / mx * 100) + '%"></i></div>'; }).join('') + '</div>' +
+      '<div class="lj-ax"><span>' + dias[0].slice(8) + '/' + dias[0].slice(5, 7) + '</span><span>' + dias[15].slice(8) + '/' + dias[15].slice(5, 7) + '</span><span>hoje</span></div><div class="lj-leg"><span><i style="background:linear-gradient(180deg,#5EEAB0,#1F9D6B)"></i>Lucro bruto</span><span><i style="background:#2A3243"></i>Custo dos produtos</span></div>';
     // por hora
     const hs = []; for (let i = 7; i <= 22; i++) hs.push(i);
     const ph = new Map(hs.map((x) => [x, 0]));
@@ -3294,7 +3405,7 @@ dash.calc('hoje', {
   }
   async function iniciarSomVendas() {
     if (SOM.ativo || MODO !== 'dono') return; SOM.ativo = true;
-    const bs = $('ljSom'); if (bs) bs.textContent = SOM.ligado ? '🔔' : '🔕';
+    const bs = $('ljSom'); if (bs) bs.classList.toggle('off', !SOM.ligado);
     const h0 = new Date(Date.parse(hoje() + 'T00:00:00Z') + OFF - 864e5).toISOString();
     const { data } = await sb.from('pedidos').select('id').eq('pago', true).gte('criado', h0);
     for (const p of data || []) SOM.pagos.add(String(p.id));
