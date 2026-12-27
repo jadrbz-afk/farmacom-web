@@ -582,7 +582,7 @@ body.modo-ent .fc-troca{display:none}
 .cv.A{background:rgba(52,211,153,.14);color:var(--ok)}.cv.B{background:rgba(91,140,255,.14);color:#8FB2FF}.cv.C{background:rgba(255,255,255,.07);color:var(--fc-muted)}
 .rp-t td.qt{font-weight:700;color:#fff}.rp-t td.urg{color:var(--bad)}.rp-t td.at{color:var(--warn)}
 .rp-mais{margin-top:10px}
-@media (max-width:760px){.rp-k{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-t th:nth-child(4),.rp-t td:nth-child(4),.rp-t th:nth-child(6),.rp-t td:nth-child(6){display:none}}
+@media (max-width:760px){.rp-ctl{gap:12px}.rp-ctl>div{width:100%}.rp-ctl .lj-seg{display:grid;width:100%}#rpBase,#rpHor{grid-template-columns:repeat(4,1fr)}#rpUrg{grid-template-columns:repeat(2,1fr)}.rp-ctl .lj-seg .pd-chip{justify-content:center;padding:9px 4px}.rp-k{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-t th:nth-child(4),.rp-t td:nth-child(4),.rp-t th:nth-child(6),.rp-t td:nth-child(6){display:none}}
 .rp-busca-w{order:3;flex:1 1 260px;min-width:220px}
 .rp-busca{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px 0 12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 2px rgba(0,0,0,.35);transition:border-color .15s,box-shadow .15s}
 .rp-busca:focus-within{border-color:rgba(91,140,255,.55);box-shadow:0 0 0 3px rgba(91,140,255,.15)}
@@ -592,6 +592,14 @@ body.modo-ent .fc-troca{display:none}
 .rp-busca button{border:0;background:rgba(255,255,255,.08);color:var(--fc-muted);width:22px;height:22px;border-radius:50%;font-size:11px;cursor:pointer}
 .rp-t td.ok2{color:var(--fc-dim)}
 .rp-t mark{background:rgba(245,196,81,.22);color:inherit;border-radius:3px;padding:0 1px}
+.ug{display:inline-block;font-size:11px;font-weight:650;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ug.u1{color:#FCA5A5;background:rgba(248,113,113,.16);box-shadow:inset 0 0 0 1px rgba(248,113,113,.3)}.ug.u2{color:var(--warn);background:rgba(245,196,81,.13)}.ug.u3{color:#8FB2FF;background:rgba(91,140,255,.13)}.ug.u4{color:var(--fc-muted);background:rgba(255,255,255,.06)}
+.rp-t td:first-child{white-space:normal}.rp-t td:first-child{max-width:340px;width:40%}
+.rp-sub{display:block;margin-top:3px;font-size:11.5px;color:#8FB2FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-tot{display:block;font-size:10.5px;color:var(--fc-dim);font-weight:500;margin-top:2px}
+.rp-k div.crit{background:rgba(248,113,113,.06);border-color:rgba(248,113,113,.22)}.rp-k div.crit b{color:var(--bad)}
+.rp-k div.eco b{color:#8FB2FF}
+@media (max-width:760px){.rp-t th:nth-child(3),.rp-t td:nth-child(3){display:none}.rp-t th:nth-child(4),.rp-t td:nth-child(4),.rp-t th:nth-child(6),.rp-t td:nth-child(6){display:table-cell}.rp-t th:nth-child(5),.rp-t td:nth-child(5),.rp-t th:nth-child(7),.rp-t td:nth-child(7){display:none}}
 .lj-datas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .lj-datas label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fc-muted)}
 .lj-datas input{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;color-scheme:dark}
@@ -667,6 +675,7 @@ body.modo-ent .fc-troca{display:none}
       </div>
       <div class="rp-ctl">
         <div><span class="rp-lb">Base de vendas</span><div class="lj-seg" id="rpBase"><button class="pd-chip" data-rpb="1">Hoje</button><button class="pd-chip" data-rpb="7">7 dias</button><button class="pd-chip" data-rpb="15">15 dias</button><button class="pd-chip on" data-rpb="30">30 dias</button></div></div>
+        <div><span class="rp-lb">Mostrar</span><div class="lj-seg" id="rpUrg"><button class="pd-chip on" data-rpu="0">Todos</button><button class="pd-chip" data-rpu="1">Só urgentes</button></div></div>
         <div class="rp-busca-w"><span class="rp-lb">Procurar produto</span><label class="rp-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="rpBusca" placeholder="Nome ou fabricante" autocomplete="off" enterkeyhint="search"><button type="button" id="rpLimpa" aria-label="Limpar busca" hidden>✕</button></label></div>
         <div><span class="rp-lb">Comprar para</span><div class="lj-seg" id="rpHor"><button class="pd-chip" data-rph="1">1 dia</button><button class="pd-chip on" data-rph="7">7 dias</button><button class="pd-chip" data-rph="15">15 dias</button><button class="pd-chip" data-rph="30">30 dias</button></div></div>
       </div>
@@ -3149,7 +3158,7 @@ dash.calc('hoje', {
   async function carregarEstoque() {
     const out = [];
     for (let de = 0; de < 40000; de += 1000) {
-      const { data, error } = await sb.from('estoque_produtos').select('codigo,nome,grupo,secao,fabricante,receita,tipo_receita,estoque,preco,custo,ultima_venda').order('codigo').range(de, de + 999);
+      const { data, error } = await sb.from('estoque_produtos').select('codigo,nome,grupo,secao,fabricante,principio,receita,tipo_receita,estoque,preco,custo,ultima_venda').order('codigo').range(de, de + 999);
       if (error) return out; out.push(...data); if (data.length < 1000) break;
     }
     return out;
@@ -3394,6 +3403,19 @@ dash.calc('hoje', {
   // ---- Reposição: o que comprar, quanto e quanto custa ----
   const RP = { base: 30, hor: 7, lista: [], todos: false, q: '' };
   const semAc = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // chave de equivalência: mesmo princípio ativo + mesma concentração + mesma forma (outra marca serve de substituta)
+  const FORMAS = [['COMPRIMIDO', /\b(COMP|CPR|CP|COMPRIMIDOS?|DRG|DRAGEAS?)\b/], ['CAPSULA', /\b(CAPS?|CAPSULAS?)\b/], ['GOTAS', /\b(GTS|GOTAS)\b/], ['XAROPE', /\b(XPE|XAROPE)\b/], ['SUSPENSAO', /\b(SUSP|SUSPENSAO)\b/], ['SOLUCAO', /\b(SOL|SOLUCAO|SOL ORAL)\b/], ['INJETAVEL', /\b(AMP|INJ|INJETAVEL|FA)\b/], ['CREME', /\b(CREME|CR|CREM)\b/], ['POMADA', /\b(POM|POMADA)\b/], ['GEL', /\bGEL\b/], ['SPRAY', /\b(SPRAY|AEROSSOL)\b/], ['COLIRIO', /\bCOLIRIO\b/], ['SACHE', /\b(SACHE|SACH|ENV)\b/]];
+  function chaveEq(p) {
+    const SAL = /\b(cloridrato|dicloridrato|succinato|maleato|mesilato|besilato|fumarato|tartarato|citrato|sulfato|acetato|fosfato|bromidrato|hemifumarato|valerato|propionato|sodico|sodica|potassico|potassica|calcico|calcica|monoidratado|di-hidratado|diidratado|hidratado|de|do|da|e)\b/g;
+    const pr = semAc(p.principio || '').replace(/[^a-z0-9+ ]/g, ' ').replace(SAL, ' ').replace(/\s+/g, ' ').trim();
+    if (!pr || pr.length < 3) return null;
+    const n = semAc(p.nome || '').toUpperCase();
+    // só a dose (mg, mcg, g, UI, %, mg/ml); volume da embalagem (ex.: 120 ML) não entra
+    const conc = (n.match(/\d+(?:[.,]\d+)?\s*(?:MG|MCG|GR|G|UI|%)(?:\s*\/\s*\d*(?:[.,]\d+)?\s*(?:ML|G))?/g) || []).map((x) => x.replace(/\s+/g, '').replace(',', '.').replace('GR', 'G')).join('+');
+    const f = (FORMAS.find(([, re]) => re.test(n)) || ['?'])[0];
+    return pr + '|' + conc + '|' + f;
+  }
+  const URG = { 1: ['Crítico', 'u1'], 2: ['Alto', 'u2'], 3: ['Tem outra marca', 'u3'], 4: ['Normal', 'u4'] };
   function desenharReposicao() {
     const box = $('rpCorpo'); if (!box) return;
     const E2 = L.estoque || [];
@@ -3404,48 +3426,80 @@ dash.calc('hoje', {
     for (const x of L.todos || []) {
       if (x.dia < ini || x.dia > h) continue;
       if (/TAXA\s*(DE\s*)?ENTREGA/i.test(String(x.produto || ''))) continue;
-      const g = v.get(x.produto) || { qtd: 0, fat: 0, custo: 0, dias: new Set() };
-      g.qtd += num(x.qtd); g.fat += num(x.liquido); g.custo += num(x.custo); g.dias.add(x.dia); v.set(x.produto, g);
+      const g = v.get(x.produto) || { qtd: 0, fat: 0, custo: 0 };
+      g.qtd += num(x.qtd); g.fat += num(x.liquido); g.custo += num(x.custo); v.set(x.produto, g);
     }
+    // grupos de equivalentes (mesmo princípio ativo, concentração e forma)
+    if (L.eqDe !== E2) { L.eqDe = E2; L.eq = new Map(); for (const p of E2) { const k = chaveEq(p); if (!k) continue; p._eq = k; (L.eq.get(k) || L.eq.set(k, []).get(k)).push(p); } }
     // curva ABC pelo faturamento do período
     const ord = [...v.entries()].sort((a, b) => b[1].fat - a[1].fat), tot = ord.reduce((s, [, g]) => s + g.fat, 0);
     let acc = 0; const curva = new Map(); for (const [k, g] of ord) { acc += g.fat; curva.set(k, acc <= tot * 0.8 || curva.size === 0 ? 'A' : acc <= tot * 0.95 ? 'B' : 'C'); }
     const seg = { A: 0.3, B: 0.15, C: 0 }; // estoque de segurança por curva
-    let custoGiro = 0; const lista = [], achados = [];
+    let custoGiro = 0, economia = 0; const lista = [], achados = [];
     const termos = semAc(RP.q).split(/\s+/).filter(Boolean);
-    const casa = (nome, fab) => { const t = semAc(nome + ' ' + fab); return termos.every((w) => t.includes(w)); };
-    const linha = (k, g, p) => {
+    const casa = (nome, fab, pr) => { const t = semAc(nome + ' ' + fab + ' ' + (pr || '')); return termos.every((w) => t.includes(w)); };
+    const usado = new Map(); // quanto da sobra de outras marcas já foi usado por produtos mais vendidos do mesmo grupo
+    const linha = (k, g, p, cons) => {
       const est = num(p.estoque), cu = num(p.custo) || (g && g.qtd ? g.custo / g.qtd : 0);
       const qtd = g ? g.qtd : 0, md = qtd / nb, c = curva.get(k) || 'C';
       const alvo = Math.ceil(md * RP.hor * (1 + seg[c]));
-      const comprar = est > 30 ? 0 : Math.max(0, alvo - Math.max(0, est));
-      return { k, c: g ? c : '–', vend: qtd, est, md, dura: md ? Math.max(0, est) / md : 999, comprar, cu, total: comprar * cu, fab: p.fabricante || '', rx: !!p.tipo_receita, acima: est > 30 };
+      const bruto = est > 30 ? 0 : Math.max(0, alvo - Math.max(0, est));
+      // outras marcas do mesmo medicamento: o que sobra delas depois da própria venda no período de compra
+      const irmaos = p._eq ? (L.eq.get(p._eq) || []).filter((o) => o !== p && num(o.estoque) > 0) : [];
+      const subs = irmaos.map((o) => { const go = v.get(o.nome), mdo = go ? go.qtd / nb : 0; return { nome: o.nome, fab: o.fabricante || '', est: num(o.estoque), sobra: Math.max(0, Math.floor(num(o.estoque) - mdo * RP.hor)) }; }).sort((a, b) => b.sobra - a.sobra);
+      const pool = subs.reduce((s, o) => s + o.sobra, 0), ja = p._eq ? usado.get(p._eq) || 0 : 0;
+      const sobraSub = Math.max(0, pool - ja);
+      const comprar = Math.max(0, bruto - sobraSub);
+      if (cons && p._eq && bruto) usado.set(p._eq, ja + Math.min(bruto, sobraSub));
+      const dura = md ? Math.max(0, est) / md : 999, duraTot = md ? (Math.max(0, est) + sobraSub) / md : 999;
+      // nível de urgência: considera a falta real, contando as outras marcas
+      let u = 4;
+      if (bruto > 0) {
+        if (sobraSub >= bruto) u = 3;
+        else if (duraTot < 3 || (est <= 0 && !sobraSub)) u = 1;
+        else if (duraTot < 7) u = 2;
+        else u = sobraSub ? 3 : 4;
+        if (u >= 2 && c === 'A' && (est <= 0 && !sobraSub)) u = 1;
+      }
+      return { k, c: g ? c : '–', vend: qtd, est, md, dura, duraTot, bruto, comprar, cu, total: comprar * cu, economia: (bruto - comprar) * cu, fab: p.fabricante || '', rx: !!p.tipo_receita, acima: est > 30, subs, sobraSub, u, pr: p.principio || '' };
     };
-    for (const [k, g] of v) {
+    for (const [k, g] of ord) { // do que mais fatura para o que menos: os campeões usam primeiro a sobra das outras marcas
       const p = porNome.get(k); if (!p) continue;
       const est = num(p.estoque); if (est > 30) continue; // regra: não sugerir quem tem mais de 30 em estoque
       custoGiro += g.qtd * (num(p.custo) || (g.qtd ? g.custo / g.qtd : 0));
-      const r = linha(k, g, p); if (r.comprar) lista.push(r);
+      const r = linha(k, g, p, true); if (!r.bruto) continue;
+      economia += r.economia; lista.push(r);
     }
-    if (termos.length) for (const p of E2) { if (achados.length >= 60) break; if (casa(p.nome, p.fabricante || '')) achados.push(linha(p.nome, v.get(p.nome), p)); }
-    achados.sort((a, b) => b.comprar - a.comprar || b.vend - a.vend);
-    RP.lista = lista;
-    const total = lista.reduce((s, r) => s + r.total, 0), un = lista.reduce((s, r) => s + r.comprar, 0), zer = lista.filter((r) => r.est <= 0).length;
-    const semCusto = lista.filter((r) => !r.cu).length;
+    lista.sort((a, b) => a.u - b.u || a.duraTot - b.duraTot || b.total - a.total);
+    if (termos.length) for (const p of E2) { if (achados.length >= 60) break; if (casa(p.nome, p.fabricante || '', p.principio)) achados.push(linha(p.nome, v.get(p.nome), p)); }
+    achados.sort((a, b) => a.u - b.u || b.vend - a.vend);
+    const filtrada = RP.urg ? lista.filter((r) => r.u <= 2) : lista;
+    RP.lista = filtrada.filter((r) => r.comprar > 0);
+    const compra = lista.filter((r) => r.comprar > 0);
+    const total = compra.reduce((s, r) => s + r.total, 0), un = compra.reduce((s, r) => s + r.comprar, 0);
+    const crit = lista.filter((r) => r.u === 1).length, alto = lista.filter((r) => r.u === 2).length, cobertos = lista.filter((r) => r.u === 3).length;
+    const semCusto = compra.filter((r) => !r.cu).length;
     const bTxt = RP.base === 1 ? 'no que vendeu hoje' : 'na média dos últimos ' + RP.base + ' dias';
-    $('rpSub').textContent = 'Baseado ' + bTxt + ', para durar ' + (RP.hor === 1 ? '1 dia' : RP.hor + ' dias') + ' · ignora produtos com mais de 30 unidades em estoque · custo registrado no Inova';
+    $('rpSub').textContent = 'Baseado ' + bTxt + ', para durar ' + (RP.hor === 1 ? '1 dia' : RP.hor + ' dias') + ' · conta o estoque de outras marcas do mesmo medicamento · ignora quem tem mais de 30 unidades';
     const m = (x) => '<span class="cur">R$</span>' + Math.round(x).toLocaleString('pt-BR');
-    const busca = termos.length > 0, base0 = busca ? achados : lista;
+    const busca = termos.length > 0, base0 = busca ? achados : filtrada;
     const mostra = busca || RP.todos ? base0 : base0.slice(0, 25);
     const marca = (t) => { let h2 = esc(t); for (const w of termos) { const i = semAc(t).indexOf(w); if (i >= 0) { const o = t.slice(i, i + w.length); h2 = h2.replace(esc(o), '<mark>' + esc(o) + '</mark>'); } } return h2; };
-    const dura = (r) => (r.acima ? '<td class="ok2">mais de 30 un.</td>' : r.est <= 0 ? '<td class="urg">zerado</td>' : r.dura >= 999 ? '<td>—</td>' : '<td class="' + (r.dura < 3 ? 'urg' : r.dura < 7 ? 'at' : '') + '">' + (r.dura < 1 ? 'menos de 1 dia' : Math.floor(r.dura) + (Math.floor(r.dura) === 1 ? ' dia' : ' dias')) + '</td>');
-    box.innerHTML = '<div class="rp-k"><div class="main"><b>' + m(total) + '</b><span>Custo da reposição sugerida</span></div><div><b>' + lista.length + '</b><span>Produtos para comprar · ' + Math.round(un).toLocaleString('pt-BR') + ' unidades</span></div><div><b' + (zer ? ' style="color:var(--bad)"' : '') + '>' + zer + '</b><span>Já zerados (venda perdida)</span></div><div><b>' + m(custoGiro) + '</b><span>Custo do que saiu ' + (RP.base === 1 ? 'hoje' : 'no período') + '</span></div></div>' +
+    const dd = (d) => (d < 1 ? 'menos de 1 dia' : Math.floor(d) + (Math.floor(d) === 1 ? ' dia' : ' dias'));
+    const dura = (r) => (r.acima ? '<td class="ok2">mais de 30 un.</td>' : r.dura >= 999 ? '<td>—</td>' : '<td class="' + (r.est <= 0 || r.dura < 3 ? 'urg' : r.dura < 7 ? 'at' : '') + '">' + (r.est <= 0 ? 'zerado' : dd(r.dura)) + (r.sobraSub && r.duraTot < 999 ? '<small class="rp-tot">com outras marcas: ' + dd(r.duraTot) + '</small>' : '') + '</td>');
+    const subTxt = (r) => (r.subs.length ? '<small class="rp-sub">' + (r.sobraSub ? '↔ Outras marcas cobrem ' + r.sobraSub + ' un.: ' : '↔ Outra marca, sem sobra livre: ') + r.subs.slice(0, 2).map((o) => esc(o.nome.split(' ').slice(0, 4).join(' ')) + (o.fab ? ' (' + esc(o.fab.split(' ')[0]) + ')' : '') + ' · ' + o.est + ' un.').join(' · ') + (r.subs.length > 2 ? ' · +' + (r.subs.length - 2) : '') + '</small>' : '');
+    const urgTd = (r) => (r.bruto || busca ? '<td><span class="ug ' + URG[r.u][1] + '">' + (r.bruto ? URG[r.u][0] : 'OK') + '</span></td>' : '<td></td>');
+    const comprarTd = (r) => (r.comprar ? '<td class="qt">' + r.comprar + (r.bruto > r.comprar ? '<small class="rp-tot">era ' + r.bruto + '</small>' : '') + '</td>' : '<td class="ok2">' + (r.bruto ? 'segurar' : busca ? 'não precisa' : 0) + '</td>');
+    box.innerHTML = '<div class="rp-k"><div class="main"><b>' + m(total) + '</b><span>Custo da reposição · ' + compra.length + ' produtos · ' + Math.round(un).toLocaleString('pt-BR') + ' un.</span></div>' +
+      '<div class="crit"><b>' + crit + '</b><span>Críticos: vão faltar e não tem outra marca</span></div><div><b style="color:var(--warn)">' + alto + '</b><span>Urgência alta: acabam em menos de 7 dias</span></div>' +
+      '<div class="eco"><b>' + m(economia) + '</b><span>Deixa de comprar porque ' + cobertos + (cobertos === 1 ? ' produto tem' : ' produtos têm') + ' outra marca em estoque</span></div></div>' +
       (busca ? '<p class="sub" style="margin-top:14px">' + (achados.length ? achados.length + (achados.length >= 60 ? '+' : '') + ' produto(s) encontrados para "' + esc(RP.q) + '"' : 'Nenhum produto encontrado para "' + esc(RP.q) + '"') + '</p>' : '') +
-      (mostra.length ? '<div style="overflow-x:auto"><table class="lj-t rp-t"><tr><th>Produto</th><th>Vendeu</th><th>Estoque</th><th>Dura</th><th>Comprar</th><th>Custo un.</th><th>Total</th></tr>' +
-        mostra.map((r) => '<tr><td title="' + esc(r.k + (r.fab ? ' · ' + r.fab : '')) + '"><span class="cv ' + (r.c === '–' ? 'C' : r.c) + '">' + r.c + '</span>' + marca(r.k) + (r.rx ? '<span class="lj-tag y">receita</span>' : '') + '</td><td>' + Math.round(r.vend) + '</td><td>' + Math.round(r.est) + '</td>' + dura(r) + '<td class="' + (r.comprar ? 'qt' : 'ok2') + '">' + (r.comprar || (busca ? 'não precisa' : 0)) + '</td><td>' + (r.cu ? brlL(r.cu) : '—') + '</td><td>' + (r.cu && r.comprar ? brl0(r.total) : '—') + '</td></tr>').join('') + '</table></div>' +
-        (!busca && lista.length > 25 ? '<button class="dfx-b rp-mais" type="button" id="rpMais">' + (RP.todos ? 'Mostrar só os 25 mais urgentes' : 'Ver todos os ' + lista.length + ' produtos') + '</button>' : '')
-        : busca ? '' : '<p class="sub" style="margin-top:14px">Nada para repor nesse cenário. 👍</p>') +
-      '<p class="lj-av">Como calculo: média de venda por dia × dias de compra, mais estoque de segurança de 30% nos produtos A (os que fazem 80% do faturamento) e 15% nos B, menos o estoque atual. Ordem: zerados primeiro, depois quem acaba antes.' + (semCusto ? ' ' + semCusto + ' produto(s) sem custo cadastrado no Inova ficam fora do total.' : '') + '</p>';
+      (mostra.length ? '<div style="overflow-x:auto"><table class="lj-t rp-t"><tr><th>Produto</th><th>Urgência</th><th>Vendeu</th><th>Estoque</th><th>Dura</th><th>Comprar</th><th>Custo un.</th><th>Total</th></tr>' +
+        mostra.map((r) => '<tr><td title="' + esc(r.k + (r.fab ? ' · ' + r.fab : '') + (r.pr ? ' · ' + r.pr : '')) + '"><span class="cv ' + (r.c === '–' ? 'C' : r.c) + '">' + r.c + '</span>' + marca(r.k) + (r.rx ? '<span class="lj-tag y">receita</span>' : '') + subTxt(r) + '</td>' + urgTd(r) + '<td>' + Math.round(r.vend) + '</td><td>' + Math.round(r.est) + '</td>' + dura(r) + comprarTd(r) + '<td>' + (r.cu ? brlL(r.cu) : '—') + '</td><td>' + (r.cu && r.comprar ? brl0(r.total) : '—') + '</td></tr>').join('') + '</table></div>' +
+        (!busca && filtrada.length > 25 ? '<button class="dfx-b rp-mais" type="button" id="rpMais">' + (RP.todos ? 'Mostrar só os 25 mais urgentes' : 'Ver todos os ' + filtrada.length + ' produtos') + '</button>' : '')
+        : busca ? '' : '<p class="sub" style="margin-top:14px">' + (RP.urg ? 'Nenhum produto crítico ou com urgência alta. 👍' : 'Nada para repor nesse cenário. 👍') + '</p>') +
+      '<p class="lj-av"><b>Crítico</b>: vai acabar em menos de 3 dias (ou já zerou) mesmo contando outras marcas do mesmo princípio ativo, concentração e forma. <b>Alto</b>: acaba em menos de 7 dias. <b>Tem outra marca</b>: a sobra de outra marca cobre a falta, então a compra é reduzida ("era X"). Substituir marca de medicamento só vale entre genérico e referência ou similar intercambiável, conforme a Anvisa, e cabe ao farmacêutico. ' +
+      'Quantidade: média de venda por dia × dias de compra + segurança (30% nos A, 15% nos B) − estoque − sobra das outras marcas.' + (semCusto ? ' ' + semCusto + ' produto(s) sem custo cadastrado ficam fora do total.' : '') + '</p>';
   }
   let rpT; document.addEventListener('input', (ev) => { if (ev.target.id !== 'rpBusca') return; clearTimeout(rpT); $('rpLimpa').hidden = !ev.target.value; rpT = setTimeout(() => { RP.q = ev.target.value.trim(); desenharReposicao(); }, 180); });
   document.addEventListener('click', (ev) => {
@@ -3454,6 +3508,7 @@ dash.calc('hoje', {
     const b = t.closest('[data-rpb]'), hz = t.closest('[data-rph]');
     if (b) { RP.base = Number(b.dataset.rpb); document.querySelectorAll('[data-rpb]').forEach((x) => x.classList.toggle('on', x === b)); return desenharReposicao(); }
     if (hz) { RP.hor = Number(hz.dataset.rph); document.querySelectorAll('[data-rph]').forEach((x) => x.classList.toggle('on', x === hz)); return desenharReposicao(); }
+    const uu = t.closest('[data-rpu]'); if (uu) { RP.urg = uu.dataset.rpu === '1'; document.querySelectorAll('[data-rpu]').forEach((x) => x.classList.toggle('on', x === uu)); return desenharReposicao(); }
     if (t.closest('#rpMais')) { RP.todos = !RP.todos; return desenharReposicao(); }
     if (t.closest('#rpCopiar')) {
       const l = RP.lista; if (!l.length) return;
