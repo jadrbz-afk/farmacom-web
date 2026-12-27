@@ -583,6 +583,15 @@ body.modo-ent .fc-troca{display:none}
 .rp-t td.qt{font-weight:700;color:#fff}.rp-t td.urg{color:var(--bad)}.rp-t td.at{color:var(--warn)}
 .rp-mais{margin-top:10px}
 @media (max-width:760px){.rp-k{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-t th:nth-child(4),.rp-t td:nth-child(4),.rp-t th:nth-child(6),.rp-t td:nth-child(6){display:none}}
+.rp-busca-w{order:3;flex:1 1 260px;min-width:220px}
+.rp-busca{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px 0 12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 2px rgba(0,0,0,.35);transition:border-color .15s,box-shadow .15s}
+.rp-busca:focus-within{border-color:rgba(91,140,255,.55);box-shadow:0 0 0 3px rgba(91,140,255,.15)}
+.rp-busca svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--fc-dim);stroke-width:2;stroke-linecap:round}
+.rp-busca input{flex:1;min-width:0;height:100%;background:transparent;border:0;outline:0;color:var(--fc-text);font:inherit;font-size:14px}
+.rp-busca input::placeholder{color:var(--fc-dim)}.rp-busca input::-webkit-search-cancel-button{display:none}
+.rp-busca button{border:0;background:rgba(255,255,255,.08);color:var(--fc-muted);width:22px;height:22px;border-radius:50%;font-size:11px;cursor:pointer}
+.rp-t td.ok2{color:var(--fc-dim)}
+.rp-t mark{background:rgba(245,196,81,.22);color:inherit;border-radius:3px;padding:0 1px}
 .lj-datas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .lj-datas label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fc-muted)}
 .lj-datas input{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;color-scheme:dark}
@@ -658,6 +667,7 @@ body.modo-ent .fc-troca{display:none}
       </div>
       <div class="rp-ctl">
         <div><span class="rp-lb">Base de vendas</span><div class="lj-seg" id="rpBase"><button class="pd-chip" data-rpb="1">Hoje</button><button class="pd-chip" data-rpb="7">7 dias</button><button class="pd-chip" data-rpb="15">15 dias</button><button class="pd-chip on" data-rpb="30">30 dias</button></div></div>
+        <div class="rp-busca-w"><span class="rp-lb">Procurar produto</span><label class="rp-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="rpBusca" placeholder="Nome ou fabricante" autocomplete="off" enterkeyhint="search"><button type="button" id="rpLimpa" aria-label="Limpar busca" hidden>✕</button></label></div>
         <div><span class="rp-lb">Comprar para</span><div class="lj-seg" id="rpHor"><button class="pd-chip" data-rph="1">1 dia</button><button class="pd-chip on" data-rph="7">7 dias</button><button class="pd-chip" data-rph="15">15 dias</button><button class="pd-chip" data-rph="30">30 dias</button></div></div>
       </div>
       <div id="rpCorpo"><div class="sk"></div><div class="sk w2"></div><div class="sk w3"></div></div>
@@ -3382,7 +3392,8 @@ dash.calc('hoje', {
   }
 
   // ---- Reposição: o que comprar, quanto e quanto custa ----
-  const RP = { base: 30, hor: 7, lista: [], todos: false };
+  const RP = { base: 30, hor: 7, lista: [], todos: false, q: '' };
+  const semAc = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function desenharReposicao() {
     const box = $('rpCorpo'); if (!box) return;
     const E2 = L.estoque || [];
@@ -3400,36 +3411,46 @@ dash.calc('hoje', {
     const ord = [...v.entries()].sort((a, b) => b[1].fat - a[1].fat), tot = ord.reduce((s, [, g]) => s + g.fat, 0);
     let acc = 0; const curva = new Map(); for (const [k, g] of ord) { acc += g.fat; curva.set(k, acc <= tot * 0.8 || curva.size === 0 ? 'A' : acc <= tot * 0.95 ? 'B' : 'C'); }
     const seg = { A: 0.3, B: 0.15, C: 0 }; // estoque de segurança por curva
-    let custoGiro = 0; const lista = [];
+    let custoGiro = 0; const lista = [], achados = [];
+    const termos = semAc(RP.q).split(/\s+/).filter(Boolean);
+    const casa = (nome, fab) => { const t = semAc(nome + ' ' + fab); return termos.every((w) => t.includes(w)); };
+    const linha = (k, g, p) => {
+      const est = num(p.estoque), cu = num(p.custo) || (g && g.qtd ? g.custo / g.qtd : 0);
+      const qtd = g ? g.qtd : 0, md = qtd / nb, c = curva.get(k) || 'C';
+      const alvo = Math.ceil(md * RP.hor * (1 + seg[c]));
+      const comprar = est > 30 ? 0 : Math.max(0, alvo - Math.max(0, est));
+      return { k, c: g ? c : '–', vend: qtd, est, md, dura: md ? Math.max(0, est) / md : 999, comprar, cu, total: comprar * cu, fab: p.fabricante || '', rx: !!p.tipo_receita, acima: est > 30 };
+    };
     for (const [k, g] of v) {
       const p = porNome.get(k); if (!p) continue;
       const est = num(p.estoque); if (est > 30) continue; // regra: não sugerir quem tem mais de 30 em estoque
-      const cu = num(p.custo) || (g.qtd ? g.custo / g.qtd : 0);
-      custoGiro += g.qtd * cu;
-      const md = g.qtd / nb, c = curva.get(k) || 'C';
-      const alvo = Math.ceil(md * RP.hor * (1 + seg[c]));
-      const comprar = Math.max(0, alvo - Math.max(0, est));
-      if (!comprar) continue;
-      lista.push({ k, c, vend: g.qtd, est, md, dura: md ? Math.max(0, est) / md : 999, comprar, cu, total: comprar * cu, fab: p.fabricante || '', rx: !!p.tipo_receita });
+      custoGiro += g.qtd * (num(p.custo) || (g.qtd ? g.custo / g.qtd : 0));
+      const r = linha(k, g, p); if (r.comprar) lista.push(r);
     }
-    lista.sort((a, b) => (a.est <= 0 ? 0 : 1) - (b.est <= 0 ? 0 : 1) || a.dura - b.dura || b.total - a.total);
+    if (termos.length) for (const p of E2) { if (achados.length >= 60) break; if (casa(p.nome, p.fabricante || '')) achados.push(linha(p.nome, v.get(p.nome), p)); }
+    achados.sort((a, b) => b.comprar - a.comprar || b.vend - a.vend);
     RP.lista = lista;
     const total = lista.reduce((s, r) => s + r.total, 0), un = lista.reduce((s, r) => s + r.comprar, 0), zer = lista.filter((r) => r.est <= 0).length;
     const semCusto = lista.filter((r) => !r.cu).length;
     const bTxt = RP.base === 1 ? 'no que vendeu hoje' : 'na média dos últimos ' + RP.base + ' dias';
     $('rpSub').textContent = 'Baseado ' + bTxt + ', para durar ' + (RP.hor === 1 ? '1 dia' : RP.hor + ' dias') + ' · ignora produtos com mais de 30 unidades em estoque · custo registrado no Inova';
     const m = (x) => '<span class="cur">R$</span>' + Math.round(x).toLocaleString('pt-BR');
-    const mostra = RP.todos ? lista : lista.slice(0, 25);
-    const dura = (r) => (r.est <= 0 ? '<td class="urg">zerado</td>' : r.dura >= 999 ? '<td>—</td>' : '<td class="' + (r.dura < 3 ? 'urg' : r.dura < 7 ? 'at' : '') + '">' + (r.dura < 1 ? 'menos de 1 dia' : Math.floor(r.dura) + (Math.floor(r.dura) === 1 ? ' dia' : ' dias')) + '</td>');
+    const busca = termos.length > 0, base0 = busca ? achados : lista;
+    const mostra = busca || RP.todos ? base0 : base0.slice(0, 25);
+    const marca = (t) => { let h2 = esc(t); for (const w of termos) { const i = semAc(t).indexOf(w); if (i >= 0) { const o = t.slice(i, i + w.length); h2 = h2.replace(esc(o), '<mark>' + esc(o) + '</mark>'); } } return h2; };
+    const dura = (r) => (r.acima ? '<td class="ok2">mais de 30 un.</td>' : r.est <= 0 ? '<td class="urg">zerado</td>' : r.dura >= 999 ? '<td>—</td>' : '<td class="' + (r.dura < 3 ? 'urg' : r.dura < 7 ? 'at' : '') + '">' + (r.dura < 1 ? 'menos de 1 dia' : Math.floor(r.dura) + (Math.floor(r.dura) === 1 ? ' dia' : ' dias')) + '</td>');
     box.innerHTML = '<div class="rp-k"><div class="main"><b>' + m(total) + '</b><span>Custo da reposição sugerida</span></div><div><b>' + lista.length + '</b><span>Produtos para comprar · ' + Math.round(un).toLocaleString('pt-BR') + ' unidades</span></div><div><b' + (zer ? ' style="color:var(--bad)"' : '') + '>' + zer + '</b><span>Já zerados (venda perdida)</span></div><div><b>' + m(custoGiro) + '</b><span>Custo do que saiu ' + (RP.base === 1 ? 'hoje' : 'no período') + '</span></div></div>' +
-      (lista.length ? '<div style="overflow-x:auto"><table class="lj-t rp-t"><tr><th>Produto</th><th>Vendeu</th><th>Estoque</th><th>Dura</th><th>Comprar</th><th>Custo un.</th><th>Total</th></tr>' +
-        mostra.map((r) => '<tr><td title="' + esc(r.k + (r.fab ? ' · ' + r.fab : '')) + '"><span class="cv ' + r.c + '">' + r.c + '</span>' + esc(r.k) + (r.rx ? '<span class="lj-tag y">receita</span>' : '') + '</td><td>' + Math.round(r.vend) + '</td><td>' + Math.round(r.est) + '</td>' + dura(r) + '<td class="qt">' + r.comprar + '</td><td>' + (r.cu ? brlL(r.cu) : '—') + '</td><td>' + (r.cu ? brl0(r.total) : '—') + '</td></tr>').join('') + '</table></div>' +
-        (lista.length > 25 ? '<button class="dfx-b rp-mais" type="button" id="rpMais">' + (RP.todos ? 'Mostrar só os 25 mais urgentes' : 'Ver todos os ' + lista.length + ' produtos') + '</button>' : '')
-        : '<p class="sub" style="margin-top:14px">Nada para repor nesse cenário. 👍</p>') +
+      (busca ? '<p class="sub" style="margin-top:14px">' + (achados.length ? achados.length + (achados.length >= 60 ? '+' : '') + ' produto(s) encontrados para "' + esc(RP.q) + '"' : 'Nenhum produto encontrado para "' + esc(RP.q) + '"') + '</p>' : '') +
+      (mostra.length ? '<div style="overflow-x:auto"><table class="lj-t rp-t"><tr><th>Produto</th><th>Vendeu</th><th>Estoque</th><th>Dura</th><th>Comprar</th><th>Custo un.</th><th>Total</th></tr>' +
+        mostra.map((r) => '<tr><td title="' + esc(r.k + (r.fab ? ' · ' + r.fab : '')) + '"><span class="cv ' + (r.c === '–' ? 'C' : r.c) + '">' + r.c + '</span>' + marca(r.k) + (r.rx ? '<span class="lj-tag y">receita</span>' : '') + '</td><td>' + Math.round(r.vend) + '</td><td>' + Math.round(r.est) + '</td>' + dura(r) + '<td class="' + (r.comprar ? 'qt' : 'ok2') + '">' + (r.comprar || (busca ? 'não precisa' : 0)) + '</td><td>' + (r.cu ? brlL(r.cu) : '—') + '</td><td>' + (r.cu && r.comprar ? brl0(r.total) : '—') + '</td></tr>').join('') + '</table></div>' +
+        (!busca && lista.length > 25 ? '<button class="dfx-b rp-mais" type="button" id="rpMais">' + (RP.todos ? 'Mostrar só os 25 mais urgentes' : 'Ver todos os ' + lista.length + ' produtos') + '</button>' : '')
+        : busca ? '' : '<p class="sub" style="margin-top:14px">Nada para repor nesse cenário. 👍</p>') +
       '<p class="lj-av">Como calculo: média de venda por dia × dias de compra, mais estoque de segurança de 30% nos produtos A (os que fazem 80% do faturamento) e 15% nos B, menos o estoque atual. Ordem: zerados primeiro, depois quem acaba antes.' + (semCusto ? ' ' + semCusto + ' produto(s) sem custo cadastrado no Inova ficam fora do total.' : '') + '</p>';
   }
+  let rpT; document.addEventListener('input', (ev) => { if (ev.target.id !== 'rpBusca') return; clearTimeout(rpT); $('rpLimpa').hidden = !ev.target.value; rpT = setTimeout(() => { RP.q = ev.target.value.trim(); desenharReposicao(); }, 180); });
   document.addEventListener('click', (ev) => {
     const t = ev.target; if (!t.closest) return;
+    if (t.closest('#rpLimpa')) { $('rpBusca').value = ''; $('rpLimpa').hidden = true; RP.q = ''; $('rpBusca').focus(); return desenharReposicao(); }
     const b = t.closest('[data-rpb]'), hz = t.closest('[data-rph]');
     if (b) { RP.base = Number(b.dataset.rpb); document.querySelectorAll('[data-rpb]').forEach((x) => x.classList.toggle('on', x === b)); return desenharReposicao(); }
     if (hz) { RP.hor = Number(hz.dataset.rph); document.querySelectorAll('[data-rph]').forEach((x) => x.classList.toggle('on', x === hz)); return desenharReposicao(); }
