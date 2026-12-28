@@ -220,6 +220,35 @@ body{padding-top:env(safe-area-inset-top)}
 #lerro{color:#FF3B47;font-size:13px;min-height:18px}
 /* ---- Entregador ---- */
 .fc-tab .bd{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--fc-red);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.sd{padding:18px!important;background:radial-gradient(120% 140% at 0% 0%,rgba(52,211,153,.10),transparent 55%),var(--fc-panel)!important}
+.sd-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.sd-lb{display:block;font-size:12px;font-weight:600;color:var(--fc-muted)}
+.sd-hero b{display:block;font-size:38px;font-weight:700;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums;color:#fff}
+.sd-hero b.neg{color:#F87171}
+.sd-hero small{font-size:12.5px;color:var(--fc-dim)}
+.sd-dia{text-align:right;flex:none}.sd-hero .sd-dia b{font-size:19px;margin-top:4px;white-space:nowrap}
+.sd-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.sd-k div{padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.sd-k b{display:block;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}.sd-k span{font-size:11.5px;color:var(--fc-muted)}
+.sd-k .bom b{color:#34D399}.sd-k .ruim b{color:#F87171}
+.sd-add{margin-top:14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.2)}
+.sd-add summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;font-size:14px;font-weight:600;list-style:none}
+.sd-add summary::-webkit-details-marker{display:none}
+.sd-add summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.sd-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 14px 14px;align-items:end}
+.sd-f label,.sd-ini label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--fc-muted)}
+.sd-f label{min-width:0}.sd-f label.w{grid-column:1/-1}
+.sd-f input,.sd-f select,.sd-ini input{width:100%;box-sizing:border-box;height:42px;padding:0 12px;border-radius:11px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.09);color:var(--fc-text);font:inherit;font-size:15px;color-scheme:dark;min-width:0}
+.sd-f .lj-apply{height:42px}
+.sd-list{margin-top:12px;display:flex;flex-direction:column}
+.sd-it{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid rgba(255,255,255,.06)}
+.sd-it .ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:15px}
+.sd-it .ic.d{background:rgba(248,113,113,.13)}.sd-it .ic.p{background:rgba(91,140,255,.14)}.sd-it .ic.e{background:rgba(52,211,153,.14)}
+.sd-it p{margin:0;flex:1;min-width:0;font-size:14px}.sd-it p small{display:block;font-size:12px;color:var(--fc-dim)}
+.sd-it b{font-variant-numeric:tabular-nums;font-size:14.5px}.sd-it b.d{color:#F87171}.sd-it b.e{color:#34D399}.sd-it b.p{color:#8FB2FF}
+.sd-it button{border:0;background:transparent;color:var(--fc-dim);font-size:13px;cursor:pointer;padding:6px}
+.sd-ini{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+@media (max-width:620px){.sd-k{grid-template-columns:repeat(2,minmax(0,1fr))}.sd-f{grid-template-columns:repeat(2,minmax(0,1fr))}.sd-f .lj-apply{grid-column:1/-1}.sd-hero b{font-size:32px}}
 .en-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .en-kpis div{background:var(--fc-panel);border:1px solid var(--fc-border);border-radius:12px;padding:12px 14px}
 .en-kpis b{display:block;font-size:24px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
@@ -878,6 +907,22 @@ body.modo-ent .fc-troca{display:none}
     <div class="en-list" id="enCam"></div>
     <div class="en-sec"><span>Entregues hoje</span><span id="enQ3"></span></div>
     <div class="en-list" id="enFeitas"></div>
+    <div class="en-sec" id="sdSec"><span>Meu saldo</span><span id="sdCiclo"></span></div>
+    <div class="fc-card sd">
+      <div class="sd-hero"><div><span class="sd-lb">Saldo a receber</span><b id="sdSaldo">—</b><small id="sdConta">Calculando…</small></div><div class="sd-dia"><span class="sd-lb">Diária</span><b id="sdDiaria">R$ 150</b></div></div>
+      <div class="sd-k" id="sdK"></div>
+      <details class="sd-add" id="sdAdd"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lançar desconto, vale ou pagamento</summary>
+        <div class="sd-f">
+          <label>Tipo<select id="sdTipo"><option value="desconto">Desconto</option><option value="vale">Vale / adiantamento</option><option value="falta">Falta (desconta 1 diária)</option><option value="pagamento" data-dono>Pagamento feito</option><option value="extra" data-dono>Extra / bônus</option></select></label>
+          <label>Valor (R$)<input type="number" id="sdValor" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+          <label>Data<input type="date" id="sdDia"></label>
+          <label class="w">Descrição<input type="text" id="sdObs" maxlength="80" placeholder="Ex.: gasolina, avaria, vale do dia 10"></label>
+          <button class="lj-apply" type="button" id="sdSalvar">Lançar</button><span class="sub" id="sdMsg"></span>
+        </div>
+      </details>
+      <div class="sd-list" id="sdLista"></div>
+      <div class="sd-ini" id="sdIni" hidden><label>Contar diárias desde<input type="date" id="sdInicio"></label><button class="dfx-b" type="button" id="sdIniSalvar">Salvar</button><span class="sub">Dias de trabalho por semana e diária vêm de ⚙ Despesas fixas na Loja inteira.</span></div>
+    </div>
   </section>
 
   <section class="fc-pane" id="vendas" role="tabpanel" aria-label="Vendas e lucro" hidden>
@@ -1787,6 +1832,63 @@ dash.calc('hoje', {
   const FORMA = { pix: 'Pix', credit_card: 'Cartão de crédito', debit_card: 'Cartão de débito', boleto: 'Boleto', cash: 'Dinheiro', offline: 'Pagar na entrega' };
   const formaTxt = (f) => FORMA[String(f || '').toLowerCase()] || (f ? String(f) : 'Pagar na entrega');
 
+  // ---- Saldo do entregador: diárias − descontos − vales − faltas − pagamentos + extras ----
+  const SD = { lanc: [], cfg: {}, dfx: {} };
+  const sdMais = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const sdR = (v) => (num(v) < 0 ? '−' : '') + 'R$ ' + Math.abs(num(v)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const sdDM = (d) => String(d).slice(8, 10) + '/' + String(d).slice(5, 7);
+  const SD_T = { desconto: ['Desconto', 'd', '−'], vale: ['Vale / adiantamento', 'd', '−'], falta: ['Falta', 'd', '−'], pagamento: ['Pagamento feito', 'p', '−'], extra: ['Extra / bônus', 'e', '+'] };
+  const SD_IC = { desconto: '✂️', vale: '💵', falta: '📅', pagamento: '✅', extra: '⭐' };
+  async function carregarSaldo() {
+    const [cfg, dfx, l] = await Promise.all([
+      sb.from('config').select('valor').eq('chave', 'entregador_pag').maybeSingle().then((r) => r.data?.valor || {}),
+      sb.from('config').select('valor').eq('chave', 'despesas_fixas').maybeSingle().then((r) => r.data?.valor || {}),
+      sb.from('entregador_lanc').select('*').order('dia', { ascending: false }).order('id', { ascending: false }).limit(500).then((r) => (r.error ? null : r.data || [])),
+    ]);
+    SD.cfg = cfg; SD.dfx = dfx; SD.lanc = l; desenharSaldo();
+  }
+  function diasTrab(de, ate, porSemana) {
+    let n = 0; for (let d = de; d <= ate; d = sdMais(d, 1)) { const wd = new Date(d + 'T12:00:00Z').getUTCDay(); if (porSemana >= 7 || (porSemana === 6 ? wd !== 0 : wd >= 1 && wd <= 5)) n++; } return n;
+  }
+  function desenharSaldo() {
+    if (!$('sdSaldo')) return;
+    if (SD.lanc === null) { $('sdConta').textContent = 'Não consegui ler os lançamentos.'; return; }
+    const diaria = num(SD.dfx.entregador_dia ?? 150) || 150, porSem = num(SD.dfx.entregador_dias_semana ?? 6) || 6;
+    const ini = SD.cfg.inicio || hoje().slice(0, 8) + '01', h = hoje();
+    const L2 = SD.lanc.filter((x) => x.dia >= ini);
+    const dias = diasTrab(ini, h, porSem), ganho = dias * diaria;
+    const soma = (t) => L2.filter((x) => x.tipo === t).reduce((a, x) => a + num(x.valor), 0);
+    const desc = soma('desconto') + soma('vale') + soma('falta'), pago = soma('pagamento'), extra = soma('extra');
+    const saldo = ganho + extra - desc - pago, nF = L2.filter((x) => x.tipo === 'falta').length;
+    $('sdSaldo').textContent = sdR(saldo); $('sdSaldo').classList.toggle('neg', saldo < 0);
+    $('sdDiaria').textContent = sdR(diaria);
+    $('sdConta').textContent = dias + (dias === 1 ? ' diária' : ' diárias') + ' de ' + sdDM(ini) + ' até hoje · ' + (porSem === 7 ? 'todos os dias' : porSem === 6 ? 'segunda a sábado' : 'segunda a sexta');
+    $('sdCiclo').textContent = 'desde ' + sdDM(ini);
+    $('sdK').innerHTML = '<div class="bom"><b>' + sdR(ganho + extra) + '</b><span>Ganho' + (extra ? ' (com extras)' : '') + '</span></div><div class="ruim"><b>' + sdR(desc) + '</b><span>Descontos e vales' + (nF ? ' · ' + nF + (nF === 1 ? ' falta' : ' faltas') : '') + '</span></div><div><b style="color:#8FB2FF">' + sdR(pago) + '</b><span>Já recebido</span></div><div><b>' + sdR(saldo) + '</b><span>Falta receber</span></div>';
+    const dono = MODO === 'dono';
+    $('sdLista').innerHTML = L2.length ? L2.map((x) => { const t = SD_T[x.tipo] || ['Lançamento', 'd', '−']; return '<div class="sd-it"><span class="ic ' + t[1] + '">' + (SD_IC[x.tipo] || '•') + '</span><p>' + t[0] + (x.obs ? ' · ' + esc(x.obs) : '') + '<small>' + sdDM(x.dia) + '</small></p><b class="' + t[1] + '">' + t[2] + ' ' + sdR(x.valor) + '</b>' + (dono ? '<button type="button" data-sdrm="' + x.id + '" aria-label="Apagar lançamento">✕</button>' : '') + '</div>'; }).join('') : '<p class="sub" style="margin:10px 2px 0">Nenhum desconto lançado desde ' + sdDM(ini) + '.</p>';
+    $('sdIni').hidden = !dono; if (dono) $('sdInicio').value = ini;
+    document.querySelectorAll('#sdTipo [data-dono]').forEach((o) => { o.hidden = !dono; o.disabled = !dono; });
+    if (!$('sdDia').value) { $('sdDia').value = h; $('sdDia').max = h; }
+  }
+  document.addEventListener('change', (ev) => { if (ev.target.id === 'sdTipo' && ev.target.value === 'falta') $('sdValor').value = num(SD.dfx.entregador_dia ?? 150) || 150; });
+  document.addEventListener('click', async (ev) => {
+    const t = ev.target; if (!t.closest) return;
+    if (t.closest('#sdSalvar')) {
+      const tipo = $('sdTipo').value, valor = num(String($('sdValor').value).replace(',', '.')), dia2 = $('sdDia').value || hoje(), obs = $('sdObs').value.trim();
+      if (!(valor > 0)) { $('sdMsg').textContent = 'Coloque o valor.'; return; }
+      $('sdMsg').textContent = 'Salvando…';
+      const { data: u } = await sb.auth.getUser();
+      const r = await sb.from('entregador_lanc').insert({ tipo, valor, dia: dia2, obs: obs || null, criado_por: u?.user?.id });
+      if (r.error) { $('sdMsg').textContent = 'Não salvou: ' + r.error.message; return; }
+      $('sdValor').value = ''; $('sdObs').value = ''; $('sdMsg').textContent = 'Lançado ✓'; setTimeout(() => { $('sdMsg').textContent = ''; }, 2000);
+      return carregarSaldo();
+    }
+    const rm = t.closest('[data-sdrm]');
+    if (rm) { if (!confirm('Apagar este lançamento? Não dá para desfazer.')) return; const r = await sb.from('entregador_lanc').delete().eq('id', rm.dataset.sdrm); if (r.error) alert('Não apagou: ' + r.error.message); return carregarSaldo(); }
+    if (t.closest('#sdIniSalvar')) { const v = $('sdInicio').value; if (!v) return; const r = await sb.from('config').update({ valor: { ...SD.cfg, inicio: v } }).eq('chave', 'entregador_pag'); if (r.error) { alert('Não salvou: ' + r.error.message); return; } return carregarSaldo(); }
+  });
+
   async function carregarEntregas() {
     const ini = new Date(Date.now() - 3 * 864e5).toISOString();
     const [l, cfg] = await Promise.all([
@@ -1794,6 +1896,7 @@ dash.calc('hoje', {
       sb.from('config').select('valor').eq('chave', 'loja').maybeSingle().then((r) => r.data),
     ]);
     E.loja = cfg?.valor?.lat ? cfg.valor : null;
+    carregarSaldo().catch(() => {});
     const hojeD = hoje();
     E.lista = l.filter((e) => e.status !== 'entregue' || (e.entregue_em && dia(e.entregue_em) === hojeD));
     const ids = E.lista.map((e) => e.pedido_id);
