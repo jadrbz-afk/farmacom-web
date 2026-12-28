@@ -475,7 +475,7 @@ body.modo-ent .fc-troca{display:none}
 .lj-live{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#9FE7C2;background:rgba(43,211,126,.08);border:1px solid rgba(43,211,126,.18);padding:4px 10px 4px 8px;border-radius:999px}
 .lj-live-dot{width:7px;height:7px;border-radius:50%;background:var(--fc-green);box-shadow:0 0 0 0 rgba(43,211,126,.6);animation:ljPulse 2s infinite}
 @keyframes ljPulse{0%{box-shadow:0 0 0 0 rgba(43,211,126,.55)}70%{box-shadow:0 0 0 8px rgba(43,211,126,0)}100%{box-shadow:0 0 0 0 rgba(43,211,126,0)}}
-.lj-title{margin:12px 0 2px;font-size:30px;line-height:1.1;font-weight:650;letter-spacing:-.025em;color:#fff}
+.lj-title{margin:12px 0 4px;font-size:30px;line-height:1.15;font-weight:650;letter-spacing:-.025em;color:#fff;max-width:760px;text-wrap:balance;background:linear-gradient(90deg,#fff 0%,#fff 55%,#F5D78A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.lj-title.fr-in{animation:frIn .45s ease}@keyframes frIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .lj-subt{margin:0;font-size:15px;color:var(--fc-muted)}.lj-eye{color:var(--fc-dim)}
 .lj-range{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:550;color:var(--fc-text);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:8px 12px;border-radius:12px;font-variant-numeric:tabular-nums}
 .lj-range svg,.lj-cal svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;opacity:.8}
@@ -650,8 +650,8 @@ body.modo-ent .fc-troca{display:none}
       <div class="lj-head-top">
         <div>
           <div class="lj-live"><span class="lj-live-dot" aria-hidden="true"></span>Loja inteira · ao vivo</div>
-          <h1 class="lj-title">Olá, Jader e Rian</h1>
-          <p class="lj-subt">Aqui estão suas métricas<span class="lj-eye"> · <span id="ljEye">balcão, entregas e site</span></span></p>
+          <h1 class="lj-title" id="ljFrase" title="Toque para outra frase">O caixa não dorme. Nem a gente.</h1>
+          <p class="lj-subt">Suas métricas<span class="lj-eye"> · <span id="ljEye">balcão, entregas e site</span></span></p>
         </div>
         <div class="lj-range"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="ljPerTxt">Hoje</span></div>
       </div>
@@ -3263,6 +3263,37 @@ dash.calc('hoje', {
     $('ljSecao').innerHTML = '<div class="lj-share">' + ss.map(([k, v]) => '<div><p><span>' + esc(k) + '</span><b>' + brl0(v) + ' · ' + pct(vCusto ? v / vCusto : 0) + '</b></p><u><i style="width:' + (vCusto ? v / vCusto * 100 : 0) + '%;background:var(--fc-yel)"></i></u></div>').join('') + '</div>';
   }
 
+
+  // ---- frase do dia (motivação de vendas), troca ao tocar ----
+  const FRASES = [
+    'O caixa não dorme. Nem a gente.',
+    'Cada cliente que entra é dinheiro na mesa. Feche a venda.',
+    'Venda hoje o que o concorrente vai tentar vender amanhã.',
+    'Meta batida não é teto. É piso.',
+    'Dinheiro gosta de quem decide rápido.',
+    'Quem olha o número todo dia nunca é pego de surpresa.',
+    'Ticket alto, giro rápido, margem no bolso.',
+    'O balcão é o seu pregão. Hora de fazer dinheiro.',
+    'Estoque parado é dinheiro dormindo. Acorda ele.',
+    'Hoje é dia de quebrar recorde.',
+    'Lucro não é sorte. É método repetido todo dia.',
+    'Quem domina o bairro domina o caixa.',
+    'O mercado paga quem age primeiro.',
+    'Não venda remédio. Venda solução, e venda bem.',
+    'Todo "não" de hoje é treino para o "sim" de amanhã.',
+    'Número bom não se espera. Se constrói.',
+    'Faturar é obrigação. Lucrar é estratégia.',
+    'Cliente bem atendido volta. Cliente que volta paga as contas.',
+  ];
+  (function () {
+    const el = $('ljFrase'); if (!el) return;
+    const d = new Date(), idx = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5);
+    let i = (idx + d.getHours()) % FRASES.length;
+    const pinta = () => { el.classList.remove('fr-in'); void el.offsetWidth; el.textContent = FRASES[i]; el.classList.add('fr-in'); };
+    pinta();
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => { i = (i + 1 + Math.floor(Math.random() * (FRASES.length - 1))) % FRASES.length; pinta(); });
+  })();
 
   // ---- Loja inteira: caixa, Mercado Livre, sumidos e balcão x anúncio ----
   async function carregarExtrasLoja() {
