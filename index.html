@@ -220,6 +220,26 @@ body{padding-top:env(safe-area-inset-top)}
 #lerro{color:#FF3B47;font-size:13px;min-height:18px}
 /* ---- Entregador ---- */
 .fc-tab .bd{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--fc-red);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.fx-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.fx-ctl{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.fx-ctl label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--fc-muted)}
+.fx-ctl select,.fx-ctl input{height:40px;padding:0 12px;border-radius:11px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.09);color:var(--fc-text);font:inherit;font-size:14px;color-scheme:dark}
+.fx-ctl input{width:90px}
+.fx-chart{margin-top:14px;position:relative}
+.fx-chart svg{display:block;width:100%;height:190px}
+.fx-tip{position:absolute;pointer-events:none;transform:translate(-50%,-110%);background:rgba(20,24,33,.95);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:7px 10px;font-size:12px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.fx-sem{margin-top:14px}
+.fx-sem summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:13.5px;margin-top:8px}
+.fx-sem summary::-webkit-details-marker{display:none}
+.fx-sem summary b{font-variant-numeric:tabular-nums}.fx-sem summary .neg{color:#F87171}.fx-sem summary .ok{color:#34D399}
+.fx-d{display:grid;grid-template-columns:64px 1fr auto auto;gap:10px;align-items:center;padding:8px 12px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04);font-variant-numeric:tabular-nums}
+.fx-d .dt{color:var(--fc-muted)}.fx-d .dt small{display:block;font-size:11px;color:var(--fc-dim)}
+.fx-d .mv{color:var(--fc-dim);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-d .mv .c{color:#F8B4B4}.fx-d .mv .r{color:#9FE7C2}
+.fx-d .val{text-align:right;white-space:nowrap}.fx-d .val.e{color:#34D399}.fx-d .val.s{color:#F87171}
+.fx-d .sal{text-align:right;font-weight:650;min-width:92px}.fx-d .sal.neg{color:#F87171}
+.fx-d.conta{background:rgba(248,113,113,.04)}.fx-d.folga .dt{opacity:.55}
+@media (max-width:620px){.fx-d{grid-template-columns:52px 1fr auto}.fx-d .val{display:none}#fxN{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#fxN .pd-chip{justify-content:center}.fx-ctl label,.fx-ctl select{width:100%}}
 .pj-top h2{margin:0}
 .pj-k{margin-top:14px}
 .pj-prox{margin-top:14px;border-radius:14px;padding:14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07)}
@@ -826,6 +846,13 @@ body.modo-ent .fc-troca{display:none}
       <div id="pjProx"></div>
       <div id="pjMeses"></div>
       <p class="lj-av" id="pjNota"></p>
+    </div>
+    <div class="fc-card sd pj" id="fxCard">
+      <div class="pj-top fx-top"><div><h2>Fluxo de caixa dia a dia</h2><p class="sub" id="fxSub">Quanto você vai ter em cada dia</p></div>
+        <div class="lj-seg" id="fxN"><button class="pd-chip on" data-fxn="30">30 dias</button><button class="pd-chip" data-fxn="60">60 dias</button><button class="pd-chip" data-fxn="90">90 dias</button></div></div>
+      <div class="fx-ctl"><label>Recebo a diária<select id="fxRec"><option value="diario">Todo dia trabalhado</option><option value="semanal">Toda semana (sábado)</option><option value="quinzenal">Dia 15 e fim do mês</option><option value="mensal">Uma vez por mês</option></select></label><label id="fxDiaW" hidden>Dia do pagamento<input type="number" id="fxDia" min="1" max="31" value="5"></label></div>
+      <div class="fx-chart" id="fxChart"></div>
+      <div id="fxTab"></div>
     </div>
     <div class="fc-card sd pj">
       <div class="pj-top"><div><h2>Minhas contas do mês</h2><p class="sub" id="ctSub">Fixas, parceladas e variáveis</p></div></div>
@@ -1973,6 +2000,7 @@ dash.calc('hoje', {
   }
   function desenharProjecao() {
     if (!$('pjK') || !CT.lista || !SD.lanc) return;
+    try { desenharFluxo(); } catch (e) { console.error('fluxo', e); }
     const diaria = num(SD.cfg.diaria ?? 150) || 150, porSem = num(SD.cfg.dias_semana ?? 6) || 6, h = hoje();
     // gastos do dia a dia: média dos descontos pequenos (abaixo de R$ 100) nos últimos 30 dias
     const ini30 = sdMais(h, -29), peq = SD.lanc.filter((x) => x.dia >= ini30 && (x.tipo === 'desconto' || x.tipo === 'vale') && num(x.valor) < 100);
@@ -1980,17 +2008,11 @@ dash.calc('hoje', {
     const saldoHoje = num($('sdSaldo').dataset.v || 0);
     const contaNoMes = (c, ym, i) => (c.tipo === 'parcelada' && c.parcelas ? i < c.parcelas : true);
     const ultDia = (y, m) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-    // próximos 35 dias, dia a dia
-    const evs = []; let acc = saldoHoje, minS = saldoHoje, minD = h;
+    // próximos 35 dias (mesma conta do fluxo dia a dia)
+    const F35 = serieFluxo(35), evs = [];
+    for (const x of F35.dias) { if (!x.conta) continue; const cs = CT.lista.filter((c) => x.movs.some((m) => m.includes('>' + esc(c.nome) + ' '))); cs.forEach((c, i) => evs.push({ d: x.d, c, saldo: x.saldo + cs.slice(i + 1).reduce((a2, o) => a2 + num(o.valor), 0) })); }
+    const minS = F35.minS, minD = F35.minD;
     const [y0, m0] = h.split('-').map(Number);
-    for (let k = 1; k <= 35; k++) {
-      const d = sdMais(h, k), [y, m, dd] = d.split('-').map(Number), wd = new Date(d + 'T12:00:00Z').getUTCDay();
-      if (porSem >= 7 || (porSem === 6 ? wd !== 0 : wd >= 1 && wd <= 5)) acc += diaria;
-      acc -= vDia;
-      const mi = (y - y0) * 12 + (m - m0) + (dd > Number(h.slice(8)) ? 0 : 0);
-      for (const c of CT.lista) { const vd = Math.min(num(c.dia), ultDia(y, m - 1)); if (dd === vd && contaNoMes(c, d.slice(0, 7), (y - y0) * 12 + (m - m0) - (num(c.dia) <= Number(h.slice(8)) ? 1 : 0))) { acc -= num(c.valor); evs.push({ d, c, saldo: acc }); } }
-      if (acc < minS) { minS = acc; minD = d; }
-    }
     // meses: próximo e os 2 seguintes
     const meses = [];
     for (let i = 1; i <= 3; i++) {
@@ -2007,6 +2029,85 @@ dash.calc('hoje', {
     $('pjNota').innerHTML = (minS < 0 ? '<b style="color:#F87171">Atenção:</b> o saldo fica negativo em ' + sdDM(minD) + ' (' + sdR(minS) + '). Segure os vales antes desse dia ou negocie a data da conta. ' : '<b style="color:#34D399">Tudo coberto</b> nos próximos 35 dias, com o menor saldo em ' + sdDM(minD) + ' (' + sdR(minS) + '). ') +
       'Considera o saldo a receber de hoje (' + sdR(saldoHoje) + '), uma diária por dia trabalhado e ' + sdR(vDia) + '/dia de gastos do dia a dia, que é a média dos descontos abaixo de R$ 100 dos últimos 30 dias. Descontos grandes não entram na média. Supõe que a diária fica disponível no dia trabalhado.';
   }
+  // ---- Fluxo de caixa dia a dia ----
+  const FX = { n: 30 };
+  function serieFluxo(n) {
+    const diaria = num(SD.cfg.diaria ?? 150) || 150, porSem = num(SD.cfg.dias_semana ?? 6) || 6, h = hoje();
+    const rec = SD.cfg.recebe || 'diario', diaPag = Math.min(31, Math.max(1, num(SD.cfg.dia_pag ?? 5) || 5));
+    const ini30 = sdMais(h, -29), peq = SD.lanc.filter((x) => x.dia >= ini30 && (x.tipo === 'desconto' || x.tipo === 'vale') && num(x.valor) < 100);
+    const vDia = peq.reduce((a, x) => a + num(x.valor), 0) / 30;
+    const ultDia = (y, m) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    const [y0, m0, d0] = h.split('-').map(Number);
+    let aReceber = num($('sdSaldo').dataset.v || 0), caixa = 0;
+    if (rec === 'diario') { caixa = aReceber; aReceber = 0; }
+    const dias = []; let minS = Infinity, minD = h, fim = 0;
+    for (let k = 1; k <= n; k++) {
+      const d = sdMais(h, k), [y, m, dd] = d.split('-').map(Number), wd = new Date(d + 'T12:00:00Z').getUTCDay();
+      const trab = porSem >= 7 || (porSem === 6 ? wd !== 0 : wd >= 1 && wd <= 5);
+      let ent = 0; const movs = [];
+      if (trab) { if (rec === 'diario') { ent += diaria; } else aReceber += diaria; }
+      const ud = ultDia(y, m - 1);
+      const paga = rec === 'semanal' ? wd === 6 : rec === 'quinzenal' ? dd === 15 || dd === ud : rec === 'mensal' ? dd === Math.min(diaPag, ud) : false;
+      if (paga && aReceber > 0) { ent += aReceber; movs.push('<span class="r">recebe ' + sdR(aReceber) + '</span>'); aReceber = 0; }
+      if (trab && rec === 'diario') movs.push('<span class="r">diária</span>');
+      let sai = vDia; const contas = [];
+      const mesesFrente = (y - y0) * 12 + (m - m0);
+      for (const c of CT.lista || []) {
+        const vd = Math.min(num(c.dia), ud); if (dd !== vd) continue;
+        const idx = mesesFrente - (num(c.dia) <= d0 ? 1 : 0); // quantas parcelas já terão passado
+        if (c.tipo === 'parcelada' && c.parcelas && idx >= c.parcelas) continue;
+        sai += num(c.valor); contas.push(c);
+      }
+      for (const c of contas) movs.push('<span class="c">' + esc(c.nome) + ' ' + sdR(c.valor) + '</span>');
+      caixa += ent - sai;
+      if (caixa < minS) { minS = caixa; minD = d; }
+      dias.push({ d, wd, trab, ent, sai, saldo: caixa, aReceber, movs, conta: contas.length > 0 });
+    }
+    return { dias, minS, minD, vDia, rec };
+  }
+  const NDS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  function desenharFluxo() {
+    if (!$('fxChart') || !CT.lista || !SD.lanc) return;
+    const F = serieFluxo(FX.n), D = F.dias; if (!D.length) return;
+    $('fxRec').value = F.rec; $('fxDiaW').hidden = F.rec !== 'mensal'; $('fxDia').value = num(SD.cfg.dia_pag ?? 5) || 5;
+    const fim = D[D.length - 1];
+    $('fxSub').innerHTML = 'No dia ' + sdDM(fim.d) + ' você deve ter <b style="color:' + (fim.saldo >= 0 ? '#34D399' : '#F87171') + '">' + sdR(fim.saldo) + '</b>' + (fim.aReceber > 0 ? ' em mãos e mais ' + sdR(fim.aReceber) + ' a receber' : '') + ' · menor saldo: <b style="color:' + (F.minS >= 0 ? '#F5C451' : '#F87171') + '">' + sdR(F.minS) + '</b> em ' + sdDM(F.minD);
+    // gráfico
+    const W = 720, H = 190, P = 8, vs = D.map((x) => x.saldo), mx = Math.max(0, ...vs), mn = Math.min(0, ...vs), rg = mx - mn || 1;
+    const X = (i) => P + (i / Math.max(1, D.length - 1)) * (W - 2 * P), Y = (v) => P + (1 - (v - mn) / rg) * (H - 2 * P);
+    const ln = D.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x.saldo).toFixed(1)).join(' ');
+    const z = Y(0);
+    $('fxChart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-label="Saldo projetado por dia"><defs><linearGradient id="fxG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399" stop-opacity=".28"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></linearGradient></defs>' +
+      '<line x1="0" x2="' + W + '" y1="' + z + '" y2="' + z + '" stroke="rgba(248,113,113,.45)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + ln + ' L' + X(D.length - 1) + ' ' + z + ' L' + X(0) + ' ' + z + 'Z" fill="url(#fxG)"/>' +
+      '<path d="' + ln + '" fill="none" stroke="#5EEAB0" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
+      D.map((x, i) => (x.conta ? '<circle cx="' + X(i) + '" cy="' + Y(x.saldo) + '" r="3.5" fill="#F87171" vector-effect="non-scaling-stroke"/>' : '')).join('') +
+      D.map((x, i) => '<rect data-fxi="' + i + '" x="' + (X(i) - (W / D.length) / 2) + '" y="0" width="' + W / D.length + '" height="' + H + '" fill="transparent"/>').join('') + '</svg><div class="fx-tip" id="fxTip" hidden></div>';
+    // tabela por semana
+    const sem = []; for (const x of D) { if (!sem.length || x.wd === 1) sem.push([]); sem[sem.length - 1].push(x); }
+    $('fxTab').innerHTML = '<div class="fx-sem">' + sem.map((w, wi) => { const a = w[0], b = w[w.length - 1], cont = w.filter((x) => x.conta).length; return '<details' + (wi === 0 ? ' open' : '') + '><summary><span>' + sdDM(a.d) + ' a ' + sdDM(b.d) + (cont ? ' · ' + cont + (cont === 1 ? ' conta' : ' contas') : '') + '</span><b class="' + (b.saldo >= 0 ? 'ok' : 'neg') + '">' + sdR(b.saldo) + '</b></summary>' +
+      w.map((x) => '<div class="fx-d' + (x.conta ? ' conta' : '') + (x.trab ? '' : ' folga') + '"><span class="dt">' + sdDM(x.d) + '<small>' + NDS[x.wd] + (x.trab ? '' : ' · folga') + '</small></span><span class="mv">' + (x.movs.join(' · ') || '<span>dia a dia</span>') + '</span><span class="val ' + (x.ent - x.sai >= 0 ? 'e' : 's') + '">' + (x.ent - x.sai >= 0 ? '+ ' : '− ') + sdR(Math.abs(x.ent - x.sai)) + '</span><span class="sal' + (x.saldo < 0 ? ' neg' : '') + '">' + sdR(x.saldo) + '</span></div>').join('') + '</details>'; }).join('') + '</div>';
+    FX.D = D;
+  }
+  document.addEventListener('mousemove', (ev) => {
+    const r = ev.target.closest && ev.target.closest('[data-fxi]'); const tip = $('fxTip'); if (!tip) return;
+    if (!r) { tip.hidden = true; return; }
+    const x = FX.D[Number(r.dataset.fxi)], box = $('fxChart').getBoundingClientRect();
+    tip.hidden = false; tip.style.left = ev.clientX - box.left + 'px'; tip.style.top = ev.clientY - box.top + 'px';
+    tip.innerHTML = '<b>' + sdDM(x.d) + ' ' + NDS[x.wd] + '</b> · ' + sdR(x.saldo) + (x.conta ? '<br>' + x.movs.filter((m) => m.includes('class="c"')).join(' · ') : '');
+  });
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-fxn]'); if (!b) return;
+    FX.n = Number(b.dataset.fxn); document.querySelectorAll('[data-fxn]').forEach((x) => x.classList.toggle('on', x === b)); desenharFluxo();
+  });
+  document.addEventListener('change', async (ev) => {
+    if (ev.target.id !== 'fxRec' && ev.target.id !== 'fxDia') return;
+    const nv = { ...SD.cfg, recebe: $('fxRec').value, dia_pag: Math.min(31, Math.max(1, num($('fxDia').value) || 5)) };
+    $('fxDiaW').hidden = nv.recebe !== 'mensal';
+    SD.cfg = nv; desenharFluxo(); desenharProjecao();
+    await sb.from('config').update({ valor: nv }).eq('chave', 'entregador_pag');
+  });
+
   const nomeMesG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const nomeDiaG = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
   document.addEventListener('change', (ev) => { if (ev.target.id === 'ctTipo') $('ctParcW').hidden = ev.target.value !== 'parcelada'; });
