@@ -240,6 +240,33 @@ body{padding-top:env(safe-area-inset-top)}
 .fx-d .sal{text-align:right;font-weight:650;min-width:92px}.fx-d .sal.neg{color:#F87171}
 .fx-d.conta{background:rgba(248,113,113,.04)}.fx-d.folga .dt{opacity:.55}
 @media (max-width:620px){.fx-d{grid-template-columns:52px 1fr auto}.fx-d .val{display:none}#fxN{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#fxN .pd-chip{justify-content:center}.fx-ctl label,.fx-ctl select{width:100%}}
+.pa-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.pa-prog{min-width:170px;text-align:right}.pa-prog b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pa-prog span{display:block;font-size:12px;color:var(--fc-muted)}
+.pa-prog i{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.07);margin-top:8px;overflow:hidden}.pa-prog u{display:block;height:100%;width:0;background:linear-gradient(90deg,#34D399,#5EEAB0);transition:width .4s}
+.pa-metas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.pa-meta{padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.pa-meta span{font-size:12px;color:var(--fc-muted)}.pa-meta b{display:block;font-size:19px;font-weight:650;margin:4px 0;font-variant-numeric:tabular-nums}
+.pa-meta small{font-size:11.5px;color:var(--fc-dim)}.pa-meta i{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.07);margin-top:8px;overflow:hidden}.pa-meta u{display:block;height:100%;border-radius:9px}
+.pa-list{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.pa-t{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:background .15s,border-color .15s}
+.pa-t:hover{border-color:rgba(255,255,255,.13)}
+.pa-t .ck{width:22px;height:22px;flex:none;border-radius:7px;border:1.6px solid rgba(255,255,255,.25);display:grid;place-items:center;margin-top:1px;transition:all .15s}
+.pa-t.ok{background:rgba(52,211,153,.05);border-color:rgba(52,211,153,.2)}.pa-t.ok .ck{background:#34D399;border-color:#34D399}.pa-t.ok .ck::after{content:"";width:6px;height:11px;border:solid #0A0C11;border-width:0 2.4px 2.4px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.pa-t.ok .tt{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35);color:var(--fc-muted)}
+.pa-t .bd{flex:1;min-width:0}.pa-t .tt{font-size:14.5px;font-weight:600}.pa-t .ds{font-size:12.5px;color:var(--fc-muted);margin-top:4px;line-height:1.45}
+.pa-t .hr{flex:none;font-size:11px;font-weight:650;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--fc-muted);white-space:nowrap}
+.pa-t .hr.m{background:rgba(245,196,81,.12);color:#F5C451}.pa-t .hr.t{background:rgba(91,140,255,.13);color:#8FB2FF}.pa-t .hr.n{background:rgba(167,139,250,.13);color:#C4B5FD}
+.pa-diag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
+.pa-diag div{padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
+.pa-diag b{display:block;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}.pa-diag span{font-size:11.5px;color:var(--fc-muted)}.pa-diag .ruim b{color:#F87171}.pa-diag .bom b{color:#34D399}
+.pa-frentes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.pa-f{padding:16px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.07)}
+.pa-f .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;font-size:12px;font-weight:700;background:rgba(91,140,255,.15);color:#8FB2FF;margin-right:8px}
+.pa-f h3{display:flex;align-items:center;margin:0;font-size:15px;font-weight:650}
+.pa-f .por{font-size:12.5px;color:var(--fc-muted);margin:8px 0 10px;line-height:1.45}
+.pa-f ol{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--fc-text)}.pa-f ol li{margin-bottom:3px}
+.pa-f .gn{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--fc-muted)}.pa-f .gn b{color:#34D399;font-size:13px}
+@media (max-width:900px){.pa-metas{grid-template-columns:repeat(2,minmax(0,1fr))}.pa-diag{grid-template-columns:repeat(3,minmax(0,1fr))}.pa-frentes{grid-template-columns:1fr}}
 .pj-top h2{margin:0}
 .pj-k{margin-top:14px}
 .pj-prox{margin-top:14px;border-radius:14px;padding:14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07)}
@@ -736,11 +763,23 @@ body.modo-ent .fc-troca{display:none}
       </div>
       <div class="lj-datas hide" id="ljDatas"><label>De <input type="date" id="ljDe"></label><span class="lj-arrow" aria-hidden="true">→</span><label>Até <input type="date" id="ljAte"></label><button class="lj-apply" type="button" id="ljAplicar">Aplicar</button></div>
     </section>
-    <nav class="lj-nav" aria-label="Seções"><a href="#ljKpis">Resumo</a><a href="#ljS-caixa">Caixa</a><a href="#ljS-rep">Reposição</a><a href="#ljS-cli">Clientes</a><a href="#ljS-mix">Mix e preço</a><a href="#ljS-est">Estoque</a></nav>
+    <nav class="lj-nav" aria-label="Seções"><a href="#ljKpis">Resumo</a><a href="#ljS-plano">Plano de ação</a><a href="#ljS-caixa">Caixa</a><a href="#ljS-rep">Reposição</a><a href="#ljS-cli">Clientes</a><a href="#ljS-mix">Mix e preço</a><a href="#ljS-est">Estoque</a></nav>
     <div class="lj-kpis" id="ljKpis"><div class="lj-k sk-k hero"></div><div class="lj-k sk-k"></div><div class="lj-k sk-k"></div><div class="lj-k sk-k"></div><div class="lj-k sk-k"></div></div>
     <div class="fc-card"><h2>Vendas por canal</h2><p class="sub" id="ljCanSub">No período escolhido</p><div id="ljCan"><div class="sk"></div><div class="sk w2"></div></div></div>
     <div class="fc-card"><h2>Este mês</h2><p class="sub" id="ljMesSub">Faturamento, projeção e comparação com o mês passado</p><div id="ljMes"><div class="sk"></div><div class="sk w2"></div></div></div>
     <div class="fc-card"><h2>Faturamento e lucro por dia</h2><p class="sub">Últimos 30 dias</p><div id="ljDias"><div class="sk"></div><div class="sk w2"></div></div></div>
+    <div class="lj-sec" id="ljS-plano"><span>Plano de ação</span></div>
+    <div class="fc-card pa">
+      <div class="pa-top"><div><h2>Tarefas de hoje</h2><p class="sub" id="paSub">Geradas pelos números da loja · mudam todo dia</p></div><div class="pa-prog"><b id="paPct">0%</b><span id="paCont">0 de 0</span><i><u id="paBar"></u></i></div></div>
+      <div class="pa-metas" id="paMetas"><div class="sk"></div></div>
+      <div class="pa-list" id="paTarefas"><div class="sk"></div><div class="sk w2"></div></div>
+    </div>
+    <div class="fc-card pa">
+      <h2>Plano de 30 dias · faturar mais sem perder margem</h2>
+      <p class="sub" id="paDiag">Diagnóstico dos últimos 30 dias</p>
+      <div class="pa-diag" id="paDiagK"></div>
+      <div class="pa-frentes" id="paFrentes"></div>
+    </div>
     <div class="lj-sec" id="ljS-caixa"><span>Caixa e crescimento</span></div>
     <div class="fc-card"><h2>Previsão de caixa · próximos 30 dias</h2><p class="sub" id="ljCaixaSub">Quanto deve entrar e sair, semana a semana</p><div id="ljCaixa"><div class="sk"></div><div class="sk w2"></div><div class="sk w3"></div></div><details class="dfx" id="ljDfx"><summary>⚙ Despesas fixas (equipe, aluguel, contas)</summary><div id="ljDfxF"></div></details></div>
     <div class="lj-g2">
@@ -3573,6 +3612,7 @@ dash.calc('hoje', {
     desenharEstoque(d30);
     try { desenharExtrasLoja(); } catch (e) { console.error('extras', e); }
     try { desenharReposicao(); } catch (e) { console.error('repos', e); }
+    try { if (PA.dia === hoje()) desenharPlano(); else carregarPlano().catch((e) => console.error('plano', e)); } catch (e) { console.error('plano', e); }
   }
   const r0 = (l) => l.reduce((a, x) => a + num(x.liquido), 0);
   function desenharEstoque(d30) {
@@ -3636,6 +3676,115 @@ dash.calc('hoje', {
     el.style.cursor = 'pointer';
     el.addEventListener('click', () => { i = (i + 1 + Math.floor(Math.random() * (FRASES.length - 1))) % FRASES.length; pinta(); });
   })();
+
+  // ---- Plano de ação: diagnóstico, frentes de 30 dias e tarefas do dia ----
+  const PA = { feitos: new Set(), dia: null, ads: null };
+  const PA_DOW = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  async function carregarPlano() {
+    const h = hoje();
+    const [f, ads] = await Promise.all([
+      sb.from('plano_feito').select('tarefa').eq('dia', h).then((r) => (r.error ? [] : r.data || [])),
+      PA.ads && PA.adsDia === h ? Promise.resolve(PA.ads) : sb.from('ads_campanha').select('dia,origem,campanha,gasto,compras,receita').gte('dia', diaMenos(6)).then((r) => r.data || []),
+    ]);
+    PA.feitos = new Set(f.map((x) => x.tarefa)); PA.dia = h; PA.ads = ads; PA.adsDia = h;
+    desenharPlano();
+  }
+  function paVendas(I) { const m = new Map(); for (const x of I) { const g = m.get(x.venda) || { venda: x.venda, dia: x.dia, liq: 0, cus: 0, n: 0, cli: x.cliente_id, online: x.online, hora: x.em ? new Date(Date.parse(x.em) - OFF).getUTCHours() : null }; g.liq += num(x.liquido); g.cus += num(x.custo); g.n++; if (x.cliente_id) g.cli = x.cliente_id; m.set(x.venda, g); } return [...m.values()]; }
+  function desenharPlano() {
+    if (!$('paTarefas') || !L.todos || !L.todos.length) return;
+    const h = hoje(), ontem = diaMenos(1), ini30 = diaMenos(30);
+    const I30 = L.todos.filter((x) => x.dia >= ini30 && x.dia <= ontem), V30 = paVendas(I30), nd = new Set(I30.map((x) => x.dia)).size || 1;
+    const Ih = L.todos.filter((x) => x.dia === h), Vh = paVendas(Ih);
+    const fat30 = V30.reduce((a, v) => a + v.liq, 0), luc30 = V30.reduce((a, v) => a + v.liq - v.cus, 0), mg30 = fat30 ? luc30 / fat30 : 0;
+    const ipv30 = V30.length ? I30.length / V30.length : 0, um30 = V30.length ? V30.filter((v) => v.n === 1).length / V30.length : 0;
+    const cad30 = V30.length ? V30.filter((v) => v.cli).length / V30.length : 0, tk30 = V30.length ? fat30 / V30.length : 0;
+    // por grupo (ético x genérico)
+    const porNome = new Map((L.estoque || []).map((p) => [p.nome, p])), grp = {};
+    for (const x of I30) { const g = String(porNome.get(x.produto)?.grupo || 'OUTROS').toUpperCase(); const o = grp[g] || (grp[g] = { f: 0, c: 0 }); o.f += num(x.liquido); o.c += num(x.custo); }
+    const mgG = (g) => (grp[g] && grp[g].f ? (grp[g].f - grp[g].c) / grp[g].f : 0);
+    // ruptura nos 100 que mais faturam
+    const pf = new Map(); for (const x of I30) pf.set(x.produto, (pf.get(x.produto) || 0) + num(x.liquido));
+    const top100 = [...pf.entries()].sort((a, b) => b[1] - a[1]).slice(0, 100);
+    const zer = top100.filter(([k]) => { const p = porNome.get(k); return p && num(p.estoque) <= 0; }).map(([k, f]) => ({ k, fDia: f / nd }));
+    const perdaRupt = zer.reduce((a, z) => a + z.fDia, 0) * 30;
+    // dia da semana e horário
+    const dowF = Array(7).fill(0), dowN = Array(7).fill(0), dias30 = new Map();
+    for (const v of V30) dias30.set(v.dia, (dias30.get(v.dia) || 0) + v.liq);
+    for (const [d, f] of dias30) { const w = new Date(d + 'T12:00:00Z').getUTCDay(); dowF[w] += f; dowN[w]++; }
+    const dowMed = dowF.map((f, i) => (dowN[i] ? f / dowN[i] : 0));
+    const hrN = Array(24).fill(0); for (const v of V30) if (v.hora != null) hrN[v.hora]++;
+    const hrsAbertas = hrN.map((n, i) => [i, n]).filter(([, n]) => n > nd * 0.5);
+    const fraca = hrsAbertas.filter(([i]) => i >= 9 && i <= 21).sort((a, b) => a[1] - b[1])[0] || [14, 0];
+    // baixa margem entre os que mais vendem
+    const pm = new Map(); for (const x of I30) { const o = pm.get(x.produto) || { f: 0, c: 0 }; o.f += num(x.liquido); o.c += num(x.custo); pm.set(x.produto, o); }
+    const baixa = [...pm.entries()].filter(([, o]) => o.f >= 300 && o.f && (o.f - o.c) / o.f < 0.18).sort((a, b) => b[1].f - a[1].f).slice(0, 4);
+    // anúncios sem venda em 7 dias
+    const camp = new Map(); for (const a of PA.ads || []) { const o = camp.get(a.campanha) || { g: 0, c: 0, r: 0 }; o.g += num(a.gasto); o.c += num(a.compras); o.r += num(a.receita); camp.set(a.campanha, o); }
+    const semVenda = [...camp.entries()].filter(([, o]) => o.g >= 30 && !o.c).map(([k, o]) => ({ k, g: o.g }));
+    const melhor = [...camp.entries()].filter(([, o]) => o.c > 0).sort((a, b) => b[1].r / b[1].g - a[1].r / a[1].g)[0];
+    // clientes sumidos (2+ compras, 30+ dias sem voltar)
+    const pc = new Map(); for (const x of L.todos) { if (!x.cliente_id) continue; const k = String(x.cliente_id), c = pc.get(k) || { v: new Set(), g: 0, u: '' }; c.v.add(x.venda); c.g += num(x.liquido); if (x.dia > c.u) c.u = x.dia; pc.set(k, c); }
+    const sum = [...pc.entries()].map(([id, c]) => ({ id, n: c.v.size, g: c.g, dias: nDias(c.u, h) - 1, b: (L.bairroCli && L.bairroCli.get(id)) || '' })).filter((c) => c.n >= 2 && c.dias >= 30).sort((a, b) => b.g - a.g).slice(0, 5);
+    // reposição: críticos já calculados na seção de reposição
+    const crit = (RP.lista || []).filter((r) => r.u === 1).slice(0, 5);
+
+    // ---------- metas de hoje (ao vivo) ----------
+    const wd = new Date(h + 'T12:00:00Z').getUTCDay(), metaFat = Math.round((dowMed[wd] || fat30 / nd) * 1.1 / 10) * 10;
+    const fatH = Vh.reduce((a, v) => a + v.liq, 0), lucH = Vh.reduce((a, v) => a + v.liq - v.cus, 0), mgH = fatH ? lucH / fatH : 0;
+    const ipvH = Vh.length ? Ih.length / Vh.length : 0, cadH = Vh.length ? Vh.filter((v) => v.cli).length / Vh.length : 0;
+    const metaIpv = Math.max(2.1, Math.round((ipv30 + 0.2) * 10) / 10), metaCad = Math.min(0.6, Math.max(0.35, Math.round((cad30 + 0.15) * 20) / 20));
+    const barra = (v, alvo, cor) => '<i><u style="width:' + Math.min(100, alvo ? (v / alvo) * 100 : 0).toFixed(0) + '%;background:' + cor + '"></u></i>';
+    $('paMetas').innerHTML =
+      '<div class="pa-meta"><span>Faturamento hoje</span><b>' + brl0(fatH) + '</b><small>meta ' + brl0(metaFat) + ' (média de ' + PA_DOW[wd] + ' + 10%)</small>' + barra(fatH, metaFat, '#34D399') + '</div>' +
+      '<div class="pa-meta"><span>Margem hoje</span><b style="color:' + (mgH >= mg30 - 0.01 || !fatH ? '#fff' : '#F87171') + '">' + pct(mgH) + '</b><small>não deixar abaixo de ' + pct(mg30) + '</small>' + barra(mgH, mg30, mgH >= mg30 ? '#34D399' : '#F87171') + '</div>' +
+      '<div class="pa-meta"><span>Itens por venda</span><b>' + ipvH.toFixed(2).replace('.', ',') + '</b><small>meta ' + metaIpv.toFixed(1).replace('.', ',') + ' · média ' + ipv30.toFixed(2).replace('.', ',') + '</small>' + barra(ipvH, metaIpv, '#8FB2FF') + '</div>' +
+      '<div class="pa-meta"><span>Vendas com cadastro</span><b>' + pct(cadH) + '</b><small>meta ' + pct(metaCad) + ' · média ' + pct(cad30) + '</small>' + barra(cadH, metaCad, '#C4B5FD') + '</div>';
+
+    // ---------- tarefas do dia ----------
+    const T = [];
+    const add = (id, hr, tt, ds) => T.push({ id, hr, tt, ds });
+    if (crit.length) add('repor', 'Abertura', crit.length === 1 ? 'Pedir hoje o produto crítico' : 'Pedir hoje os ' + crit.length + ' produtos críticos', crit.map((r) => esc(r.k) + ' (' + r.comprar + ' un.)').join(' · ') + '. Use "Copiar pedido" na Reposição e mande ao representante até as 10h.');
+    else if (zer.length) add('repor', 'Abertura', 'Repor ' + Math.min(5, zer.length) + ' campeões de venda que estão zerados', zer.slice(0, 5).map((z) => esc(z.k)).join(' · ') + '.');
+    add('vitrine', 'Abertura', 'Montar a ilha do caixa com 3 itens de giro rápido', 'Escolha 3 produtos de higiene ou conveniência com margem acima de ' + pct(mg30) + ' (lenço umedecido, protetor labial, hidratante, pilha, água). Eles ficam ao alcance da mão de quem está pagando.');
+    add('casada', 'O dia todo', 'Oferecer 1 item extra em toda venda de 1 produto só', pct(um30) + ' das vendas saem com 1 item só. Na fralda, ofereça lenço ou pomada de assadura. No protetor ou na vitamina, a segunda unidade. Não ofereça medicamento: a sugestão é só de higiene e conveniência. Meta de hoje: ' + metaIpv.toFixed(1).replace('.', ',') + ' itens por venda.');
+    add('cadastro', 'O dia todo', 'Pedir CPF ou telefone em toda venda e cadastrar no Inova', 'Hoje só ' + pct(cad30) + ' das vendas têm cliente identificado. Sem cadastro, não dá para chamar quem sumiu. Fale assim: "Quer cadastrar para receber as ofertas da semana?". Só cadastre com o sim do cliente (LGPD).');
+    if (grp.GENERICOS && grp.ETICOS) add('generico', 'O dia todo', 'Oferecer o genérico intercambiável quando a receita permitir', 'Genérico deixa ' + pct(mgG('GENERICOS')) + ' de margem e ético ' + pct(mgG('ETICOS')) + '. O farmacêutico apresenta a opção ao cliente, que escolhe. Nunca troque sem a permissão do cliente nem em receita que proíba.');
+    if (baixa.length) add('margem', 'Tarde', 'Revisar o preço de ' + baixa.length + ' campeões com margem baixa', baixa.map(([k, o]) => esc(k) + ' (' + pct((o.f - o.c) / o.f) + ')').join(' · ') + '. Confira o custo no Inova, peça condição ao fornecedor ou suba R$ 1 a R$ 2 se o concorrente permitir. Não dê desconto extra nesses itens.');
+    if (sum.length) add('sumidos', 'Tarde', 'Mandar mensagem para ' + sum.length + ' clientes que sumiram', 'Códigos no Inova: ' + sum.map((c) => esc(c.id) + (c.b ? ' (' + esc(c.b) + ')' : '') + ' · ' + c.dias + ' dias').join(' · ') + '. Só para quem autorizou contato. Mensagem: "Oi! Sentimos sua falta na farmácia. Esta semana tem entrega grátis no seu bairro."');
+    add('horario', fraca[0] + 'h', 'Postar story com oferta às ' + fraca[0] + 'h, o horário mais fraco', 'Às ' + fraca[0] + 'h a loja faz só ' + Math.round(fraca[1] / nd) + ' vendas por dia, em média. Poste 1 produto de higiene ou suplemento com preço e "entrega em 30 min". Sem medicamento de receita e sem promessa de cura.');
+    if (semVenda.length) add('ads', 'Noite', 'Pausar ' + semVenda.length + (semVenda.length === 1 ? ' campanha' : ' campanhas') + ' sem venda nos últimos 7 dias', semVenda.map((c) => esc(c.k) + ' (' + brl0(c.g) + ' gastos)').join(' · ') + (melhor ? '. Passe a verba para "' + esc(melhor[0]) + '", que vende ' + (melhor[1].r / melhor[1].g).toFixed(1).replace('.', ',') + '× o que custa.' : '.'));
+    if (wd === 6 || wd === 5) add('domingo', 'Noite', 'Divulgar o domingo hoje à noite', 'O domingo fatura ' + brl0(dowMed[0]) + ' por dia, contra ' + brl0(dowMed[6]) + ' no sábado. Poste "Aberto amanhã + entrega" e avise os clientes cadastrados do bairro.');
+    add('fechamento', 'Fechamento', 'Conferir a meta do dia e anotar 1 motivo de venda perdida', 'Veja se bateu ' + brl0(metaFat) + ' sem margem abaixo de ' + pct(mg30) + '. Anote 1 produto que o cliente pediu e não tinha: ele entra no pedido de amanhã.');
+    const hrCls = (x) => (x === 'Abertura' ? 'm' : x === 'Noite' || x === 'Fechamento' ? 'n' : 't');
+    const feitos = T.filter((t) => PA.feitos.has(t.id)).length;
+    $('paTarefas').innerHTML = T.map((t) => '<div class="pa-t' + (PA.feitos.has(t.id) ? ' ok' : '') + '" data-pa="' + t.id + '" role="checkbox" aria-checked="' + PA.feitos.has(t.id) + '" tabindex="0"><span class="ck"></span><div class="bd"><div class="tt">' + t.tt + '</div><div class="ds">' + t.ds + '</div></div><span class="hr ' + hrCls(t.hr) + '">' + t.hr + '</span></div>').join('');
+    $('paPct').textContent = Math.round(T.length ? (feitos / T.length) * 100 : 0) + '%'; $('paCont').textContent = feitos + ' de ' + T.length + ' feitas'; $('paBar').style.width = (T.length ? (feitos / T.length) * 100 : 0) + '%';
+    $('paSub').textContent = PA_DOW[wd].charAt(0).toUpperCase() + PA_DOW[wd].slice(1) + ', ' + ddmm(h) + ' · geradas pelos números da loja e renovadas todo dia';
+
+    // ---------- diagnóstico e frentes ----------
+    $('paDiag').textContent = 'Últimos 30 dias até ontem · ' + V30.length.toLocaleString('pt-BR') + ' vendas';
+    $('paDiagK').innerHTML = '<div><b>' + brl0(fat30) + '</b><span>Faturamento</span></div><div class="bom"><b>' + pct(mg30) + '</b><span>Margem bruta</span></div><div><b>' + brlL(tk30) + '</b><span>Ticket médio</span></div><div class="' + (um30 > 0.45 ? 'ruim' : '') + '"><b>' + pct(um30) + '</b><span>Vendas com 1 item</span></div><div class="' + (cad30 < 0.3 ? 'ruim' : '') + '"><b>' + pct(cad30) + '</b><span>Com cadastro</span></div><div class="' + (zer.length ? 'ruim' : '') + '"><b>' + zer.length + '</b><span>Campeões zerados (top 100)</span></div>';
+    const ganhoCesta = fat30 * ((metaIpv / Math.max(1, ipv30)) - 1) * 0.5, ganhoGen = (grp.ETICOS ? grp.ETICOS.f * 0.1 * (mgG('GENERICOS') - mgG('ETICOS')) : 0);
+    const ganhoCad = fat30 * cad30 > 0 ? (metaCad - cad30) * V30.length * tk30 * 0.22 : 0, adsSem = semVenda.reduce((a, c) => a + c.g, 0) / 7 * 30;
+    const F = [
+      ['Acabar com a falta dos campeões', 'Hoje ' + zer.length + ' dos 100 produtos que mais vendem estão zerados. Cada dia sem eles é venda que vai para o concorrente.', ['Todo dia às 9h: abrir Reposição → "Só urgentes" e pedir os críticos.', 'Estoque mínimo de 7 dias para os produtos A.', 'Toda sexta: conferir os 20 que mais vendem na prateleira, um a um.'], 'Faturamento recuperado (estimativa)', brl0(perdaRupt) + '/mês'],
+      ['Vender 2 itens por cliente', pct(um30) + ' das vendas têm 1 item só, e a média é ' + ipv30.toFixed(2).replace('.', ',') + ' itens. Subir para ' + metaIpv.toFixed(1).replace('.', ',') + ' é o jeito mais rápido de faturar mais sem gastar com anúncio.', ['Ilha no caixa com 3 itens de giro, trocada toda segunda.', 'Combos de higiene e conveniência: fralda + lenço, protetor + hidratante, vitamina 2 unidades.', 'Meta de itens por venda no painel. Quem bater na semana ganha um prêmio simples.'], 'Faturamento extra (estimativa)', brl0(ganhoCesta) + '/mês'],
+      ['Margem: genérico e preço certo', 'Ético deixa ' + pct(mgG('ETICOS')) + ' de margem, genérico ' + pct(mgG('GENERICOS')) + ' e similar ' + pct(mgG('MARCAS')) + '.' + (baixa.length ? ' ' + baixa.length + ' campeões estão abaixo de 18% de margem.' : ''), ['Farmacêutico apresenta o genérico intercambiável quando a receita permite. O cliente escolhe.', 'Nenhum desconto extra em item com margem abaixo de 18%.', 'Toda quinzena: revisar o custo dos 10 que mais vendem e pedir condição ao fornecedor.'], 'Lucro extra trocando 10% do ético', brl0(ganhoGen) + '/mês'],
+      ['Cliente cadastrado volta mais', 'Só ' + pct(cad30) + ' das vendas têm cliente identificado. Sem cadastro, não dá para chamar quem sumiu nem anunciar por bairro.', ['CPF ou telefone em toda venda, com o sim do cliente (LGPD).', 'Meta de ' + pct(metaCad) + ' das vendas com cadastro, acompanhada aqui todo dia.', 'Toda tarde: mensagem para 5 clientes sumidos, só para quem autorizou.'], 'Faturamento de recompra (estimativa)', brl0(ganhoCad) + '/mês'],
+      ['Anúncio só onde vende', melhor ? 'A campanha "' + esc(melhor[0]) + '" retorna ' + (melhor[1].r / melhor[1].g).toFixed(1).replace('.', ',') + '× o gasto.' + (semVenda.length ? ' ' + semVenda.length + ' campanha(s) gastaram sem vender nos últimos 7 dias.' : '') : 'Sem dados de venda pelos anúncios nos últimos 7 dias.', ['Pausar a campanha que gastar R$ 30 sem venda em 7 dias.', 'Colocar a verba na campanha que mais retorna, dentro do raio de 4 km.', 'Anunciar combos de higiene e suplementos. Medicamento de receita fica fora.'], 'Verba que deixa de ser desperdiçada', brl0(adsSem) + '/mês'],
+      ['Dias e horários fracos', 'Domingo fatura ' + brl0(dowMed[0]) + ' por dia, contra ' + brl0(dowMed[6]) + ' no sábado. O horário mais fraco é ' + fraca[0] + 'h.', ['Story todo dia no horário fraco, com 1 oferta de higiene ou suplemento.', 'Sábado à noite: divulgar "aberto domingo + entrega".', 'Ver no painel se o horário fraco melhorou depois de 2 semanas.'], 'Domingo igual a uma segunda', brl0(Math.max(0, dowMed[1] - dowMed[0]) * 4) + '/mês'],
+    ];
+    $('paFrentes').innerHTML = F.map((f, i) => '<div class="pa-f"><h3><span class="n">' + (i + 1) + '</span>' + f[0] + '</h3><p class="por">' + f[1] + '</p><ol>' + f[2].map((x) => '<li>' + x + '</li>').join('') + '</ol><div class="gn"><span>' + f[3] + '</span><b>' + f[4] + '</b></div></div>').join('');
+  }
+  document.addEventListener('click', async (ev) => {
+    const t = ev.target.closest && ev.target.closest('[data-pa]'); if (!t) return;
+    const id = t.dataset.pa, h = hoje(), on = !PA.feitos.has(id);
+    if (on) PA.feitos.add(id); else PA.feitos.delete(id);
+    desenharPlano();
+    const r = on ? await sb.from('plano_feito').upsert({ dia: h, tarefa: id }) : await sb.from('plano_feito').delete().eq('dia', h).eq('tarefa', id);
+    if (r.error) { if (on) PA.feitos.delete(id); else PA.feitos.add(id); desenharPlano(); alert('Não salvou: ' + r.error.message); }
+  });
+  document.addEventListener('keydown', (ev) => { if ((ev.key === ' ' || ev.key === 'Enter') && ev.target.matches && ev.target.matches('[data-pa]')) { ev.preventDefault(); ev.target.click(); } });
 
   // ---- Loja inteira: caixa, Mercado Livre, sumidos e balcão x anúncio ----
   async function carregarExtrasLoja() {
