@@ -712,6 +712,29 @@ body.modo-ent .fc-troca{display:none}
 .lj-datas input{background:var(--fc-panel2);border:1px solid var(--fc-border);color:var(--fc-text);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;color-scheme:dark}
 .hide{display:none!important}
 .fc-pane[hidden],[hidden]{display:none!important}
+
+#card-contas .ca-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ca-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--fc-green);font-family:var(--fc-mono);padding:3px 9px;border-radius:999px;background:rgba(43,211,126,.1);white-space:nowrap}
+.ca-live i{width:7px;height:7px;border-radius:50%;background:var(--fc-green);animation:caPulse 1.6s infinite}
+.ca-live.velho{color:var(--fc-muted);background:var(--fc-panel2)}.ca-live.velho i{background:var(--fc-dim);animation:none}
+@keyframes caPulse{0%{box-shadow:0 0 0 0 rgba(43,211,126,.6)}70%{box-shadow:0 0 0 7px rgba(43,211,126,0)}100%{box-shadow:0 0 0 0 rgba(43,211,126,0)}}
+.ca-seg{display:inline-grid;grid-auto-flow:column;gap:4px;padding:4px;border-radius:12px;background:var(--fc-panel2);margin:10px 0 14px}
+.ca-seg button{border:0;background:transparent;color:var(--fc-muted);font:600 12px/1 inherit;padding:8px 14px;border-radius:9px;cursor:pointer}
+.ca-seg button.on{background:var(--fc-panel);color:var(--fc-text);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ca-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:14px}
+.ca-c{border:1px solid var(--fc-line);border-radius:14px;padding:14px 16px;background:var(--fc-panel2)}
+.ca-c h3{margin:0 0 2px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ca-c h3 small{font:500 11px var(--fc-mono);color:var(--fc-muted)}
+.ca-c .ca-g{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:6px 0 10px}
+.ca-c .ca-g small{font-size:12px;font-weight:500;color:var(--fc-muted);margin-left:6px}
+.ca-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
+.ca-k div{font-size:11px;color:var(--fc-muted)}.ca-k b{display:block;font-size:14px;color:var(--fc-text);font-weight:600;margin-top:2px}
+.ca-k b.ok{color:var(--fc-green)}.ca-k b.bad{color:#F87171}
+.ca-t td:first-child,.ca-t th:first-child{text-align:left}
+.ca-t td,.ca-t th{white-space:nowrap}
+.ca-t tr.tot td{font-weight:700;border-top:1px solid var(--fc-line)}
+.ca-nota{margin-top:10px;font-size:12px}
+@media (max-width:560px){.ca-seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.ca-c .ca-g{font-size:22px}}
 </style>
 </head>
 <body>
@@ -1142,6 +1165,15 @@ body.modo-ent .fc-troca{display:none}
   </section>
 
   <section class="fc-pane" id="anuncios" role="tabpanel" aria-label="Anúncios" hidden>
+    <div class="fc-card" id="card-contas">
+      <div class="ca-top"><h2><span class="fc-ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Contas de anúncio</h2>
+        <span class="ca-live" id="caLive"><i></i>ao vivo</span></div>
+      <p class="sub" id="caSub">Custo e resultado por conta</p>
+      <div class="ca-seg" id="caPer" role="group" aria-label="Período"><button data-cp="hoje" class="on">Hoje</button><button data-cp="7">7 dias</button><button data-cp="30">30 dias</button></div>
+      <div class="ca-cards" id="caCards"><p class="sub">Carregando…</p></div>
+      <div class="fc-tw"><table class="fc-table ca-t" id="caTab"></table></div>
+      <p class="sub ca-nota" id="caNota"></p>
+    </div>
     <div class="fc-card" id="card-gerenciar">
       <h2><span class="fc-ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span>Gerenciar no Meta</h2>
       <p class="sub">Pause, ative, mude o orçamento ou duplique. Muda na hora no Gerenciador de Anúncios.</p>
@@ -1152,7 +1184,7 @@ body.modo-ent .fc-troca{display:none}
       <p class="sub">Últimos 30 dias, campanhas com investimento</p>
       <div class="fc-tw">
         <table class="fc-table" data-source="campanhas" data-row-key="campanha">
-          <thead><tr><th data-field="campanha">Campanha</th><th data-field="status">Status</th><th class="n" data-field="gasto">Investido</th><th class="n" data-field="cliques">Cliques</th><th class="n" data-field="compras">Compras</th><th class="n" data-field="receita">Receita pixel</th><th class="n" data-field="roas">ROAS</th><th class="n" data-field="conversas">Conversas</th></tr></thead>
+          <thead><tr><th data-field="campanha">Campanha</th><th data-field="conta">Conta</th><th data-field="status">Status</th><th class="n" data-field="gasto">Investido</th><th class="n" data-field="cliques">Cliques</th><th class="n" data-field="compras">Compras</th><th class="n" data-field="receita">Receita pixel</th><th class="n" data-field="roas">ROAS</th><th class="n" data-field="conversas">Conversas</th></tr></thead>
           <tbody data-draw="campanhas"></tbody>
         </table>
       </div>
@@ -1335,7 +1367,7 @@ dash.calc('campanhas', {
     const m = new Map();
     for (const r of meta) {
       const k = String(r.campaign || '—');
-      if (!m.has(k)) m.set(k, {campanha: k, status: '', ultima: '', gasto: 0, cliques: 0, compras: 0, receita: 0, conversas: 0});
+      if (!m.has(k)) m.set(k, {campanha: k, conta: String(r.account_name || ''), status: '', ultima: '', gasto: 0, cliques: 0, compras: 0, receita: 0, conversas: 0});
       const o = m.get(k); const d = String(r.date || '');
       if (d >= o.ultima) { o.ultima = d; o.status = String(r.campaign_status || ''); }
       o.gasto += n(r.spend); o.cliques += n(r.actions_link_click); o.compras += n(r.actions_offsite_conversion_fb_pixel_purchase);
@@ -1527,12 +1559,12 @@ dash.calc('semana', {
 
   dash.draw('campanhas', (tb) => {
     const d = dash.data('campanhas');
-    if (d.status !== 'ok' || !d.data) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.className = 'fc-err'; td.textContent = falha(d); tr.append(td); tb.replaceChildren(tr); return; }
+    if (d.status !== 'ok' || !d.data) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 9; td.className = 'fc-err'; td.textContent = falha(d); tr.append(td); tb.replaceChildren(tr); return; }
     tb.replaceChildren(...d.data.map((r) => {
       const tr = document.createElement('tr');
       const c = (txt, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = txt; return td; };
       const st = document.createElement('td'); const p = document.createElement('span'); const on = /ACTIVE/i.test(r.status); p.className = 'fc-pill' + (on ? ' on' : ''); p.textContent = on ? 'Ativa' : 'Pausada'; st.append(p);
-      tr.append(c(r.campanha), st, c(R.brl2.format(r.gasto), 'n'), c(R.int.format(r.cliques), 'n'), c(R.int.format(r.compras), 'n'), c(R.brl2.format(r.receita), 'n'), c(r.roas ? R.x(r.roas) : '—', 'n'), c(R.int.format(r.conversas), 'n'));
+      tr.append(c(r.campanha), c(r.conta || '—'), st, c(R.brl2.format(r.gasto), 'n'), c(R.int.format(r.cliques), 'n'), c(R.int.format(r.compras), 'n'), c(R.brl2.format(r.receita), 'n'), c(r.roas ? R.x(r.roas) : '—', 'n'), c(R.int.format(r.conversas), 'n'));
       return tr;
     }));
   });
@@ -1830,11 +1862,61 @@ dash.calc('hoje', {
     const out = []; for (let i = 0; i < 20; i++) { const { data, error } = await q().range(i * passo, i * passo + passo - 1); if (error) throw error; out.push(...(data || [])); if (!data || data.length < passo) break; } return out;
   }
 
+  // ===== Contas de anúncio (CA-01, CA-02, Google): custo e métricas por conta, quase em tempo real =====
+  const CA = { per: 'hoje', camp: [], t: 0 };
+  function desenharContasAds(camp) {
+    if (camp) CA.camp = camp;
+    const box = $('caCards'); if (!box) return;
+    const h = hoje(), de = CA.per === 'hoje' ? h : diaMenos(Number(CA.per) - 1);
+    const nomeDe = (c) => (c.origem === 'google' ? 'Google Ads' : (c.conta || 'Meta'));
+    const g = new Map();
+    const novo = (nome) => ({ nome, gasto: 0, imp: 0, cli: 0, comp: 0, rec: 0, conv: 0, camps: new Set(), at: '' });
+    for (const c of CA.camp) { const n = nomeDe(c); if (!g.has(n) && (c.origem !== 'google' || num(c.gasto) > 0)) g.set(n, novo(n)); }
+    let at = '';
+    for (const c of CA.camp) {
+      if (c.atualizado && c.atualizado > at) at = c.atualizado;
+      if (c.dia < de || c.dia > h) continue;
+      const n = nomeDe(c); const o = g.get(n) || novo(n); g.set(n, o);
+      o.gasto += num(c.gasto); o.imp += num(c.impressoes); o.cli += num(c.cliques); o.comp += num(c.compras); o.rec += num(c.receita); o.conv += num(c.conversas);
+      if (num(c.gasto) > 0) o.camps.add(c.campanha);
+      if (c.atualizado && c.atualizado > o.at) o.at = c.atualizado;
+    }
+    const lista = [...g.values()].sort((a, b) => b.gasto - a.gasto || a.nome.localeCompare(b.nome));
+    const tot = lista.reduce((t, o) => { for (const k of ['gasto', 'imp', 'cli', 'comp', 'rec', 'conv']) t[k] += o[k]; return t; }, { nome: 'Total', gasto: 0, imp: 0, cli: 0, comp: 0, rec: 0, conv: 0, camps: new Set() });
+    const brl = (v) => R.brl2.format(v), int = (v) => R.int.format(Math.round(v));
+    const pct = (v) => (v * 100).toFixed(2).replace('.', ',') + '%';
+    const met = (o) => ({ ctr: o.imp ? o.cli / o.imp : null, cpc: o.cli ? o.gasto / o.cli : null, cpa: o.comp ? o.gasto / o.comp : null, roas: o.gasto ? o.rec / o.gasto : null, cpm: o.imp ? (o.gasto / o.imp) * 1000 : null, cconv: o.conv ? o.gasto / o.conv : null });
+    const ou = (v, f) => (v == null ? '—' : f(v));
+    const rotPer = CA.per === 'hoje' ? 'hoje' : 'últimos ' + CA.per + ' dias';
+    if (!lista.length) { box.innerHTML = '<p class="sub">Nenhuma conta com dados nos últimos 30 dias.</p>'; $('caTab').innerHTML = ''; }
+    else {
+      box.innerHTML = lista.map((o) => { const m = met(o); const rc = m.roas == null ? '' : m.roas >= 3 ? 'ok' : m.roas < 1.5 ? 'bad' : '';
+        return '<div class="ca-c"><h3>' + esc(o.nome) + '<small>' + o.camps.size + (o.camps.size === 1 ? ' campanha' : ' campanhas') + '</small></h3>' +
+          '<div class="ca-g">' + brl(o.gasto) + '<small>investido ' + rotPer + '</small></div><div class="ca-k">' +
+          '<div>Compras<b>' + int(o.comp) + '</b></div><div>Receita<b>' + brl(o.rec) + '</b></div><div>ROAS<b class="' + rc + '">' + ou(m.roas, R.x) + '</b></div>' +
+          '<div>Custo/compra<b>' + ou(m.cpa, brl) + '</b></div><div>Cliques<b>' + int(o.cli) + '</b></div><div>CPC<b>' + ou(m.cpc, brl) + '</b></div>' +
+          '<div>Impressões<b>' + int(o.imp) + '</b></div><div>CTR<b>' + ou(m.ctr, pct) + '</b></div><div>Conversas<b>' + int(o.conv) + '</b></div></div></div>'; }).join('');
+      const th = '<thead><tr><th>Conta</th><th class="n">Investido</th><th class="n">Impressões</th><th class="n">CPM</th><th class="n">Cliques</th><th class="n">CTR</th><th class="n">CPC</th><th class="n">Compras</th><th class="n">Custo/compra</th><th class="n">Receita</th><th class="n">ROAS</th><th class="n">Conversas</th><th class="n">Custo/conversa</th></tr></thead>';
+      const linha = (o, cls) => { const m = met(o); return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + esc(o.nome) + '</td><td class="n">' + brl(o.gasto) + '</td><td class="n">' + int(o.imp) + '</td><td class="n">' + ou(m.cpm, brl) + '</td><td class="n">' + int(o.cli) + '</td><td class="n">' + ou(m.ctr, pct) + '</td><td class="n">' + ou(m.cpc, brl) + '</td><td class="n">' + int(o.comp) + '</td><td class="n">' + ou(m.cpa, brl) + '</td><td class="n">' + brl(o.rec) + '</td><td class="n">' + ou(m.roas, R.x) + '</td><td class="n">' + int(o.conv) + '</td><td class="n">' + ou(m.cconv, brl) + '</td></tr>'; };
+      $('caTab').innerHTML = th + '<tbody>' + lista.map((o) => linha(o)).join('') + (lista.length > 1 ? linha(tot, 'tot') : '') + '</tbody>';
+    }
+    const min = at ? (Date.now() - Date.parse(at)) / 6e4 : 1e9;
+    const lv = $('caLive'); lv.classList.toggle('velho', min > 30); lv.innerHTML = '<i></i>' + (at ? (min > 30 ? 'atualizado ' : 'ao vivo · ') + hm(at) : 'sem dados');
+    $('caSub').textContent = 'Custo e resultado por conta · ' + rotPer + ' · total ' + brl(tot.gasto);
+    $('caNota').textContent = 'Compras e receita vêm do pixel do Meta. Os números de hoje se atualizam sozinhos a cada minuto nesta tela; a fonte (Windsor) renova a cada ~10–15 min.';
+  }
+  $('caPer')?.addEventListener('click', (ev) => { const b = ev.target.closest('[data-cp]'); if (!b) return; CA.per = b.dataset.cp; for (const x of $('caPer').children) x.classList.toggle('on', x === b); desenharContasAds(); });
+  setInterval(async () => {
+    if (document.hidden || $('anuncios')?.hidden || MODO !== 'dono') return;
+    const { data } = await sb.from('ads_campanha').select('dia,origem,conta,campanha,status,gasto,impressoes,cliques,compras,receita,conversas,atualizado').gte('dia', diaMenos(29)).limit(5000);
+    if (data) desenharContasAds(data);
+  }, 60000);
+
   async function carregar() {
     const ini = diaMenos(29), desde = new Date(Date.parse(ini + 'T00:00:00Z') + OFF).toISOString();
     const [pedidos, camp, igd, igp, igf, est, carr, cfg] = await Promise.all([
       tudo(() => sb.from('pedidos').select('id,numero,criado,pago,status,total,frete,produtos,custo,sem_custo,lucro,entrega,itens,metodo,parcelas,taxa').gte('criado', desde).order('criado'), 1000),
-      sb.from('ads_campanha').select('dia,origem,campanha,status,gasto,cliques,compras,receita,conversas,atualizado').gte('dia', ini).limit(5000).then((r) => r.data || []),
+      sb.from('ads_campanha').select('dia,origem,conta,campanha,status,gasto,impressoes,cliques,compras,receita,conversas,atualizado').gte('dia', ini).limit(5000).then((r) => r.data || []),
       sb.from('ig_dia').select('dia,alcance,novos').gte('dia', ini).then((r) => r.data || []),
       sb.from('ig_posts').select('id,dia,tipo,legenda,alcance,views,curtidas,link').gte('dia', ini).then((r) => r.data || []),
       sb.from('ig_perfil').select('seguidores,posts').order('dia', { ascending: false }).limit(1).then((r) => r.data || []),
@@ -1860,7 +1942,8 @@ dash.calc('hoje', {
     for (let t = Date.parse((dias0[0] || hoje()) + 'T00:00:00Z'); t <= Date.parse(hoje() + 'T00:00:00Z'); t += 864e5) { const d = new Date(t).toISOString().slice(0, 10); if (!vd.has(d)) vd.set(d, vazio(d)); }
     const vendas = [...vd.values()].sort((a, b) => (a.data < b.data ? -1 : 1));
     // anúncios
-    const meta = camp.filter((c) => c.origem === 'meta').map((c) => ({ date: c.dia, campaign: c.campanha, campaign_status: c.status || '', spend: num(c.gasto), actions_link_click: num(c.cliques), actions_offsite_conversion_fb_pixel_purchase: num(c.compras), action_values_offsite_conversion_fb_pixel_purchase: num(c.receita), actions_onsite_conversion_messaging_conversation_started_7d: num(c.conversas) , atualizado: c.atualizado}));
+    const meta = camp.filter((c) => c.origem === 'meta').map((c) => ({ date: c.dia, campaign: c.campanha, campaign_status: c.status || '', spend: num(c.gasto), actions_link_click: num(c.cliques), actions_offsite_conversion_fb_pixel_purchase: num(c.compras), action_values_offsite_conversion_fb_pixel_purchase: num(c.receita), actions_onsite_conversion_messaging_conversation_started_7d: num(c.conversas) , atualizado: c.atualizado, account_name: c.conta || ''}));
+    try { desenharContasAds(camp); } catch (e) { console.error('contas ads', e); }
     const google = camp.filter((c) => c.origem === 'google').map((c) => ({ date: c.dia, campaign: c.campanha, spend: num(c.gasto), clicks: num(c.cliques), conversions: num(c.compras), conversion_value: num(c.receita), atualizado: c.atualizado }));
     // Instagram
     const tipoIG = (t) => (t === 'reels' ? 'REELS' : t === 'carrossel' ? 'CAROUSEL_ALBUM' : t === 'video' ? 'VIDEO' : 'IMAGE');
