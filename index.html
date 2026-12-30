@@ -997,8 +997,8 @@ body.modo-ent .fc-troca{display:none}
   </div>
 
   <section class="fc-kpis" id="kpis" aria-label="Números principais">
-    <div class="fc-k hero lucro" id="kpi-lucro" data-embeddable><div class="l">Lucro bruto <span class="fc-delta" data-draw="d-lucro" data-source="semana" data-field="lucro_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-lucro" data-source="kpi" data-field="lucro" data-row="0" data-fetchpriority="high"></div><div class="s">Margem <span data-draw="k-margem" data-source="kpi" data-field="margem" data-row="0">—</span></div><div class="fc-spark" data-draw="sp-lucro" data-source="dias"></div></div>
-    <div class="fc-k" id="kpi-receita" data-embeddable><div class="l">Receita <span class="fc-delta" data-draw="d-receita" data-source="semana" data-field="receita_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-receita" data-source="kpi" data-field="receita" data-row="0" data-fetchpriority="high"></div><div class="s">Ticket <span data-draw="k-ticket" data-source="kpi" data-field="ticket" data-row="0">—</span></div><div class="fc-spark" data-draw="sp-receita" data-source="dias"></div></div>
+    <div class="fc-k hero" id="kpi-receita" data-embeddable><div class="l">Faturamento do site <span class="fc-delta" data-draw="d-receita" data-source="semana" data-field="receita_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-receita" data-source="kpi" data-field="receita" data-row="0" data-fetchpriority="high"></div><div class="s">Ticket <span data-draw="k-ticket" data-source="kpi" data-field="ticket" data-row="0">—</span> · <span data-draw="k-pend" data-source="kpi" data-field="pendente" data-row="0"></span></div><div class="fc-spark" data-draw="sp-receita" data-source="dias"></div></div>
+    <div class="fc-k lucro" id="kpi-lucro" data-embeddable><div class="l">Lucro bruto <span class="fc-delta" data-draw="d-lucro" data-source="semana" data-field="lucro_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-lucro" data-source="kpi" data-field="lucro" data-row="0" data-fetchpriority="high"></div><div class="s">Margem <span data-draw="k-margem" data-source="kpi" data-field="margem" data-row="0">—</span></div><div class="fc-spark" data-draw="sp-lucro" data-source="dias"></div></div>
     <div class="fc-k" id="kpi-pedidos" data-embeddable><div class="l">Pedidos pagos <span class="fc-delta" data-draw="d-pagos" data-source="semana" data-field="pagos_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-pagos" data-source="kpi" data-field="pagos" data-row="0"></div><div class="s"><span data-draw="k-ret" data-source="kpi" data-field="retirada_pct" data-row="0">—</span> retirados na loja</div><div class="fc-spark" data-draw="sp-pagos" data-source="dias"></div></div>
     <div class="fc-k" id="kpi-invest" data-embeddable><div class="l">Anúncios <span class="fc-delta" data-draw="d-invest" data-source="semana" data-field="invest_var" data-row="0">—</span></div><div class="v dash-skeleton" data-draw="k-invest" data-source="kpi" data-field="invest_total" data-row="0"></div><div class="s">ROAS Meta <span data-draw="k-roas" data-source="kpi" data-field="roas_meta" data-row="0">—</span></div><div class="fc-spark" data-draw="sp-invest" data-source="dias"></div></div>
     <div class="fc-k" id="kpi-sobra" data-embeddable><div class="l">Lucro líquido</div><div class="v dash-skeleton" data-draw="k-sobra" data-source="kpi" data-field="lucro_pos_ads" data-row="0"></div><div class="s" data-draw="k-sobra-s">Antes de taxas e despesas</div></div>
@@ -1035,7 +1035,7 @@ body.modo-ent .fc-troca{display:none}
     <div class="fc-hoje-h"><span class="fc-eyebrow">Hoje · <span data-draw="h-data" data-source="hoje" data-field="dia" data-row="0">—</span></span><span class="fc-live"><span class="fc-pulse" aria-hidden="true"></span>Anúncios ao vivo · vendas até <span data-draw="h-atual">—</span></span></div>
     <div><span data-draw="h-aviso"></span><p class="fc-note fc-stale" hidden>As vendas de hoje ainda não foram carregadas. Peça ao Claude para atualizar as vendas do site.</p></div>
     <section class="fc-kpis" aria-label="Números de hoje">
-      <div class="fc-k hero" id="hoje-receita" data-embeddable><div class="l">Receita hoje <span class="fc-delta" data-draw="h-vs" data-source="hoje" data-field="vs_media" data-row="0">—</span></div><div class="v" data-draw="h-receita" data-source="hoje" data-field="receita" data-row="0">—</div><div class="s">Média diária <span data-draw="h-media" data-source="hoje" data-field="media_dia" data-row="0">—</span></div></div>
+      <div class="fc-k hero" id="hoje-receita" data-embeddable><div class="l">Faturamento do site hoje <span class="fc-delta" data-draw="h-vs" data-source="hoje" data-field="vs_media" data-row="0">—</span></div><div class="v" data-draw="h-receita" data-source="hoje" data-field="receita" data-row="0">—</div><div class="s">Média diária <span data-draw="h-media" data-source="hoje" data-field="media_dia" data-row="0">—</span></div></div>
       <div class="fc-k lucro" id="hoje-lucro" data-embeddable><div class="l">Lucro bruto hoje</div><div class="v" data-draw="h-lucro" data-source="hoje" data-field="lucro" data-row="0">—</div><div class="s">Margem <span data-draw="h-margem" data-source="hoje" data-field="margem" data-row="0">—</span></div></div>
       <div class="fc-k" id="hoje-pedidos" data-embeddable><div class="l">Pedidos pagos hoje</div><div class="v" data-draw="h-pagos" data-source="hoje" data-field="pagos" data-row="0">—</div><div class="s">Ticket <span data-draw="h-ticket" data-source="hoje" data-field="ticket" data-row="0">—</span> · <span data-draw="h-ret" data-source="hoje" data-field="retirada" data-row="0">—</span> retiradas</div></div>
       <div class="fc-k" id="hoje-ads" data-embeddable><div class="l">Tráfego pago hoje</div><div class="v" data-draw="h-ads" data-source="hoje" data-field="ads" data-row="0">—</div><div class="s" data-draw="h-ads-s">—</div></div>
@@ -1312,7 +1312,7 @@ dash.calc('kpi', {
     const compras_meta = soma(m, 'actions_offsite_conversion_fb_pixel_purchase');
     const receita_meta = soma(m, 'action_values_offsite_conversion_fb_pixel_purchase');
     return [{
-      receita, pagos, nao_pagos: pedidos - pagos, ticket: pagos ? receita / pagos : 0,
+      receita, pagos, nao_pagos: pedidos - pagos, ticket: pagos ? receita / pagos : 0, pendente: soma(vendas, 'pendente'),
       retirada, entrega, retirada_pct: retirada + entrega ? retirada / (retirada + entrega) : 0,
       taxa_entrega: soma(vendas, 'taxa_entrega'),
       receita_produtos: produtos, custo, receita_sem_custo: sem,
@@ -1474,7 +1474,7 @@ dash.calc('semana', {
   const map = {
     't-receita': ['kpi', 'receita', (v) => R.brl.format(v)], 't-lucro': ['kpi', 'lucro', (v) => R.brl.format(v)], 't-margem': ['kpi', 'margem', (v) => R.pct1.format(v)], 't-roas': ['kpi', 'roas_meta', (v) => R.brl2.format(v)],
     'k-lucro': ['kpi', 'lucro', (v) => R.brl.format(v)], 'k-margem': ['kpi', 'margem', (v) => R.pct1.format(v)],
-    'k-receita': ['kpi', 'receita', (v) => R.brl.format(v)], 'k-ticket': ['kpi', 'ticket', (v) => R.brl2.format(v)],
+    'k-receita': ['kpi', 'receita', (v) => R.brl.format(v)], 'k-pend': ['kpi', 'pendente', (v) => v > 0 ? R.brl.format(v) + ' em Pix não pago' : 'tudo pago'], 'k-ticket': ['kpi', 'ticket', (v) => R.brl2.format(v)],
     'k-pagos': ['kpi', 'pagos', (v) => R.int.format(v)], 'k-ret': ['kpi', 'retirada_pct', (v) => R.pct.format(v)],
     'k-invest': ['kpi', 'invest_total', (v) => R.brl.format(v)], 'k-roas': ['kpi', 'roas_meta', R.x],
     'k-taxa': ['kpi', 'taxa_entrega', (v) => R.brl.format(v)], 'k-perd': ['kpi', 'nao_pagos', (v) => R.int.format(v)], 'k-semc': ['kpi', 'receita_sem_custo', (v) => R.brl.format(v)],
@@ -1934,6 +1934,7 @@ dash.calc('hoje', {
       const d = dia(p.criado); if (d < ini) continue;
       const o = vd.get(d) || { data: d, pedidos: 0, pagos: 0, receita: 0, retirada: 0, entrega: 0, taxa_entrega: 0, receita_produtos: 0, custo: 0, receita_sem_custo: 0, taxa: 0 };
       o.pedidos++;
+      if (!p.pago && p.status !== 'cancelled') o.pendente = (o.pendente || 0) + num(p.total);
       if (valido(p)) { o.pagos++; o.receita += num(p.total); o[p.entrega === 'retirada' ? 'retirada' : 'entrega']++; o.taxa_entrega += num(p.frete); o.receita_produtos += num(p.produtos); o.custo += num(p.custo); o.receita_sem_custo += num(p.sem_custo); o.taxa += num(p.taxa); }
       vd.set(d, o);
     }
