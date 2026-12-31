@@ -735,6 +735,20 @@ body.modo-ent .fc-troca{display:none}
 .ca-t tr.tot td{font-weight:700;border-top:1px solid var(--fc-line)}
 .ca-nota{margin-top:10px;font-size:12px}
 @media (max-width:560px){.ca-seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.ca-c .ca-g{font-size:22px}}
+
+.mt-hero{display:flex;align-items:center;gap:16px;margin-top:6px}
+.mt-pct{font-size:44px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#F5C451,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mt-info b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.mt-info small{font-size:12.5px;color:var(--fc-muted)}
+.mt-bar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.06);margin-top:14px;overflow:hidden}
+.mt-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#F5C451,#34D399);transition:width .6s}
+.mt-bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;opacity:.7}
+.mt-leg{font-size:12.5px;color:var(--fc-muted);margin:8px 0 0}
+.hr-ponto{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:6px}
+.hr-ponto b{display:block;font-size:34px;font-weight:750;font-variant-numeric:tabular-nums}.hr-ponto small{font-size:12.5px;color:var(--fc-muted)}
+.hr-bt{border:0;border-radius:14px;padding:14px 20px;font:700 15px inherit;cursor:pointer;background:#34D399;color:#05261a;min-width:150px}
+.hr-bt.sair{background:#F87171;color:#2b0808}
+.hr-bt[disabled]{opacity:.6}
+@media (max-width:620px){.mt-pct{font-size:36px}.hr-ponto b{font-size:28px}.hr-bt{min-width:0;padding:13px 16px}}
 </style>
 </head>
 <body>
@@ -900,6 +914,36 @@ body.modo-ent .fc-troca{display:none}
       </details>
       <div class="sd-list" id="sdLista"></div>
       <div class="sd-ini" id="sdIni" hidden><label>Contar diárias desde<input type="date" id="sdInicio"></label><label>Diária (R$)<input type="number" id="sdDiariaIn" min="0" step="1"></label><label>Dias por semana<input type="number" id="sdDiasIn" min="1" max="7"></label><button class="dfx-b" type="button" id="sdIniSalvar">Salvar</button></div>
+    </div>
+    <div class="lj-sec"><span>Meta do site</span></div>
+    <div class="fc-card sd pj" id="mtCard">
+      <div class="pj-top"><div><h2>Meta de faturamento do site</h2><p class="sub" id="mtSub">Só vendas pagas do site, mês atual</p></div></div>
+      <div class="mt-hero"><div class="mt-pct" id="mtPct">—</div><div class="mt-info"><b id="mtFat">—</b><small id="mtDe">de R$ — de meta</small></div></div>
+      <div class="mt-bar"><i id="mtBar"></i><u id="mtEsp"></u></div>
+      <p class="mt-leg" id="mtLeg"></p>
+      <div class="sd-k" id="mtK"></div>
+      <details class="sd-add" id="mtAdd"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Definir a meta do mês</summary>
+        <div class="sd-f">
+          <label>Meta mensal do site (R$)<input type="number" id="mtValor" min="0" step="100" inputmode="decimal" placeholder="15000"></label>
+          <button class="lj-apply" type="button" id="mtSalvar">Salvar meta</button><span class="sub" id="mtMsg"></span>
+        </div>
+      </details>
+    </div>
+    <div class="lj-sec"><span>Horas trabalhadas</span></div>
+    <div class="fc-card sd pj" id="hrCard">
+      <div class="pj-top"><div><h2>Ponto</h2><p class="sub" id="hrSub">Entrada e saída de cada dia</p></div></div>
+      <div class="hr-ponto"><div><span class="sd-lb">Hoje</span><b id="hrHoje">0h00</b><small id="hrEst">Sem registro hoje</small></div><button type="button" class="hr-bt" id="hrBt">Bater entrada</button></div>
+      <div class="sd-k" id="hrK"></div>
+      <details class="sd-add" id="hrAdd"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lançar horário esquecido</summary>
+        <div class="sd-f">
+          <label>Data<input type="date" id="hrDia"></label>
+          <label>Entrada<input type="time" id="hrIn" value="08:00"></label>
+          <label>Saída<input type="time" id="hrOut" value="18:00"></label>
+          <label>Jornada do dia (h)<input type="number" id="hrJor" min="1" max="16" step="0.5" inputmode="decimal"></label>
+          <button class="lj-apply" type="button" id="hrSalvar">Lançar</button><span class="sub" id="hrMsg"></span>
+        </div>
+      </details>
+      <div class="sd-list" id="hrLista"></div>
     </div>
     <div class="lj-sec"><span>Contas e projeção</span></div>
     <div class="fc-card sd pj">
@@ -2109,6 +2153,124 @@ dash.calc('hoje', {
 
   // ---- Contas pessoais e projeção ----
   const CT = { lista: null };
+
+  // ---- Meta do site (só vendas pagas do site) ----
+  const MT = { meta: 0, pedidos: [], ant: 0 };
+  async function carregarMetaSite() {
+    const h = hoje(), ini = h.slice(0, 8) + '01';
+    const [y, m] = h.split('-').map(Number);
+    const iniAnt = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 10);
+    const iso = (d) => new Date(Date.parse(d + 'T00:00:00Z') + OFF).toISOString();
+    const [cfg, ped] = await Promise.all([
+      sb.from('config').select('valor').eq('chave', 'meta_site').maybeSingle().then((r) => r.data?.valor || {}),
+      sb.from('pedidos').select('criado,total,pago,status').gte('criado', iso(iniAnt)).limit(5000).then((r) => r.data || []),
+    ]);
+    const ok = ped.filter((p) => p.pago && p.status !== 'cancelled');
+    MT.pedidos = ok.filter((p) => dia(p.criado) >= ini);
+    MT.ant = ok.filter((p) => dia(p.criado) < ini).reduce((a, p) => a + num(p.total), 0);
+    MT.meta = num(cfg.mensal) || 0;
+    desenharMetaSite();
+  }
+  function desenharMetaSite() {
+    if (!$('mtPct')) return;
+    const h = hoje(), [y, m, d] = h.split('-').map(Number), dm = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const fat = MT.pedidos.reduce((a, p) => a + num(p.total), 0);
+    const fatHoje = MT.pedidos.filter((p) => dia(p.criado) === h).reduce((a, p) => a + num(p.total), 0);
+    const sugest = MT.ant ? Math.ceil((MT.ant * 1.1) / 500) * 500 : 0;
+    const meta = MT.meta || sugest;
+    const pct = meta ? fat / meta : 0, esperado = d / dm;
+    const media = fat / d, proj = media * dm, falta = Math.max(0, meta - fat), restam = dm - d + 1;
+    const ritmo = falta / Math.max(1, restam);
+    $('mtPct').textContent = meta ? Math.round(pct * 100) + '%' : '—';
+    $('mtFat').textContent = sdR(fat);
+    $('mtDe').textContent = meta ? 'de ' + sdR(meta) + ' de meta' + (MT.meta ? '' : ' (sugestão: mês passado + 10%)') : 'Defina a meta do mês abaixo';
+    $('mtBar').style.width = Math.min(100, pct * 100) + '%'; $('mtEsp').style.left = (esperado * 100) + '%';
+    const adiant = fat - meta * esperado;
+    $('mtLeg').textContent = meta ? (adiant >= 0 ? '▲ ' + sdR(adiant) + ' à frente do ritmo para bater a meta' : '▼ ' + sdR(-adiant) + ' atrás do ritmo · a linha branca é onde deveria estar hoje (dia ' + d + ' de ' + dm + ')') : '';
+    $('mtSub').textContent = 'Só vendas pagas do site · ' + String(m).padStart(2, '0') + '/' + y + ' · ' + MT.pedidos.length + ' pedidos';
+    $('mtK').innerHTML = '<div><b>' + sdR(fatHoje) + '</b><span>Hoje</span></div>' +
+      '<div class="' + (proj >= meta ? 'bom' : 'ruim') + '"><b>' + sdR(proj) + '</b><span>Projeção do mês</span></div>' +
+      '<div><b>' + sdR(falta) + '</b><span>Falta para a meta</span></div>' +
+      '<div><b>' + sdR(ritmo) + '</b><span>Por dia até o fim (' + restam + ' dias)</span></div>';
+    if (!$('mtValor').value && meta) $('mtValor').value = Math.round(meta);
+  }
+  $('mtSalvar')?.addEventListener('click', async () => {
+    const v = num($('mtValor').value); if (!(v > 0)) { $('mtMsg').textContent = 'Digite um valor.'; return; }
+    $('mtMsg').textContent = 'Salvando…';
+    const { error } = await sb.from('config').upsert({ chave: 'meta_site', valor: { mensal: v } });
+    $('mtMsg').textContent = error ? 'Erro: ' + error.message : 'Meta salva.'; if (!error) { MT.meta = v; desenharMetaSite(); $('mtAdd').open = false; }
+  });
+
+  // ---- Horas trabalhadas (ponto do gerente) ----
+  const HR = { lista: [], jornada: 8 };
+  const hhmm = (min) => { const m = Math.max(0, Math.round(min)); return Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0'); };
+  const horaDe = (t) => new Date(Date.parse(t) - OFF).toISOString().slice(11, 16);
+  const durMin = (r) => ((r.saida ? Date.parse(r.saida) : Date.now()) - Date.parse(r.entrada)) / 6e4;
+  async function carregarHoras() {
+    const ini = sdMais(hoje(), -62);
+    const [cfg, l] = await Promise.all([
+      sb.from('config').select('valor').eq('chave', 'gerente_ponto').maybeSingle().then((r) => r.data?.valor || {}),
+      sb.from('gerente_horas').select('*').gte('dia', ini).order('entrada', { ascending: false }).limit(500).then((r) => (r.error ? null : r.data || [])),
+    ]);
+    HR.jornada = num(cfg.jornada) || 8; HR.lista = l; desenharHoras();
+  }
+  function desenharHoras() {
+    if (!$('hrHoje')) return;
+    if (HR.lista === null) { $('hrEst').textContent = 'Não consegui ler o ponto.'; return; }
+    const h = hoje(), aberto = HR.lista.find((r) => !r.saida);
+    const porDia = new Map(); for (const r of HR.lista) porDia.set(r.dia, (porDia.get(r.dia) || 0) + durMin(r));
+    const minHoje = porDia.get(h) || 0;
+    $('hrHoje').textContent = hhmm(minHoje);
+    const regsHoje = HR.lista.filter((r) => r.dia === h).sort((a, b) => (a.entrada < b.entrada ? -1 : 1));
+    $('hrEst').textContent = aberto ? 'Trabalhando desde ' + horaDe(aberto.entrada) : regsHoje.length ? 'Saída às ' + horaDe(regsHoje[regsHoje.length - 1].saida) : 'Sem registro hoje';
+    const bt = $('hrBt'); bt.textContent = aberto ? 'Bater saída' : 'Bater entrada'; bt.classList.toggle('sair', !!aberto);
+    // semana (segunda a domingo) e mês
+    const wd = (new Date(h + 'T12:00:00Z').getUTCDay() + 6) % 7, iniSem = sdMais(h, -wd), iniMes = h.slice(0, 8) + '01';
+    let sem = 0, mes = 0, diasMes = 0;
+    for (const [d, mi] of porDia) { if (d >= iniSem) sem += mi; if (d >= iniMes) { mes += mi; diasMes++; } }
+    const media = diasMes ? mes / diasMes : 0, saldo = mes - diasMes * HR.jornada * 60;
+    const diaria = num(SD.cfg?.diaria ?? 150) || 150, vh = media ? diaria / (media / 60) : 0;
+    $('hrSub').textContent = 'Jornada de ' + String(HR.jornada).replace('.', ',') + 'h por dia · ' + diasMes + ' dias trabalhados no mês';
+    $('hrK').innerHTML = '<div><b>' + hhmm(sem) + '</b><span>Nesta semana</span></div>' +
+      '<div><b>' + hhmm(mes) + '</b><span>No mês</span></div>' +
+      '<div class="' + (saldo >= 0 ? 'bom' : 'ruim') + '"><b>' + (saldo < 0 ? '−' : '+') + hhmm(Math.abs(saldo)) + '</b><span>Banco de horas do mês</span></div>' +
+      '<div><b>' + (vh ? sdR(vh) : '—') + '</b><span>Sua hora vale (diária ÷ média ' + hhmm(media) + ')</span></div>';
+    const dias = [...porDia.keys()].sort().reverse().slice(0, 14);
+    $('hrLista').innerHTML = dias.length ? dias.map((d) => {
+      const rs = HR.lista.filter((r) => r.dia === d).sort((a, b) => (a.entrada < b.entrada ? -1 : 1));
+      const faixa = rs.map((r) => horaDe(r.entrada) + '–' + (r.saida ? horaDe(r.saida) : 'agora')).join(' · ');
+      const mi = porDia.get(d), ex = mi - HR.jornada * 60;
+      return '<div class="sd-it"><span class="ic ' + (ex >= 0 ? 'e' : 'd') + '">🕒</span><p>' + sdDM(d) + ' <small>' + faixa + '</small></p><b class="' + (ex >= 0 ? 'e' : 'd') + '">' + hhmm(mi) + '</b>' +
+        rs.map((r) => '<button type="button" data-hrdel="' + r.id + '" aria-label="Apagar registro">✕</button>').join('') + '</div>';
+    }).join('') : '<p class="sub">Nenhum registro ainda. Toque em "Bater entrada" quando começar.</p>';
+    if (!$('hrDia').value) $('hrDia').value = h;
+    if (!$('hrJor').value) $('hrJor').value = HR.jornada;
+  }
+  $('hrBt')?.addEventListener('click', async () => {
+    const bt = $('hrBt'); bt.disabled = true;
+    const aberto = HR.lista && HR.lista.find((r) => !r.saida);
+    const r = aberto ? await sb.from('gerente_horas').update({ saida: new Date().toISOString() }).eq('id', aberto.id)
+      : await sb.from('gerente_horas').insert({ dia: hoje(), entrada: new Date().toISOString() });
+    bt.disabled = false; if (r.error) { $('hrEst').textContent = 'Erro: ' + r.error.message; return; }
+    carregarHoras();
+  });
+  $('hrSalvar')?.addEventListener('click', async () => {
+    const d = $('hrDia').value, a = $('hrIn').value, b = $('hrOut').value, jor = num($('hrJor').value);
+    if (!d || !a || !b || b <= a) { $('hrMsg').textContent = 'Confira data e horários.'; return; }
+    const iso = (t) => new Date(Date.parse(d + 'T' + t + ':00Z') + OFF).toISOString();
+    $('hrMsg').textContent = 'Salvando…';
+    const r = await sb.from('gerente_horas').insert({ dia: d, entrada: iso(a), saida: iso(b), obs: 'lançado à mão' });
+    if (!r.error && jor > 0 && jor !== HR.jornada) await sb.from('config').upsert({ chave: 'gerente_ponto', valor: { jornada: jor } });
+    $('hrMsg').textContent = r.error ? 'Erro: ' + r.error.message : 'Lançado.'; if (!r.error) carregarHoras();
+  });
+  $('hrLista')?.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-hrdel]'); if (!b) return;
+    if (!confirm('Apagar este registro de horário?')) return;
+    const r = await sb.from('gerente_horas').delete().eq('id', b.dataset.hrdel);
+    if (r.error) alert('Erro: ' + r.error.message); else carregarHoras();
+  });
+  setInterval(() => { if (!document.hidden && !$('gerenteApp').classList.contains('hide') && HR.lista && HR.lista.some((r) => !r.saida)) desenharHoras(); }, 60000);
+
   async function carregarContas() {
     const r = await sb.from('gerente_contas').select('*').eq('ativo', true).order('dia');
     CT.lista = r.error ? null : r.data || []; desenharContas(); desenharProjecao();
@@ -3388,7 +3550,7 @@ dash.calc('hoje', {
     window.scrollTo(0, 0);
     if (qual === 'ecom' && !ecomIniciado) { ecomIniciado = true; iniciarEcom(); }
     if (qual === 'loja') { if (!lojaIniciada) { lojaIniciada = true; setInterval(() => { if (!document.hidden && !$('lojaApp').classList.contains('hide')) carregarLoja(); }, 120000); } carregarLoja(); }
-    if (qual === 'gerente') carregarSaldo().then(() => carregarContas()).then(() => { $('grLive').textContent = 'Atualizado ' + hm(Date.now()); }).catch((e) => { $('grLive').textContent = 'Erro: ' + (e.message || e); });
+    if (qual === 'gerente') carregarSaldo().then(() => Promise.all([carregarContas(), carregarMetaSite().catch((e) => console.error('meta site', e)), carregarHoras().catch((e) => console.error('horas', e))])).then(() => { $('grLive').textContent = 'Atualizado ' + hm(Date.now()); }).catch((e) => { $('grLive').textContent = 'Erro: ' + (e.message || e); });
     if (qual === 'bairros') { if (!E.lista.length) carregarEntregas().catch(() => {}); carregarBairros(); }
     try { if (qual !== 'escolha') sessionStorage.setItem('farmacom_painel', qual); } catch (_) {}
   }
